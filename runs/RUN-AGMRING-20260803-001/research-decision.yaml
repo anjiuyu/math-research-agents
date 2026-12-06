@@ -1,0 +1,90 @@
+decision_id: D-AGMRING-001
+run_id: RUN-AGMRING-20260803-001
+problem_id: P-AGMRING-001
+problem_version: 1
+selected_branch_ids:
+  - BRANCH-B-DIRECT-LYAPUNOV
+  - BRANCH-C-INVARIANT-MEAN
+  - BRANCH-D-STRATIFIED-RATE
+  - BRANCH-E-NATURAL-EVEN-RING
+input_artifact_refs:
+  - IDEA-AGMRING-RAW-002
+  - IDEA-AGMRING-RAW-003
+  - IDEA-AGMRING-RAW-004
+  - IDEA-AGMRING-RAW-005
+  - STRUCT-AGMRING-003
+  - STRUCT-AGMRING-004
+  - STRUCT-AGMRING-006
+  - STRUCT-AGMRING-007
+  - STRUCT-AGMRING-008
+  - RET-AGMRING-001
+  - RET-AGMRING-002
+  - RET-AGMRING-005
+  - RET-AGMRING-010
+  - ATK-AGMRING-001
+  - ATK-AGMRING-003
+  - ATK-AGMRING-005
+  - ATK-AGMRING-006
+  - ATK-AGMRING-007
+  - ATK-AGMRING-009
+selection_links:
+  - artifact_ref: IDEA-AGMRING-RAW-002
+    effect: "提供和与乘积两个单调量，成为 B 的直接证明主干。"
+  - artifact_ref: ATK-AGMRING-001
+    effect: "核对等号集合、极限集与周期轨道，支持把直接路线送入证明规划。"
+  - artifact_ref: RET-AGMRING-002
+    effect: "给出可直接适用的一般 extended-means 定理；作为 B 的第二证明路线和 C 的连续性依据。"
+  - artifact_ref: STRUCT-AGMRING-004
+    effect: "把 C 分解为不变性、界、等号、正齐次、单调、连续和半周对称。"
+  - artifact_ref: ATK-AGMRING-005
+    effect: "排除完整循环对称性，要求 C 明确给出反例而非过强结论。"
+  - artifact_ref: ATK-AGMRING-006
+    effect: "严格否定 D 的全称猜想，并强制建立 AGM 异常流形分类。"
+  - artifact_ref: STRUCT-AGMRING-006
+    effect: "给出复特征值主平面及模 1/sqrt(2)，作为 D 的一般初值路线。"
+  - artifact_ref: ATK-AGMRING-007
+    effect: "要求区分旋转振荡、欧氏范数比值和其他非旋转不变误差量。"
+  - artifact_ref: STRUCT-AGMRING-008
+    effect: "指出 E 必须先冻结环的方向和邻接约定。"
+  - artifact_ref: ATK-AGMRING-009
+    effect: "在自然方向下给出 cos(pi/N) 的线性化候选，并保留其他排列方式为条件化问题。"
+  - artifact_ref: RET-AGMRING-001
+    effect: "精确映射未检索到只记为 not located；禁止据此声称新颖性。"
+  - artifact_ref: RET-AGMRING-010
+    effect: "精确速率未检索到，D 的结论只能作为本轮待验证推导。"
+paused_or_rejected:
+  - branch_id: BRANCH-B-THREE-STEP-SPREAD
+    status: paused
+    reason: "可行但比和/乘积 Lyapunov 路线更长，保留为备用证明。"
+  - branch_id: BRANCH-C-CLOSED-FORM
+    status: paused
+    reason: "尚无检索或推导证据；显式公式、积分或变分刻画保留为 OPEN/NEEDS_EVIDENCE。"
+  - branch_id: BRANCH-C-FULL-SYMMETRY
+    status: rejected
+    reason: "ATK-AGMRING-005 给出一格循环置换不保持 K 的严格反例。"
+  - branch_id: BRANCH-D-UNIVERSAL-RATE
+    status: rejected
+    reason: "ATK-AGMRING-006 的非恒定 AGM 流形反例使全称 1/sqrt(2) 命题为假。"
+  - branch_id: BRANCH-D-RANGE-RATIO
+    status: paused
+    reason: "用户指定的是 P-欧氏范数；range 比值的数值振荡仅作为旁证，不替代目标分析。"
+  - branch_id: BRANCH-E-UNSPECIFIED-ORIENTATION
+    status: rejected
+    reason: "未冻结邻接方向时 F_{2m} 不是唯一映射。"
+decision_rationale:
+  novelty: 0.35
+  feasibility: 0.91
+  evidence_strength: 0.88
+  counterexample_risk: 0.28
+  expected_cost: 0.72
+next_action:
+  recipient_role: proof_planner
+  objective: "先把 B 的直接全局收敛与一般定理适用性分解为证明义务；通过后再依次处理 C、D、E。"
+  parent_decision_ref: D-AGMRING-001
+required_inputs:
+  - "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+  - IDEA-AGMRING-RAW-002
+  - ATK-AGMRING-001
+  - RET-AGMRING-002
+stop_condition: "B、C、D、E 分别获得可检查的 ProofPlan，或对应路线被证明不可行。"
+status: COMPLETED

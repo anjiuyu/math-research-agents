@@ -1,0 +1,20 @@
+bundle_id: AB-LATIN-C-002
+bundle_version: 2
+supersedes: AB-LATIN-C-001
+knowledge_unit_id: KU-LATIN-C-BOUNDS-ASYMPTOTIC
+problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_ref: "FPA-LATIN-C-001@1#sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+verification_report_ref: "VR-LATIN-C-001@1#sha256:65c9e9dc0c716eac3d3f16ada7964aea35dcd2fed0e3ce9aa4a1ffe2e4de6811"
+exact_file_bindings:
+  proof_sha256: "319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+  verification_report_sha256: "42c357f5857aac375cb1bc42926dfe2689459a5097cd2d57f0360f29d0f0c3e0"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  verified_proof_hash: "sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+  isolation_attestation: true
+provenance_refs: [RET-LATIN-007]
+library_view_version: empty
+scope_claims: ["(n!)^(2n)/n^(n^2)<=L_n<=prod_{k=1}^n(k!)^(n/k).", "log L_n=n^2 log n-2n^2+o(n^2).", "Equivalently L_n=(n/e^2+o(n))^(n^2) on the logarithmic-main-order scale."]
+exclusions: [ratio_asymptotic, multiplicative_error, exact_formula]
+status: ready_for_review

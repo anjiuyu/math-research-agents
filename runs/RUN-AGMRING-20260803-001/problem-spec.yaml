@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: P-AGMRING-001
+version: 1
+status: FROZEN
+content_hash: "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+parent_ref: "USER-AGMRING-001@1#sha256:8826048f66638c0fbb5e12c0f0df1c4337221bae2bdf47a3a58f74574de61760"
+domain: "(0,∞)^4"
+mapping: "F(a,b,c,d)=((a+b)/2,sqrt(bc),(c+d)/2,sqrt(da))"
+iteration: "x^(n+1)=F(x^(n))"
+tasks:
+  A:
+    status: NEEDS_EVIDENCE
+    objective: literature_and_novelty_classification
+  B:
+    status: OPEN
+    depends_on: [A]
+    objective: global_consensus_convergence
+  C:
+    status: OPEN
+    depends_on: [B]
+    objective: invariant_limit_mean_and_bounds
+  D:
+    status: OPEN
+    depends_on: [C]
+    objective: exact_asymptotic_rate_and_exception_classification
+    boundary_rules:
+      - "constant initial data gives the undefined ratio 0/0"
+      - "nonconstant trajectories reaching the diagonal in finite time must be classified separately"
+  E:
+    status: OPEN
+    depends_on: [A, B, C, D]
+    objective: even_cycle_generalization
+    ambiguity:
+      blocking: false
+      text: "The neighbor orientation and wraparound convention are not uniquely specified."
+status_enum: [PROVED, DISPROVED, NUMERICALLY_SUPPORTED, OPEN, NEEDS_EVIDENCE]
+admission_units:
+  - global_convergence
+  - mean_inequalities
+  - asymptotic_rate
+  - even_cycle_generalization
+constraints:
+  independent_exploration_roles: [raw_idea_generator, structural_expander, knowledge_retriever, adversarial_attacker]
+  numeric_role: conjecture_or_counterexample_only
+  theorem_application: verify_all_hypotheses
+  novelty_language: "absence in search is not evidence of novelty"

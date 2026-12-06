@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "id": "VR-AGMRING-C-001",
+  "version": 1,
+  "decision": "PASSED",
+  "problem_spec_id": "P-AGMRING-001",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_id": "FPA-AGMRING-C-001",
+  "proof_hash": "sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7",
+  "isolation_attestation": {
+    "fresh_context": true,
+    "allowed_inputs_only": true,
+    "forbidden_context_observed": false,
+    "statement": "Only the frozen ProblemSpec, the referenced confirmed convergence knowledge unit, final-proof-C.md, and the proof's sole explicit DOI source were inspected. No proof plan, mentor decision, approved-evidence payload, prior verification/review, research-process record, or agent private memory was read."
+  },
+  "checks": [
+    {
+      "name": "input_binding_and_statement_match",
+      "status": "PASS",
+      "evidence": [
+        "problem-spec.yaml is FROZEN, id P-AGMRING-001, version 1, byte SHA-256 691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc.",
+        "final-proof-C.md byte SHA-256 is exactly 4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7, matching the required binding.",
+        "The proof uses the frozen domain (0,infinity)^4 and the exact frozen map F(a,b,c,d)=((a+b)/2,sqrt(bc),(c+d)/2,sqrt(da))."
+      ]
+    },
+    {
+      "name": "dissipation_identities_and_endpoint_equalities",
+      "status": "PASS",
+      "evidence": [
+        "Direct expansion gives A(y)-A(Fy)=((sqrt(b)-sqrt(c))^2+(sqrt(d)-sqrt(a))^2)/8, with equality exactly b=c and d=a.",
+        "Direct product calculation gives G(Fy)^4=((a+b)(c+d)/4)sqrt(abcd), hence the stated logarithmic increment, with equality exactly a=b and c=d.",
+        "Two consecutive equality steps force a=b in the arithmetic endpoint case and a=c in the geometric endpoint case; thus either endpoint equality holds exactly for positive constant data."
+      ]
+    },
+    {
+      "name": "compact_uniform_squeeze_continuity",
+      "status": "PASS",
+      "evidence": [
+        "On each compact rectangle C compactly contained in the domain, h_n=U_n-L_n is continuous, nonnegative, decreases pointwise to zero, and V_n={h_n<epsilon} is an increasing open cover.",
+        "Compactness yields V_N=C for some N; continuity on compact C then gives sup_C h_N<epsilon. Since 0<=U_n-K<=h_n, U_n converges uniformly to K on C, proving continuity."
+      ]
+    },
+    {
+      "name": "strict_monotonicity_F3_and_lambda",
+      "status": "PASS",
+      "evidence": [
+        "The dependency sets {1,2},{2,3},{3,4},{4,1} propagate any nonempty strict-coordinate set to all four output coordinates within three iterations, so F^3(x)<F^3(y) coordinatewise whenever x<=y and x!=y.",
+        "Positivity makes lambda=min_i (F^3y)_i/(F^3x)_i strictly greater than 1; monotonicity, invariance, homogeneity, and K(x)>0 then yield K(y)>=lambda K(x)>K(x)."
+      ]
+    },
+    {
+      "name": "exact_one_step_rotation_counterexample",
+      "status": "PASS",
+      "evidence": [
+        "The displayed F^2(1,1,2,2) and F^2(1,2,2,1) coordinates recompute exactly.",
+        "All integer comparisons are correct: 9800<9801; 200000000<200533921; 800000000<815730721; and 7656250000>7497135624.",
+        "They imply K(1,1,2,2)<29/20<73/50<K(1,2,2,1), so one-step rotational invariance, and therefore full cyclic symmetry, is disproved without numerical approximation."
+      ]
+    },
+    {
+      "name": "geometric_mean_hessian_concavity_and_limit",
+      "status": "PASS",
+      "evidence": [
+        "For g(u,v)=sqrt(uv), the Hessian quadratic form is -g(u,v)(r/u-s/v)^2/4, hence g is jointly concave and coordinatewise increasing.",
+        "The monotone-concave composition argument correctly shows that every coordinate of F^n is concave by induction.",
+        "Passing the finite pointwise coordinate limits in the concavity inequality preserves the inequality and establishes concavity of K."
+      ]
+    },
+    {
+      "name": "nonconvex_midpoint",
+      "status": "PASS",
+      "evidence": [
+        "For u=(1,4,1,4) and v=(4,1,4,1), F(u)=F(v)=w=(5/2,2,5/2,2), so invariance gives K(u)=K(v)=K(w).",
+        "Because w is nonconstant, the already-proved strict upper endpoint gives K(w)<A(w)=9/4, whereas K((u+v)/2)=5/2; this strictly violates midpoint convexity."
+      ]
+    },
+    {
+      "name": "arithmetic_telescoping_series",
+      "status": "PASS",
+      "evidence": [
+        "Finite summation of the arithmetic dissipation identity gives A(x)-A(F^N x)=(1/8)sum_{n=0}^{N-1}D_n.",
+        "The nonnegative partial sums are bounded and A(F^N x) tends to K(x), justifying the infinite series formula only after the finite identity is established."
+      ]
+    },
+    {
+      "name": "log_geometric_telescoping_series",
+      "status": "PASS",
+      "evidence": [
+        "Finite summation gives log G(F^N x)-log G(x)=(1/4)sum_{n=0}^{N-1}E_n with E_n>=0.",
+        "Since G(F^N x) tends to the positive finite K(x), the nonnegative series converges and the stated log K representation follows."
+      ]
+    },
+    {
+      "name": "open_scope_and_quantifiers",
+      "status": "PASS",
+      "evidence": [
+        "All proved assertions remain on the frozen domain (0,infinity)^4 and do not extend to tasks D or E.",
+        "Finite elementary closed form, integral representation, and variational characterization remain OPEN/NEEDS_EVIDENCE; novelty remains NEEDS_EVIDENCE.",
+        "The proof does not silently upgrade any task-D asymptotic-rate or task-E even-cycle claim."
+      ]
+    },
+    {
+      "name": "explicit_source_provenance",
+      "status": "PASS",
+      "evidence": [
+        "DOI 10.1007/s00025-023-01922-6 resolves to Paweł Pasteczka, Invariance Property for Extended Means, Results in Mathematics 78, article 146 (2023).",
+        "No unverified theorem from that paper is needed for the internal continuity, strictness, concavity, counterexample, or telescoping arguments checked here."
+      ]
+    }
+  ],
+  "issues": [],
+  "theorem_checks": [
+    {
+      "source": "https://doi.org/10.1007/s00025-023-01922-6",
+      "status": "PASS",
+      "result": "Publisher metadata confirms the cited title, author, journal, volume, article number, year, and DOI; the article concerns invariant means and mean-type mappings."
+    }
+  ],
+  "tool_checks": [
+    {
+      "tool": "SHA-256 file hashing",
+      "status": "PASS",
+      "result": "ProblemSpec and final proof byte hashes were independently computed; the final proof exactly matches the scheduler-supplied digest."
+    },
+    {
+      "tool": "publisher DOI lookup",
+      "status": "PASS",
+      "result": "The sole allowed DOI resolved to the cited Springer Nature article."
+    }
+  ],
+  "residual_uncertainties": [],
+  "created_at": "2026-08-03T00:00:00+08:00",
+  "producer_role": "independent-verifier"
+}

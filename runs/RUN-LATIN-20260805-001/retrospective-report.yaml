@@ -1,0 +1,632 @@
+schema_version: "1.0"
+report_id: RR-LATIN-20260805-001
+artifact_type: RetrospectiveReport
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+producer_role: research_retrospector
+created_at: "2026-08-05T16:33:39.9501006+08:00"
+terminal_status: completed_outcome_manifest_not_finalized
+status: INCOMPLETE_TRACE
+authority_statement: >-
+  ProcessState-only retrospective. It does not alter any proof, VerificationReport,
+  AdmissionDecision, controlled-storage entry, knowledge status, artifact version, or hash.
+input_boundary:
+  allowed_inputs_used:
+    - manifest.yaml
+    - problem-genesis.yaml
+    - problem-spec.yaml
+    - raw-ideas.yaml
+    - structural-candidates.yaml
+    - retrieval-artifacts.yaml
+    - attack-findings.yaml
+    - research-decision.yaml
+    - proof-plan-approval.yaml
+    - proof-plan-A.yaml
+    - proof-plan-B.yaml
+    - proof-plan-C.yaml
+    - proof-plan-D.yaml
+    - final-proof-A.md
+    - final-proof-B.md
+    - final-proof-C.md
+    - final-proof-D.md
+    - verification-A.yaml
+    - verification-B.yaml
+    - verification-C.yaml
+    - verification-D.yaml
+    - admission-decision-A.yaml
+    - admission-decision-B.yaml
+    - admission-decision-A-v2.yaml
+    - admission-decision-B-v2.yaml
+    - admission-decision-C-v2.yaml
+    - admission-decision-D-v2.yaml
+    - knowledge-unit-A.yaml
+    - knowledge-unit-B.yaml
+    - knowledge-unit-C.yaml
+    - knowledge-unit-D.yaml
+  forbidden_inputs_read: []
+  private_memory_read: false
+outcome_summary: >-
+  Four separately verified and reviewed knowledge units were accepted and stored as
+  CONFIRMED, while the arbitrary-order exact-count problem remains OPEN. Process
+  traceability is incomplete because the manifest remains running with no completed_at,
+  one structural-exploration timestamp is causally later than its downstream decision,
+  and several post-proof handoffs lack explicit HandoffEdges.
+knowledge_outcomes:
+  - knowledge_unit_ref: KU-LATIN-A-NORMALIZATION
+    status: CONFIRMED
+    decision_ref: AD-LATIN-A-002
+    statement: "For every n>=1, L_n=n!(n-1)!R_n under the frozen labelled convention."
+    evidence_label: artifact_fact
+  - knowledge_unit_ref: KU-LATIN-B-EXACT-ENCODINGS
+    status: CONFIRMED
+    decision_ref: AD-LATIN-B-002
+    statement: "L_n equals the strong-line 3D array count and compatible ordered slice count, and is the squarefree full-grid coefficient of per(X)^n."
+    evidence_label: artifact_fact
+  - knowledge_unit_ref: KU-LATIN-C-BOUNDS-ASYMPTOTIC
+    status: CONFIRMED
+    decision_ref: AD-LATIN-C-002
+    statement: "log L_n=n^2 log n-2n^2+o(n^2), equivalently L_n=(n/e^2+o(n))^(n^2) only at logarithmic main order."
+    evidence_label: artifact_fact
+  - knowledge_unit_ref: KU-LATIN-D-HIGH-DIMENSION
+    status: CONFIRMED
+    decision_ref: AD-LATIN-D-002
+    statement: "Strong-line d-dimensional permutations are ordered compatible slice families; P_2(n)=L_n; for fixed d, P_d(n)=(n/e^d+o(n))^(n^d)."
+    evidence_label: artifact_fact
+main_problem_status: OPEN
+problem_genesis_audit:
+  - provenance_class: USER_ORIGIN
+    refs: [PG-LATIN-20260805-001, PGR-LATIN-20260805-001, USER-LATIN-001]
+    summary: >-
+      The user asked for the labelled Latin-square count, allowed reliable partial results,
+      and supplied 2D projection, 3D/higher-dimensional slicing, grid-filling, and reduced
+      normalization intuitions.
+    evidence_label: artifact_fact
+  - provenance_class: PRE_RUN_PROPOSAL
+    refs: [PG-LATIN-20260805-001]
+    summary: "No separately recorded assistant/orchestrator proposal is available."
+    evidence_label: record_gap
+  - provenance_class: USER_ACCEPTED_REFINEMENT
+    refs: [PG-LATIN-20260805-001]
+    summary: "No separately recorded accepted refinement exists beyond the selected user-origin artifact."
+    evidence_label: record_gap
+  - provenance_class: FORMALIZER_REFINEMENT
+    refs: [CHG-LATIN-001, CHG-LATIN-002, CHG-LATIN-003]
+    summary: >-
+      Explicated n>=1, normalized the grid definition to A:[n]^2->[n] with row/column
+      permutations, and froze the fixed row/column/symbol label convention without semantic expansion.
+    evidence_label: artifact_fact
+  - provenance_class: IN_RUN_DERIVATION
+    refs: [STRUCT-LATIN-001, STRUCT-LATIN-002, STRUCT-LATIN-006, STRUCT-LATIN-008]
+    summary: >-
+      Converted user intuitions into a constant-fibre normalization, a strong-line 3D
+      array, compatible permutation slices, and a strong-line higher-dimensional object.
+    evidence_label: artifact_fact
+proof_narrative:
+  theorem_refs:
+    - KU-LATIN-A-NORMALIZATION
+    - KU-LATIN-B-EXACT-ENCODINGS
+    - KU-LATIN-C-BOUNDS-ASYMPTOTIC
+    - KU-LATIN-D-HIGH-DIMENSION
+  proof_backbone:
+    - unit: A
+      plan_ref: PT-LATIN-A-002
+      proof_ref: FPA-LATIN-A-001
+      backbone:
+        - unique symbol normalization of the first row
+        - unique first-row-fixing row normalization of the first column
+        - explicit inverse map and product counting
+      result: "L_n=n!(n-1)!R_n"
+    - unit: B
+      plan_ref: PT-LATIN-B-002
+      proof_ref: FPA-LATIN-B-001
+      backbone:
+        - indicator-array bijection
+        - ordered compatible permutation-matrix slices
+        - exponent comparison in per(X)^n
+      result: "L_n=[prod_ij x_ij]per(X)^n"
+    - unit: C
+      plan_ref: PT-LATIN-C-002
+      proof_ref: FPA-LATIN-C-001
+      backbone:
+        - approved classical permanent bounds
+        - lower and upper Stirling expansions
+        - squeeze and scoped exponential rewrite
+      result: "log L_n=n^2 log n-2n^2+o(n^2)"
+    - unit: D
+      plan_ref: PT-LATIN-D-002
+      proof_ref: FPA-LATIN-D-001
+      backbone:
+        - strong-line dimension convention
+        - P_2(n)=L_n indicator bijection
+        - necessary and sufficient pointwise slice compatibility
+        - fixed-d Keevash source application
+      result: "P_d(n)=(n/e^d+o(n))^(n^d) for fixed d"
+  critical_dependencies:
+    - RET-LATIN-001
+    - RET-LATIN-004
+    - RET-LATIN-007
+    - RET-LATIN-008
+    - RET-LATIN-009
+  verification_findings:
+    - {verification_ref: VR-LATIN-A-001, decision: PASSED, issues: 0, residual_uncertainties: 0}
+    - {verification_ref: VR-LATIN-B-001, decision: PASSED, issues: 0, residual_uncertainties: 0}
+    - {verification_ref: VR-LATIN-C-001, decision: PASSED, issues: 0, residual_uncertainties: 0}
+    - {verification_ref: VR-LATIN-D-001, decision: PASSED, issues: 0, residual_uncertainties: 0}
+research_chronicle:
+  - sequence: 1
+    stage: intake_and_formalization
+    role_id: problem_formalizer
+    input_refs: [USER-LATIN-001]
+    trail_refs: []
+    question_at_the_time: "How should the labelled Latin-square count and nonbinding intuitions be frozen without semantic expansion?"
+    candidate_or_action: "Create ProblemGenesis and ProblemSpec."
+    public_rationale: "Preserve user origin, make quantifiers and counting convention explicit, and leave higher-dimensional ambiguity nonblocking."
+    material_tests: [symbols_closed, quantifiers_explicit, assumptions_noncontradictory]
+    evidence_gained: [PG-LATIN-20260805-001, P-LATIN-20260805-001]
+    disposition: advanced
+    disposition_reason: "All consistency checks passed."
+    next_step: "Launch isolated exploration roles."
+    evidence_label: artifact_fact
+  - sequence: 2
+    stage: independent_exploration
+    role_id: raw_idea_generator
+    input_refs: [P-LATIN-20260805-001]
+    trail_refs: [TRAIL-LATIN-RAW-001, TRAIL-LATIN-RAW-002, TRAIL-LATIN-RAW-003, TRAIL-LATIN-RAW-004, TRAIL-LATIN-RAW-005]
+    question_at_the_time: "Which exact, algorithmic, asymptotic, and higher-dimensional candidates are directly suggested by the frozen statement?"
+    candidate_or_action: "Submit five distinct ideas."
+    public_rationale: "Each candidate had a minimal small-order or structural test."
+    material_tests: [small_order_counts, coefficient_checks, prefix_regularities, n2_high_dimensional_checks]
+    evidence_gained: [IDEA-LATIN-RAW-001, IDEA-LATIN-RAW-002, IDEA-LATIN-RAW-003, IDEA-LATIN-RAW-004, IDEA-LATIN-RAW-005]
+    disposition: advanced
+    disposition_reason: "All five were submitted; later dispositions differ by candidate."
+    next_step: "Mentor selection after independent attack and retrieval."
+    evidence_label: artifact_fact
+  - sequence: 3
+    stage: literature_retrieval
+    role_id: knowledge_retriever
+    input_refs: [P-LATIN-20260805-001]
+    trail_refs: [TRAIL-LATIN-RET-001]
+    question_at_the_time: "Which published results exactly match normalization, exact values, formulas, bounds, and strong-line higher-dimensional objects?"
+    candidate_or_action: "Submit eleven evidence rows and one use matrix."
+    public_rationale: "Prioritize primary theorems and original enumeration, with OEIS only as cross-check."
+    material_tests: [definition_match, source_cross_check, unsupported_claim_audit]
+    evidence_gained: [RET-LATIN-001, RET-LATIN-002, RET-LATIN-003, RET-LATIN-004, RET-LATIN-005, RET-LATIN-006, RET-LATIN-007, RET-LATIN-008, RET-LATIN-009, RET-LATIN-010, RET-LATIN-011]
+    disposition: advanced
+    disposition_reason: "Five positive targets had direct hits; negative searches remained scope-limited."
+    next_step: "Mentor chooses source-backed branches."
+    evidence_label: artifact_fact
+  - sequence: 4
+    stage: adversarial_test
+    role_id: adversarial_attacker
+    input_refs: [P-LATIN-20260805-001, C1, C2, C3, C4, C5]
+    trail_refs: [TRAIL-LATIN-C1, TRAIL-LATIN-C2, TRAIL-LATIN-C3, TRAIL-LATIN-C4, TRAIL-LATIN-C5]
+    question_at_the_time: "Which frozen claims survive explicit boundary and minimal-counterexample checks?"
+    candidate_or_action: "Retry in a fresh context and test five claims."
+    public_rationale: "Local slice validity does not compare different slices, so repeated slices are the minimal compatibility stress test."
+    material_tests: [unique_normalization, finite_projection_bijection, repeated_n2_permutation_slice, fibre_collision_check, repeated_n2_latin_slice]
+    evidence_gained: [ATK-LATIN-C1, ATK-LATIN-C2, ATK-LATIN-C3, ATK-LATIN-C4, ATK-LATIN-C5]
+    disposition: advanced
+    disposition_reason: "C3 and C5 were refuted; corrected compatibility statements were retained."
+    next_step: "Reject unconstrained slicing and plan only compatible slices."
+    evidence_label: artifact_fact
+  - sequence: 5
+    stage: mentor_selection
+    role_id: research_mentor
+    input_refs: [RAW-LATIN-BUNDLE-001, STRUCTSET-LATIN-20260805-001, RET-LATIN-20260805-001, ATK-LATIN-20260805-RETRY-001]
+    trail_refs: []
+    question_at_the_time: "Which candidates are sufficiently exact, evidenced, and counterexample-resistant for proof planning?"
+    candidate_or_action: "Select A/B/C/D and reject or limit the remaining branches."
+    public_rationale: "Recorded in selection_links and candidate_ledger."
+    material_tests: [exactness, source_condition_match, counterexample_survival, scope_cost]
+    evidence_gained: [D-LATIN-20260805-001]
+    disposition: selected
+    disposition_reason: "Four separable knowledge units had checkable obligations."
+    next_step: "Create four proof plans."
+    evidence_label: decision_rationale
+  - sequence: 6
+    stage: proof_planning_through_storage
+    role_id: research_mentor
+    input_refs: [D-LATIN-20260805-001]
+    trail_refs: []
+    question_at_the_time: "Can each partial result be proved, independently verified, separately reviewed, and stored without claiming full closure?"
+    candidate_or_action: "Approve revised A-D plans, construct four proofs, verify, review, repackage, and store."
+    public_rationale: "The original problem remains OPEN; each admission bundle is atomic."
+    material_tests: [scope_revision, four_independent_verifications, binding_gate_checks, source_scope_checks]
+    evidence_gained: [KU-LATIN-A-NORMALIZATION, KU-LATIN-B-EXACT-ENCODINGS, KU-LATIN-C-BOUNDS-ASYMPTOTIC, KU-LATIN-D-HIGH-DIMENSION]
+    disposition: selected
+    disposition_reason: "All four v2 terminal decisions were ACCEPT."
+    next_step: "Retrospective only; no mathematical conclusion changes."
+    evidence_label: execution_fact
+intuition_evolution:
+  - idea_ref: IDEA-LATIN-RAW-001
+    origin_trace_ref: TRAIL-LATIN-RAW-001
+    initial_observation: "Reduced normalization may be a constant-fibre map."
+    why_tested: "It directly audits the user's factorial relation."
+    tests_and_evidence: ["n<=4 enumeration", ATK-LATIN-C1, ATK-LATIN-C4, RET-LATIN-001]
+    final_disposition: selected_as_unit_A
+    downstream_effect: "Produced the confirmed normalization identity."
+  - idea_ref: IDEA-LATIN-RAW-002
+    origin_trace_ref: TRAIL-LATIN-RAW-002
+    initial_observation: "Symbol supports are permutation matrices, and a full-grid coefficient can enforce exact cover."
+    why_tested: "It supplies an exact representation compatible with the user's slicing intuition."
+    tests_and_evidence: ["n=2,3 coefficient checks", ATK-LATIN-C3, RET-LATIN-004]
+    final_disposition: selected_with_compatibility_condition_as_unit_B
+    downstream_effect: "Produced the strong-line/slice/permanent equivalence."
+  - idea_ref: IDEA-LATIN-RAW-003
+    origin_trace_ref: TRAIL-LATIN-RAW-003
+    initial_observation: "Column-used-symbol sets suffice for row-by-row completion."
+    why_tested: "The user authorized exact recurrences and algorithms."
+    tests_and_evidence: ["n<=4 pruned row enumeration", RET-LATIN-006]
+    final_disposition: limited_open_algorithmic_branch
+    downstream_effect: "Retained as an exact state recursion, not a simple scalar recurrence."
+  - idea_ref: IDEA-LATIN-RAW-004
+    origin_trace_ref: TRAIL-LATIN-RAW-004
+    initial_observation: "Every next-row allowed matrix is regular."
+    why_tested: "Uniform permanent bounds might survive state dependence."
+    tests_and_evidence: ["degree checks", "n<=4 bound checks", RET-LATIN-007]
+    final_disposition: selected_as_unit_C
+    downstream_effect: "Produced all-n bounds and logarithmic main order."
+  - idea_ref: IDEA-LATIN-RAW-005
+    origin_trace_ref: TRAIL-LATIN-RAW-005
+    initial_observation: "Higher-dimensional line-Latin objects can be sliced into lower-dimensional objects."
+    why_tested: "It formalizes the user's nonbinding higher-dimensional intuition."
+    tests_and_evidence: ["H_d,2=2 for small d", ATK-LATIN-C5, RET-LATIN-008, RET-LATIN-009]
+    final_disposition: limited_then_replaced_by_STRUCT-LATIN-008_and_selected_as_unit_D
+    downstream_effect: "Unconstrained gluing was rejected; pointwise-compatible slicing was confirmed."
+retrieval_impact_matrix:
+  - {evidence_ref: RET-LATIN-001, condition_match: exact, applied_to: [A], rejected_for: [isomorphism_class_factor, simple_Rn_formula], usefulness_judgment: "Closes the labelled/reduced relation only.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-002, condition_match: exact, applied_to: [R11, L11, enumeration_credibility], rejected_for: [n12, closed_form_nonexistence], usefulness_judgment: "Primary exact enumeration source.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-003, condition_match: exact, applied_to: [n1_to_n11_table, cross_check], rejected_for: [independent_proof, exclusion_of_unlisted_results], usefulness_judgment: "Database table with primary-source cross-check.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-004, condition_match: exact, applied_to: [B, exact_coefficient, slice_compatibility], rejected_for: [polynomial_time, independent_slice_product], usefulness_judgment: "Exact n-by-n specialization.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-005, condition_match: exact, applied_to: [general_exact_finite_sum, overclaim_control], rejected_for: [easy_closed_form, nonexistence], usefulness_judgment: "Shows that 'no formula' is too strong.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-006, condition_match: partial, applied_to: [exact_graph_state_recursion], rejected_for: [scalar_n_recurrence, polynomial_complexity], usefulness_judgment: "Executable but graph-state dependent.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-007, condition_match: exact, applied_to: [C, finite_n_bounds, logarithmic_asymptotic], rejected_for: [ratio_asymptotic, fine_subleading_term], usefulness_judgment: "Matches the labelled count and all-n quantifier.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-008, condition_match: exact, applied_to: [D_definition, d2_correspondence, fixed_d_upper_bound], rejected_for: [weak_latin_cube, sampling_latin_hypercube, variable_d], usefulness_judgment: "Freezes the strong-line higher-dimensional object.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-009, condition_match: exact, applied_to: [D_fixed_dimension_asymptotic], rejected_for: [finite_exact_count, variable_d], usefulness_judgment: "Matches the strong-line definition and fixed-d scope.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-010, condition_match: exact, applied_to: [small_latin_cube_side_branch, terminology_boundary], rejected_for: [ordinary_Ln, weak_latin_cube], usefulness_judgment: "Limited to labelled strong-line 3D Latin cubes.", source_status: verified_source}
+  - {evidence_ref: RET-LATIN-011, condition_match: partial, applied_to: [scope_limited_no_result_wording], rejected_for: [novelty, nonexistence, exhaustive_state_of_art], usefulness_judgment: "Only supports 'not found in this recorded search'.", source_status: partially_verified}
+rejection_and_recovery_chains:
+  - rejected_candidate_ref: BRANCH-LATIN-INDEPENDENT-SLICES
+    rejection_evidence_refs: [ATK-LATIN-C3]
+    rejection_reason: "Two identical n=2 permutation slices are locally valid but have a non-full xy projection."
+    information_retained: "Each slice may remain a permutation matrix; cross-slice exact cover is required."
+    replacement_candidate_ref: STRUCT-LATIN-002
+    replacement_trigger_refs: [ATK-LATIN-C3]
+    evidence_label: artifact_fact
+  - rejected_candidate_ref: BRANCH-LATIN-UNCONSTRAINED-HIGH-D-GLUING
+    rejection_evidence_refs: [ATK-LATIN-C5]
+    rejection_reason: "Two identical n=2 Latin slices create a constant new-coordinate line."
+    information_retained: "Slice-internal line conditions remain necessary but not sufficient."
+    replacement_candidate_ref: STRUCT-LATIN-008
+    replacement_trigger_refs: [ATK-LATIN-C5]
+    evidence_label: artifact_fact
+  - rejected_candidate_ref: unrestricted_no_formula_claim
+    rejection_evidence_refs: [RET-LATIN-004, RET-LATIN-005, RET-LATIN-006]
+    rejection_reason: "General exact coefficient, finite-sum, and graph-state formulas exist."
+    information_retained: "No easily computable simple expression was found in the recorded scope."
+    replacement_candidate_ref: BRANCH-LATIN-SIMPLE-CLOSED-FORM
+    replacement_trigger_refs: [RET-LATIN-011]
+    evidence_label: artifact_fact
+timeline:
+  - {event_ref: EV-LATIN-0001, timestamp: "2026-08-05T00:00:00+08:00", stage: intake, role_id: research_mentor, input_refs: [USER-LATIN-001], output_refs: [RUN-LATIN-20260805-001], consequence: run_created, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0002, timestamp: "2026-08-05T15:24:44+08:00", stage: formalization, role_id: problem_formalizer, input_refs: [USER-LATIN-001], output_refs: [PG-LATIN-20260805-001, P-LATIN-20260805-001], consequence: frozen_problem_created, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0003, timestamp: "2026-08-05T15:37:43+08:00", stage: independent_exploration, role_id: raw_idea_generator, input_refs: [P-LATIN-20260805-001], output_refs: [RAW-LATIN-BUNDLE-001], consequence: five_ideas_submitted, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0004, timestamp: "2026-08-05T16:05:07+08:00", stage: structural_exploration, role_id: structural_expander, input_refs: [P-LATIN-20260805-001], output_refs: [STRUCTSET-LATIN-20260805-001], consequence: "eight structural candidates submitted; timestamp conflicts with downstream parent relation", evidence_label: record_gap}
+  - {event_ref: EV-LATIN-0005, timestamp: "2026-08-05T15:37:50+08:00", stage: literature_retrieval, role_id: knowledge_retriever, input_refs: [P-LATIN-20260805-001], output_refs: [RET-LATIN-REPORT-001, RET-LATIN-ARTIFACTS-001], consequence: source_matrix_submitted, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0006, timestamp: "2026-08-05T15:43:00+08:00", stage: adversarial_test, role_id: adversarial_attacker, input_refs: [P-LATIN-20260805-001], output_refs: [], consequence: first_attempt_abstained_before_submission, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0007, timestamp: "2026-08-05T15:45:32+08:00", stage: adversarial_test, role_id: adversarial_attacker, input_refs: [P-LATIN-20260805-001, C1, C2, C3, C4, C5], output_refs: [ATK-LATIN-20260805-RETRY-001], consequence: two_minimal_counterexamples_found, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0008, timestamp: "2026-08-05T15:48:00+08:00", stage: mentor_selection, role_id: research_mentor, input_refs: [RAW-LATIN-BUNDLE-001, STRUCTSET-LATIN-20260805-001, RET-LATIN-20260805-001, ATK-LATIN-20260805-RETRY-001], output_refs: [D-LATIN-20260805-001], consequence: four_branches_selected, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0009, timestamp: "2026-08-05T15:50:00+08:00", stage: proof_planning, role_id: proof_planner, input_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001], output_refs: [], consequence: first_attempt_abstained, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0010, timestamp: "2026-08-05T15:53:00+08:00", stage: proof_planning, role_id: proof_planner, input_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001], output_refs: [PT-LATIN-A-002, PT-LATIN-B-002, PT-LATIN-C-002, PT-LATIN-D-002], consequence: revised_scoped_plans_created, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0011, timestamp: "2026-08-05T15:54:00+08:00", stage: proof_plan_approval, role_id: research_mentor, input_refs: [PT-LATIN-A-002, PT-LATIN-B-002, PT-LATIN-C-002, PT-LATIN-D-002], output_refs: [APPROVAL-LATIN-20260805-001], consequence: four_partial_units_approved, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0012, timestamp: "2026-08-05T16:01:00+08:00", stage: proof_construction, role_id: proof_constructor, input_refs: [P-LATIN-20260805-001, APPROVAL-LATIN-20260805-001], output_refs: [FPA-LATIN-A-001, FPA-LATIN-B-001, FPA-LATIN-C-001, FPA-LATIN-D-001], consequence: four_frozen_proofs_created, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0013, timestamp: "2026-08-05T16:08:00+08:00", stage: independent_verification_A, role_id: independent_verifier, input_refs: [P-LATIN-20260805-001, FPA-LATIN-A-001], output_refs: [VR-LATIN-A-001], consequence: PASSED, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0014, timestamp: "2026-08-05T16:09:00+08:00", stage: independent_verification_B, role_id: independent_verifier, input_refs: [P-LATIN-20260805-001, FPA-LATIN-B-001], output_refs: [VR-LATIN-B-001], consequence: PASSED, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0015, timestamp: "2026-08-05T16:10:01+08:00", stage: independent_verification_C, role_id: independent_verifier, input_refs: [P-LATIN-20260805-001, FPA-LATIN-C-001], output_refs: [VR-LATIN-C-001], consequence: PASSED, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0016, timestamp: "2026-08-05T16:11:29+08:00", stage: independent_verification_D, role_id: independent_verifier, input_refs: [P-LATIN-20260805-001, FPA-LATIN-D-001], output_refs: [VR-LATIN-D-001], consequence: PASSED, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0017, timestamp: "2026-08-05T16:14:00+08:00", stage: scientific_review_A_v1, role_id: scientific_reviewer, input_refs: [AB-LATIN-A-001], output_refs: [AD-LATIN-A-001], consequence: QUARANTINE_binding_only, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0018, timestamp: "2026-08-05T16:15:00+08:00", stage: scientific_review_B_v1, role_id: scientific_reviewer, input_refs: [AB-LATIN-B-001], output_refs: [AD-LATIN-B-001], consequence: QUARANTINE_binding_only, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0019, timestamp: "2026-08-05T16:16:00+08:00", stage: admission_packaging_v2, role_id: research_mentor, input_refs: [AD-LATIN-A-001, AD-LATIN-B-001, VR-LATIN-A-001, VR-LATIN-B-001, VR-LATIN-C-001, VR-LATIN-D-001], output_refs: [AB-LATIN-A-002, AB-LATIN-B-002, AB-LATIN-C-002, AB-LATIN-D-002], consequence: stable_refs_and_exact_file_bindings_separated, evidence_label: execution_fact}
+  - {event_ref: EV-LATIN-0020, timestamp: "2026-08-05T16:20:00+08:00", stage: scientific_review_A_v2, role_id: scientific_reviewer, input_refs: [AB-LATIN-A-002], output_refs: [AD-LATIN-A-002], consequence: ACCEPT, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0021, timestamp: "2026-08-05T16:22:00+08:00", stage: scientific_review_B_v2, role_id: scientific_reviewer, input_refs: [AB-LATIN-B-002], output_refs: [AD-LATIN-B-002], consequence: ACCEPT, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0022, timestamp: "2026-08-05T16:26:00+08:00", stage: scientific_review_C_v2, role_id: scientific_reviewer, input_refs: [AB-LATIN-C-002], output_refs: [AD-LATIN-C-002], consequence: ACCEPT, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0023, timestamp: "2026-08-05T16:29:00+08:00", stage: scientific_review_D_v2, role_id: scientific_reviewer, input_refs: [AB-LATIN-D-002], output_refs: [AD-LATIN-D-002], consequence: ACCEPT, evidence_label: decision_rationale}
+  - {event_ref: EV-LATIN-0024, timestamp: "2026-08-05T16:30:00+08:00", stage: controlled_storage, role_id: controlled_storage, input_refs: [AD-LATIN-A-002, AD-LATIN-B-002, AD-LATIN-C-002, AD-LATIN-D-002], output_refs: [KU-LATIN-A-NORMALIZATION, KU-LATIN-B-EXACT-ENCODINGS, KU-LATIN-C-BOUNDS-ASYMPTOTIC, KU-LATIN-D-HIGH-DIMENSION], consequence: four_confirmed_units_created_but_manifest_not_finalized, evidence_label: record_gap}
+agent_contributions:
+  - role_id: problem_formalizer
+    assignment: "Freeze the user-origin problem without semantic expansion."
+    input_refs: [USER-LATIN-001]
+    output_refs: [PG-LATIN-20260805-001, P-LATIN-20260805-001]
+    key_contributions: [origin_audit, quantifier_explication, fixed_label_convention]
+    downstream_consumers: [raw_idea_generator, structural_expander, knowledge_retriever, adversarial_attacker]
+    downstream_effects: [isolated_common_problem_version]
+  - role_id: raw_idea_generator
+    assignment: "Generate independent candidate directions."
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: [IDEA-LATIN-RAW-001, IDEA-LATIN-RAW-002, IDEA-LATIN-RAW-003, IDEA-LATIN-RAW-004, IDEA-LATIN-RAW-005]
+    key_contributions: [normalization, permanent_coefficient, exact_DP, permanent_bounds, high_dimensional_slicing]
+    downstream_consumers: [research_mentor]
+    downstream_effects: [A, B, limited_DP, C, D]
+  - role_id: structural_expander
+    assignment: "Produce equivalences, reductions, group-action boundaries, and a precise generalization."
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: [STRUCT-LATIN-001, STRUCT-LATIN-002, STRUCT-LATIN-003, STRUCT-LATIN-004, STRUCT-LATIN-005, STRUCT-LATIN-006, STRUCT-LATIN-007, STRUCT-LATIN-008]
+    key_contributions: [strong_line_array, exact_cover_slices, factorization_model, coefficient_reduction, graph_recursion, normalization, stabilizer_warning, high_dimensional_generalization]
+    downstream_consumers: [research_mentor]
+    downstream_effects: [A, B, D, rejected_uniform_orbit_factor]
+  - role_id: knowledge_retriever
+    assignment: "Audit source conditions for relation, values, formulas, bounds, and higher-dimensional results."
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: [RET-LATIN-001, RET-LATIN-002, RET-LATIN-003, RET-LATIN-004, RET-LATIN-005, RET-LATIN-006, RET-LATIN-007, RET-LATIN-008, RET-LATIN-009, RET-LATIN-010, RET-LATIN-011, RUM-LATIN-20260805-001]
+    key_contributions: [condition_matching, exact_value_boundary, overclaim_control]
+    downstream_consumers: [research_mentor, proof_planner, scientific_reviewer]
+    downstream_effects: [A_source, B_source, C_source, D_sources, open_closed_form_wording]
+  - role_id: adversarial_attacker
+    assignment: "Attack five frozen claims in an isolated fresh-context retry."
+    input_refs: [P-LATIN-20260805-001, C1, C2, C3, C4, C5]
+    output_refs: [ATK-LATIN-C1, ATK-LATIN-C2, ATK-LATIN-C3, ATK-LATIN-C4, ATK-LATIN-C5]
+    key_contributions: [normalization_survival, projection_scope, two_n2_counterexamples, corrected_compatibility_conditions]
+    downstream_consumers: [research_mentor]
+    downstream_effects: [reject_independent_slices, reject_unconstrained_high_dimensional_gluing]
+  - role_id: research_mentor
+    assignment: "Select, scope, approve, and package separable knowledge units."
+    input_refs: [RAW-LATIN-BUNDLE-001, STRUCTSET-LATIN-20260805-001, RET-LATIN-20260805-001, ATK-LATIN-20260805-RETRY-001]
+    output_refs: [D-LATIN-20260805-001, APPROVAL-LATIN-20260805-001]
+    key_contributions: [candidate_ledger, four_unit_decomposition, scope_revision, v2_packaging]
+    downstream_consumers: [proof_planner, proof_constructor, scientific_reviewer]
+    downstream_effects: [A, B, C, D, main_problem_open]
+  - role_id: proof_planner
+    assignment: "Translate selected branches into four scoped proof plans."
+    input_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001]
+    output_refs: [PT-LATIN-A-002, PT-LATIN-B-002, PT-LATIN-C-002, PT-LATIN-D-002]
+    key_contributions: [explicit_obligation_trees, scope_only_revision]
+    downstream_consumers: [proof_constructor]
+    downstream_effects: [four_frozen_proofs]
+  - role_id: proof_constructor
+    assignment: "Construct four separate frozen proofs."
+    input_refs: [P-LATIN-20260805-001, APPROVAL-LATIN-20260805-001]
+    output_refs: [FPA-LATIN-A-001, FPA-LATIN-B-001, FPA-LATIN-C-001, FPA-LATIN-D-001]
+    key_contributions: [four_proof_backbones]
+    downstream_consumers: [independent_verifier]
+    downstream_effects: [four_passed_verifications]
+  - role_id: independent_verifier
+    assignment: "Verify each frozen proof independently against only ProblemSpec and that proof."
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-A-001, FPA-LATIN-B-001, FPA-LATIN-C-001, FPA-LATIN-D-001]
+    output_refs: [VR-LATIN-A-001, VR-LATIN-B-001, VR-LATIN-C-001, VR-LATIN-D-001]
+    key_contributions: [binding_checks, theorem_scope_checks, boundary_checks, four_PASS_decisions]
+    downstream_consumers: [scientific_reviewer]
+    downstream_effects: [admission_eligibility]
+  - role_id: scientific_reviewer
+    assignment: "Review one atomic knowledge unit per admission decision."
+    input_refs: [A_B_v1_and_A_to_D_v2_bundles]
+    output_refs: [AD-LATIN-A-001, AD-LATIN-B-001, AD-LATIN-A-002, AD-LATIN-B-002, AD-LATIN-C-002, AD-LATIN-D-002]
+    key_contributions: [fail_closed_binding_quarantine, four_terminal_ACCEPT_decisions]
+    downstream_consumers: [controlled_storage, research_retrospector]
+    downstream_effects: [four_CONFIRMED_units]
+handoff_graph:
+  - {edge_ref: EDGE-LATIN-0001, from_role: problem_formalizer, to_role: raw_idea_generator, artifact_ref: P-LATIN-20260805-001, logical_relation: decomposes, effect: independent_candidate_generation, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0002, from_role: problem_formalizer, to_role: structural_expander, artifact_ref: P-LATIN-20260805-001, logical_relation: refines, effect: equivalence_and_generalization_analysis, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0003, from_role: problem_formalizer, to_role: knowledge_retriever, artifact_ref: P-LATIN-20260805-001, logical_relation: supports, effect: source_condition_audit, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0004, from_role: raw_idea_generator, to_role: research_mentor, artifact_ref: RAW-LATIN-BUNDLE-001, logical_relation: supports, effect: candidate_selection, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0005, from_role: structural_expander, to_role: research_mentor, artifact_ref: STRUCTSET-LATIN-20260805-001, logical_relation: refines, effect: equivalence_and_generalization_selection, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0006, from_role: knowledge_retriever, to_role: research_mentor, artifact_ref: RET-LATIN-20260805-001, logical_relation: supports, effect: source_condition_selection, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0007, from_role: adversarial_attacker, to_role: research_mentor, artifact_ref: ATK-LATIN-20260805-RETRY-001, logical_relation: attacks, effect: reject_unconstrained_slicing_and_freeze_corrected_claims, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0008, from_role: research_mentor, to_role: proof_planner, artifact_ref: D-LATIN-20260805-001, logical_relation: selects, effect: four_separate_plans, evidence_label: execution_fact}
+  - {edge_ref: EDGE-LATIN-0009, from_role: proof_planner, to_role: proof_constructor, artifact_ref: APPROVAL-LATIN-20260805-001, logical_relation: decomposes, effect: four_frozen_proofs, evidence_label: execution_fact}
+  - {edge_ref: inferred-proof-verification, from_role: proof_constructor, to_role: independent_verifier, artifact_ref: FPA-LATIN-A-001_to_D-001, logical_relation: verifies, effect: four_PASSED_reports, basis_refs: [EV-LATIN-0012, EV-LATIN-0013, EV-LATIN-0014, EV-LATIN-0015, EV-LATIN-0016], evidence_label: retrospective_inference}
+  - {edge_ref: inferred-verification-review, from_role: independent_verifier, to_role: scientific_reviewer, artifact_ref: VR-LATIN-A-001_to_D-001, logical_relation: reviews, effect: four_terminal_ACCEPT_decisions_after_packaging, basis_refs: [EV-LATIN-0017, EV-LATIN-0018, EV-LATIN-0019, EV-LATIN-0020, EV-LATIN-0021, EV-LATIN-0022, EV-LATIN-0023], evidence_label: retrospective_inference}
+  - {edge_ref: inferred-review-storage, from_role: scientific_reviewer, to_role: controlled_storage, artifact_ref: AD-LATIN-A-002_to_D-002, logical_relation: reviews, effect: four_CONFIRMED_units, basis_refs: [EV-LATIN-0024], evidence_label: retrospective_inference}
+decision_log:
+  - decision_ref: D-LATIN-20260805-001
+    decision: select_A_B_C_D
+    supporting_refs: [IDEA-LATIN-RAW-001, STRUCT-LATIN-006, ATK-LATIN-C1, STRUCT-LATIN-001, ATK-LATIN-C2, RET-LATIN-004, IDEA-LATIN-RAW-004, RET-LATIN-007, STRUCT-LATIN-008, RET-LATIN-009]
+    attacking_refs: [ATK-LATIN-C3, ATK-LATIN-C5]
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-A-001
+    decision: QUARANTINE
+    reason: "Binding IDs and verification content-vs-file hash scope were inconsistent; mathematics passed."
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-B-001
+    decision: QUARANTINE
+    reason: "Binding IDs and hash scopes were inconsistent; mathematics passed."
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-A-002
+    decision: ACCEPT
+    reason: "Stable IDs and separated canonical/exact-file hashes closed the A v1 binding issues."
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-B-002
+    decision: ACCEPT
+    reason: "Stable IDs and separated canonical/exact-file hashes were judged to close all B v1 binding issues."
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-C-002
+    decision: ACCEPT
+    reason: "Atomic bundle, stable bindings, correct asymptotic derivation, exact source scope."
+    evidence_label: decision_rationale
+  - decision_ref: AD-LATIN-D-002
+    decision: ACCEPT
+    reason: "Atomic bundle, stable bindings, correct strong-line slicing, fixed-d source scope."
+    evidence_label: decision_rationale
+issue_log:
+  - issue_id: ISS-LATIN-0001
+    category: scheduling
+    detected_by: research_mentor
+    impact: "First adversarial attempt submitted no artifact."
+    resolution: "Fresh-context retry with a smaller five-claim contract."
+    closure: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-LATIN-0002
+    category: scope
+    detected_by: research_mentor
+    impact: "Initial plans overstated closure of the original problem."
+    resolution: "Scope-only revisions; each plan closes only A/B/C/D and leaves the main problem OPEN."
+    closure: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-LATIN-0003
+    category: scheduling
+    detected_by: research_mentor
+    impact: "First proof-planning attempt submitted no artifact."
+    resolution: "Fresh-context retry with a smaller approved-evidence contract."
+    closure: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-LATIN-0004
+    category: admission_packaging
+    detected_by: scientific_reviewer
+    impact: "A/B mathematically correct units could not be admitted from v1 packages."
+    resolution: "v2 packages used full stable IDs and separated content hashes from exact-file hashes."
+    closure: resolved_with_B_requirement_rationale_gap
+    evidence_label: decision_rationale
+  - issue_id: RR-ISS-LATIN-001
+    category: process_ledger
+    detected_by: research_retrospector
+    impact: "Manifest business outcome and ledger terminal state disagree."
+    resolution: "None; retrospector is read-only."
+    closure: open
+    basis_refs: [manifest.status, manifest.completed_at, EV-LATIN-0024]
+    evidence_label: record_gap
+  - issue_id: RR-ISS-LATIN-002
+    category: chronology
+    detected_by: research_retrospector
+    impact: "Recorded wall-clock chronology is causally impossible for structural exploration and mentor selection."
+    resolution: "Narrative uses dependency order and preserves the conflicting timestamps."
+    closure: open
+    basis_refs: [EV-LATIN-0004, EV-LATIN-0008, EV-LATIN-0012]
+    evidence_label: record_gap
+  - issue_id: RR-ISS-LATIN-003
+    category: handoff_contract
+    detected_by: research_retrospector
+    impact: "Post-proof cross-role transfers require retrospective reconstruction."
+    resolution: "Inferred edges are labelled retrospective_inference."
+    closure: open
+    basis_refs: [EV-LATIN-0012, EV-LATIN-0013, EV-LATIN-0014, EV-LATIN-0015, EV-LATIN-0016, EV-LATIN-0020, EV-LATIN-0021, EV-LATIN-0022, EV-LATIN-0023, EV-LATIN-0024]
+    evidence_label: record_gap
+  - issue_id: RR-ISS-LATIN-004
+    category: governance
+    detected_by: research_retrospector
+    impact: "B v1 required a new proof and re-verification, but B v2 accepted the original proof/report versions without an explicit requirement-disposition note."
+    resolution: "No conclusion change; request a future explicit waiver/supersession rationale."
+    closure: open
+    basis_refs: [AD-LATIN-B-001, AD-LATIN-B-002]
+    evidence_label: record_gap
+alternative_branches:
+  - {branch_ref: BRANCH-LATIN-SIMPLE-CLOSED-FORM, status: open, reason: "General exact formulas exist, but no easily computable simple expression was found and 'closed form' was not formally defined.", evidence_label: decision_rationale}
+  - {branch_ref: BRANCH-LATIN-N12-EXACT, status: NEEDS_EVIDENCE, reason: "Recorded sources verify exact counts only through n=11; no-result evidence is not nonexistence evidence.", evidence_label: decision_rationale}
+  - {branch_ref: BRANCH-LATIN-INDEPENDENT-SLICES, status: rejected, reason: "n=2 repeated-slice counterexample.", evidence_label: decision_rationale}
+  - {branch_ref: BRANCH-LATIN-UNCONSTRAINED-HIGH-D-GLUING, status: rejected, reason: "n=2 repeated-Latin-slice counterexample.", evidence_label: decision_rationale}
+  - {branch_ref: BRANCH-LATIN-ORBIT-COUNT-TIMES-GROUP-SIZE, status: rejected, reason: "Nontrivial stabilizers prevent a uniform (n!)^3 multiplier.", evidence_label: decision_rationale}
+  - {branch_ref: exact_state_dynamic_programming, status: limited_open, reason: "Exact and executable, but not a simple scalar recurrence or efficiency result.", evidence_label: artifact_fact}
+system_observations:
+  - observation_id: SYS-LATIN-001
+    category: isolation
+    statement: "Four exploration roles and four independent verifications carry explicit isolation attestations; no submitted violation was recorded."
+    refs: [raw-ideas.yaml, structural-candidates.yaml, retrieval-artifacts.yaml, attack-findings.yaml, verification-A.yaml, verification-B.yaml, verification-C.yaml, verification-D.yaml]
+    evidence_label: artifact_fact
+  - observation_id: SYS-LATIN-002
+    category: scheduling
+    statement: "Fresh-context retries recovered both an adversarial timeout and a proof-planning timeout without role mixing."
+    refs: [ISS-LATIN-0001, ISS-LATIN-0003, Q-LATIN-0001]
+    evidence_label: execution_fact
+  - observation_id: SYS-LATIN-003
+    category: admission_packaging
+    statement: "Fail-closed scientific review isolated binding errors while preserving mathematical PASS findings."
+    refs: [AD-LATIN-A-001, AD-LATIN-B-001]
+    evidence_label: decision_rationale
+  - observation_id: SYS-LATIN-004
+    category: auditability
+    statement: "The manifest's nonterminal status, timestamp conflict, and missing late HandoffEdges prevent a fully complete process trace."
+    refs: [manifest.yaml]
+    evidence_label: record_gap
+improvement_actions:
+  - action_id: IMP-LATIN-001
+    issue_ref: RR-ISS-LATIN-001
+    priority: P0
+    owner: scheduler_maintainer
+    action: "Atomically finalize manifest status, completed_at, and terminal artifacts after controlled storage."
+  - action_id: IMP-LATIN-002
+    issue_ref: RR-ISS-LATIN-002
+    priority: P0
+    owner: scheduler_maintainer
+    action: "Validate parent-before-child timestamps or record a separate monotone logical sequence."
+  - action_id: IMP-LATIN-003
+    issue_ref: RR-ISS-LATIN-003
+    priority: P0
+    owner: scheduler_maintainer
+    action: "Auto-create HandoffEdges for proof-to-verification, verification-to-review, and review-to-storage transfers."
+  - action_id: IMP-LATIN-004
+    issue_ref: ISS-LATIN-0004
+    priority: P1
+    owner: admission_packager
+    action: "Schema-validate full ArtifactRef IDs/versions and separate content_hash from exact_file_hash before review."
+  - action_id: IMP-LATIN-005
+    issue_ref: RR-ISS-LATIN-004
+    priority: P1
+    owner: scientific_reviewer
+    action: "Record each prior required action as satisfied, superseded, or waived with an explicit basis."
+  - action_id: IMP-LATIN-006
+    issue_ref: ISS-LATIN-0002
+    priority: P1
+    owner: proof_planner
+    action: "Default closes_original_problem to false and gate it independently from closes_knowledge_unit."
+unresolved_items:
+  - item_id: UNRES-LATIN-001
+    statement: "The true completion event/time for the RunManifest is not recorded."
+    refs: [manifest.status, manifest.completed_at, EV-LATIN-0024]
+    evidence_label: record_gap
+  - item_id: UNRES-LATIN-002
+    statement: "The true wall-clock time of structural exploration cannot be recovered from the conflicting public records."
+    refs: [EV-LATIN-0004, EV-LATIN-0008, EV-LATIN-0012]
+    evidence_label: record_gap
+  - item_id: UNRES-LATIN-003
+    statement: "No public decision note explains why B v1's new-proof/reverification requirement was not followed literally before B v2 acceptance."
+    refs: [AD-LATIN-B-001, AD-LATIN-B-002]
+    evidence_label: record_gap
+  - item_id: UNRES-LATIN-004
+    statement: "Simple closed form, exact n=12, and variable-d asymptotics remain outside the confirmed results."
+    refs: [D-LATIN-20260805-001, APPROVAL-LATIN-20260805-001]
+    evidence_label: decision_rationale
+traceability:
+  manifest_ref: "runs/RUN-LATIN-20260805-001/manifest.yaml#sha256:0d7a6a1f5f038608fa3c58b1f8f5143f2d6134aef82d598d0747babc9ecc5f98"
+  covered_event_ids:
+    - EV-LATIN-0001
+    - EV-LATIN-0002
+    - EV-LATIN-0003
+    - EV-LATIN-0004
+    - EV-LATIN-0005
+    - EV-LATIN-0006
+    - EV-LATIN-0007
+    - EV-LATIN-0008
+    - EV-LATIN-0009
+    - EV-LATIN-0010
+    - EV-LATIN-0011
+    - EV-LATIN-0012
+    - EV-LATIN-0013
+    - EV-LATIN-0014
+    - EV-LATIN-0015
+    - EV-LATIN-0016
+    - EV-LATIN-0017
+    - EV-LATIN-0018
+    - EV-LATIN-0019
+    - EV-LATIN-0020
+    - EV-LATIN-0021
+    - EV-LATIN-0022
+    - EV-LATIN-0023
+    - EV-LATIN-0024
+  covered_queue_ids: [Q-LATIN-0001]
+  missing_event_ids: []
+  missing_trail_ids: []
+  missing_handoff_edge_descriptions:
+    - proof_constructor_to_independent_verifier
+    - independent_verifier_to_scientific_reviewer
+    - scientific_reviewer_to_controlled_storage
+  unsupported_claims: []
+  inference_labels_used: true
+  evidence_labels_used:
+    - artifact_fact
+    - decision_rationale
+    - execution_fact
+    - retrospective_inference
+    - record_gap
+stop_reason: >-
+  All available terminal artifacts, submitted exploration candidates, retrieval rows,
+  decisions, proofs, verifications, review outcomes, and knowledge units are covered.
+  INCOMPLETE_TRACE is required only because the process ledger has unresolved terminal,
+  chronology, and handoff-record gaps.

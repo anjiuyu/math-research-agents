@@ -1,0 +1,95 @@
+schema_version: "1.0"
+id: AD-LATIN-B-001
+bundle_id: AB-LATIN-B-001
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+decision: QUARANTINE
+destination: RESEARCH_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+verification_report_hash: "sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-B-001 只声明一个知识单元、一份证明和一份独立验证报告。"
+      - "知识单元仅包含同一结论的三种精确等价编码及其系数表示，不混入算法、闭式不存在性或独立例子。"
+  - name: artifact_binding
+    status: FAIL
+    evidence:
+      - "ProblemSpec 引用 ID、版本及声明范围摘要均一致；按其 hash_scope 重算得到 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2。"
+      - "包内 proof_ref 使用 FPA-LATIN-B@1，但证明头和验证报告均使用 FPA-LATIN-B-001；ID 不精确一致。"
+      - "证明文件整体 SHA-256 为 sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd，但证明工件自身未声明 content_hash/hash_scope。"
+      - "包内 verification_report_ref 使用 VR-LATIN-B@1#sha256:cb26d93bbc309689ba261dce2fadc5d8566c0f9c57d3f3d5b2f68d0dfa4a2cda；报告自身 ID 为 VR-LATIN-B-001，且按报告声明的 hash_scope 重算内容摘要为 sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f。"
+      - "sha256:cb26d93bbc309689ba261dce2fadc5d8566c0f9c57d3f3d5b2f68d0dfa4a2cda 是包含顶层 content_hash 行的验证报告整体文件哈希，不是报告声明的内容摘要。"
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "所读验证报告 decision=PASSED，fresh_context=true，allowed_inputs_only=true，forbidden_context_observed=false。"
+      - "报告 residual_uncertainties 为空，并逐项检查了轴线双射、切片有序性、指数判别、边界 n=1 与表示范围。"
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "A(i,j)=k 与 T(i,j,k)=1 的逐格互逆构造精确对应函数性、行排列性和列排列性。"
+      - "固定 k 的切片是置换矩阵；跨 k 的逐格恰一条件等价于切片两两不交并覆盖网格。"
+      - "per(X)^n 的展开由有序置换 n 元组索引，目标单项式的每个指数为 1 当且仅当切片逐格恰一，因此其系数恰计数固定标号拉丁方。"
+  - name: provenance_traceability
+    status: PASS
+    evidence:
+      - "RET-LATIN-004 定位到 Douglas S. Stones, The Many Formulae for the Number of Latin Rectangles, Theorem 5.1, DOI 10.37236/487。"
+      - "原论文定理对 1<=k<=n 的 k×n 拉丁矩形给出矩形永久式系数公式；本知识单元是 k=n 的正当特化。"
+      - "证明已从永久式定义自足推导该特化，外部来源只作一致性核验。"
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "核心结论仅依赖有限集合、显式双射和形式多项式展开，不依赖未提供的软件或数值计算。"
+      - "验证报告中的 n=1,2,3,4 穷举只是旁证，不承担证明义务。"
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "适用范围明确为所有正整数 n，X 含 n^2 个彼此独立的交换不定元，切片按固定符号 k 有序标号。"
+      - "兼容性明确要求置换矩阵支撑两两不交且逐格覆盖，不能解释为独立选择 n 个切片。"
+      - "结论仅为精确编码与系数表示；证明和审稿包均排除 polynomial_time_algorithm、easy_closed_form 与 independent_slice_product。"
+      - "主计数问题仍标记为 OPEN，没有把该表示包装为高效算法、易计算闭式或一般闭式解。"
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "包声明 library_view_version=empty；本次没有可比较的现存条目或冲突。"
+  - name: governance
+    status: FAIL
+    evidence:
+      - "证明及验证报告的不可变 ID/摘要引用不一致，使审计链无法按 ArtifactRef 契约机器解析。"
+      - "未观察到隔离违规或来源争议；隔离原因仅为绑定完整性失败。"
+findings:
+  - id: R-B-001
+    severity: BLOCKING
+    category: BINDING
+    location: "admission-bundle-B.yaml: proof_ref; final-proof-B.md: artifact_id; verification-B.yaml: proof_id"
+    finding: "proof_ref 的工件 ID 为 FPA-LATIN-B，而证明和验证报告绑定的 ID 为 FPA-LATIN-B-001；证明工件自身还缺少契约要求的 content_hash/hash_scope。"
+    required_action: "签发带稳定 artifact_id、artifact_version、content_hash 与 hash_scope 的新证明工件版本；任何内容或元数据修订均须生成新摘要，并重新独立验证。"
+  - id: R-B-002
+    severity: BLOCKING
+    category: BINDING
+    location: "admission-bundle-B.yaml: verification_report_ref; verification-B.yaml: id, hash_scope, content_hash"
+    finding: "verification_report_ref 的 ID 缩写与报告 ID 不同，并引用整体文件哈希 cb26…，而报告声明范围的内容摘要是 af8c…；这构成摘要绑定冲突。"
+    required_action: "在新验证报告完成后创建新的单一 AdmissionBundle，精确引用报告的完整 ID、版本和其声明 hash_scope 下的 content_hash；不得沿用本包静默改写。"
+  - id: R-B-003
+    severity: MAJOR
+    category: GOVERNANCE
+    location: "AB-LATIN-B-001 artifact chain"
+    finding: "虽然数学内容与来源范围通过审查，但当前包不能唯一、机器可执行地解析到契约一致的证明与验证报告。"
+    required_action: "保留本决策和原包为不可变审计记录；完成新证明、新验证和新审稿运行前，不得写入 Knowledge Database。"
+admission_manifest: null
+rationale: >-
+  数学主张本身通过范围与正确性审查：对每个 n>=1，固定标号拉丁方与
+  强轴线三维 0-1 数组、按符号有序标号且逐格恰一覆盖的置换矩阵切片族
+  互相双射，并且 L_n=[prod_{i,j} x_ij]per(X)^n。该式只是一项精确
+  系数表示；它不蕴含多项式时间算法、易计算闭式、切片独立乘积或一般
+  闭式解。Stones Theorem 5.1 的实际范围是 1<=k<=n 的 k×n 拉丁矩形，
+  本结论是 k=n 特化。尽管如此，AdmissionBundle 对证明和验证报告的
+  工件 ID 不精确一致，且验证报告引用采用整体文件哈希而不是其声明范围
+  content_hash。依 scientific-reviewer 的 fail-closed 与摘要冲突隔离规则，
+  本包必须 QUARANTINE 到 Research Database，不能进入 Knowledge Database。
+created_at: "2026-08-05T16:15:01+08:00"
+producer_role: scientific-reviewer
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:229c03a5ba0cd9cda1d4c1638d757e003ae5d02f322b309821c3a48c7ad35137"

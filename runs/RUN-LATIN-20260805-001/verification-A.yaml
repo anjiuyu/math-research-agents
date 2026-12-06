@@ -1,0 +1,132 @@
+schema_version: "1.0"
+id: VR-LATIN-A-001
+artifact_type: VerificationReport
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+decision: PASSED
+status: COMPLETED
+problem_spec_id: P-LATIN-20260805-001
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+problem_spec_file_hash: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+problem_spec_hash_scope: "SHA-256 of UTF-8 file content with the top-level content_hash line omitted"
+problem_spec_declared_hash_verified: true
+proof_id: FPA-LATIN-A-001
+proof_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+proof_file_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+proof_hash_scope: "SHA-256 of the complete UTF-8 file bytes"
+verified_inputs:
+  - path: runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    role: frozen_problem_spec
+    exact_file_hash: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+    artifact_content_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  - path: runs/RUN-LATIN-20260805-001/final-proof-A.md
+    role: frozen_final_proof
+    exact_file_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+  business_inputs_observed:
+    - runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    - runs/RUN-LATIN-20260805-001/final-proof-A.md
+  governance_files_observed:
+    - agents/PROTOCOL.md
+    - agents/ARTIFACTS.md
+    - agents/registry.yaml
+    - agents/audit/independent-verifier.md
+  declaration: "未读取证明计划、探索产物、导师决定、证明者私有材料、其他 Agent memory、过程日志或 manifest。"
+checks:
+  - name: frozen_input_and_digest_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec 的 status 为 FROZEN，版本为 1。"
+      - "FinalProofArtifact 的 freeze_status 为 FROZEN_FOR_VERIFICATION，artifact_version 为 1。"
+      - "证明中的 problem_ref 与 ProblemSpec 的 id、version 及按声明范围重算的内容摘要完全一致。"
+  - name: statement_match
+    status: PASS
+    evidence:
+      - "证明结论是对所有 n>=1 的 L_n=n!(n-1)!R_n，恰好核验 ProblemSpec 中 UPC-LATIN-001 的待审计主张。"
+      - "L_n 与 R_n 均沿用 ProblemSpec 的固定标号及约化定义，未偷换对象、量词或结论强度。"
+      - "该知识单元被明确限定为可靠部分结果，没有宣称完成更广的 COMPUTE 主目标。"
+  - name: symbol_normalization_bijection
+    status: PASS
+    evidence:
+      - "第一行 j↦A(1,j) 是双射；公式 sigma(A(1,j))=j 因而定义唯一的 sigma∈S_n。"
+      - "统一施加符号置换把每一行、每一列的排列复合为排列，保持拉丁条件。"
+  - name: row_normalization_bijection
+    status: PASS
+    evidence:
+      - "标准化后的第一列 r↦B(r,1) 是双射；q(i) 由 B(q(i),1)=i 唯一确定。"
+      - "由 B(1,1)=1 可得 q(1)=1，故行重排保持第一行的位置及标准次序。"
+  - name: encoding_well_defined_and_injective
+    status: PASS
+    evidence:
+      - "C(i,j)=sigma(A(q(i),j)) 同时具有标准第一行和第一列，故 Phi(A) 落在指定直积中。"
+      - "sigma、q、C 依次唯一确定；A(r,j)=sigma^{-1}(C(q^{-1}(r),j)) 给出单射恢复公式。"
+  - name: inverse_map_and_surjectivity
+    status: PASS
+    evidence:
+      - "对任意约化 C、任意 sigma∈S_n 及任意固定 1 的 q，Psi(C,sigma,q)(r,j)=sigma^{-1}(C(q^{-1}(r),j)) 仍为拉丁方。"
+      - "从该 A 重新规范化得到原 sigma、原 q 与原 C，且 Psi∘Phi 与 Phi∘Psi 均逐项为恒等。"
+  - name: parameter_uniqueness_and_independence
+    status: PASS
+    evidence:
+      - "每个 A 的 sigma 和 q 均唯一，不存在重复编码。"
+      - "逆映射对直积中的每个三元组均有定义，证明 sigma 与 q 可独立任取；参数空间大小分别为 n! 与 (n-1)!。"
+  - name: counting_convention
+    status: PASS
+    evidence:
+      - "左侧计数的是固定行、列、符号标号的全部拉丁方；右侧 R_n 计数第一行、第一列均为 1,...,n 的约化方阵。"
+      - "规范化只使用符号置换和保持第一行位置的行置换，未按同构类、主类或其他商集计数，也未引入额外列置换因子。"
+      - "双射与乘法原理给出恰好 n!(n-1)! 的纤维大小。"
+  - name: n_equals_one_boundary
+    status: PASS
+    evidence:
+      - "n=1 时唯一拉丁方和唯一约化拉丁方均为 [1]，S_1 与固定 1 的行置换集合均为单元素集。"
+      - "采用标准约定 0!=1，公式化为 L_1=1!0!R_1=1。"
+  - name: theorem_use_and_self_containment
+    status: PASS
+    evidence:
+      - "核心证明仅使用 ProblemSpec 定义、有限集合上的双射/逆映射、置换复合与乘法原理；无需关键外部定理。"
+      - "来源段明确说明 RET-LATIN-001 不替代双射证明，故结论不依赖未核验外部证据。"
+  - name: main_problem_open_boundary
+    status: PASS
+    evidence:
+      - "证明显式标记 main_problem_status: OPEN。"
+      - "证明明确排除 R_n 的一般公式、简单闭式不存在性、n=12 精确值与高维渐近，未把部分结果包装为主问题的完整解决。"
+  - name: finite_exhaustive_sanity_check
+    status: PASS
+    evidence:
+      - "独立穷举 n=1,2,3,4 得 L_n=1,2,12,576 与 R_n=1,1,1,4。"
+      - "对应纤维大小分别为 1,2,12,144，均等于 n!(n-1)!；所有枚举对象均通过显式编码后解码回原对象。"
+issues: []
+theorem_checks:
+  - theorem: "有限集合双射具有唯一逆映射"
+    status: PASS
+    applicability: "第一行、第一列均由拉丁条件保证为 [n] 上的排列。"
+  - theorem: "有限直积的乘法计数原理"
+    status: PASS
+    applicability: "Phi 与 Psi 已证明在三个有限参数集之间构成双射。"
+tool_checks:
+  - tool: "SHA-256 file hashing"
+    purpose: "精确绑定两份允许业务输入"
+    result: "problem-spec.yaml 完整文件摘要为 sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406；final-proof-A.md 完整文件摘要为 sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac。"
+  - tool: "declared hash recomputation"
+    purpose: "按 ProblemSpec 声明的 hash_scope 核验其内嵌内容摘要"
+    result: "移除顶层 content_hash 行后重算得到 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2，与声明值及证明 problem_ref 一致。"
+  - tool: "independent finite exhaustive enumerator"
+    purpose: "复核 n=1..4 的计数、纤维大小与显式逆映射"
+    result: "n=1:(L,R,fiber)=(1,1,1)；n=2:(2,1,2)；n=3:(12,1,12)；n=4:(576,4,144)；全部 identity=true 且 inverse_ok=true。"
+residual_uncertainties: []
+scope_disposition:
+  verified_knowledge_unit: "对所有正整数 n，L_n=n!(n-1)!R_n。"
+  main_problem_status: OPEN
+  not_verified_or_claimed:
+    - "R_n 的一般公式"
+    - "一般简单闭式不存在"
+    - "n=12 的精确值"
+    - "高维推广或渐近结论"
+created_at: "2026-08-05T16:05:51+08:00"
+producer_role: independent-verifier
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5"

@@ -1,0 +1,26 @@
+bundle_id: AB-LATIN-B-003
+bundle_version: 3
+supersedes: AB-LATIN-B-002
+requirement_disposition:
+  source_decision: AD-LATIN-B-001
+  new_proof_version: satisfied_by_FPA-LATIN-B-002
+  new_independent_verification: satisfied_by_VR-LATIN-B-002
+  preserve_v1_records: satisfied
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_ref: "FPA-LATIN-B-002@2#sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+verification_report_ref: "VR-LATIN-B-002@1#sha256:f3710ab62020ce1eb47bf7009380c4098127255373cccd3f4a12e3e9a6d59b63"
+exact_file_bindings:
+  proof_sha256: "b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+  verification_report_sha256: "97c8de89a2fbdc9d53fc9a6b864d0d9176faec7afdcad8ef3752453943bca61b"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  verified_proof_hash: "sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+  verified_proof_exact_file_hash: "sha256:b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+  isolation_attestation: true
+provenance_refs: [RET-LATIN-004]
+library_view_version: empty
+scope_claims: ["L_n counts strong-line 3D 0-1 arrays and ordered compatible permutation-matrix slices.", "L_n=[prod_ij x_ij]per(X)^n."]
+exclusions: [polynomial_time_algorithm, easy_closed_form, independent_slice_product]
+status: ready_for_review

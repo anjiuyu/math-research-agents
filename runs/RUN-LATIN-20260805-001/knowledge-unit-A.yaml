@@ -1,0 +1,8 @@
+knowledge_unit_id: KU-LATIN-A-NORMALIZATION
+status: CONFIRMED
+admission_decision_ref: AD-LATIN-A-002
+statement: "For every n>=1, L_n=n!(n-1)!R_n under the frozen labelled convention."
+proof_ref: FPA-LATIN-A-001
+verification_ref: VR-LATIN-A-001
+scope: exact_identity
+main_problem_status: OPEN

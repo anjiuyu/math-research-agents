@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "AD-AGMRING-E-001",
+  "bundle_id": "AB-AGMRING-E-001",
+  "knowledge_unit_id": "KU-AGMRING-E-EVEN-CYCLES",
+  "decision": "ACCEPT",
+  "destination": "KNOWLEDGE_DATABASE",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_hash": "sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166",
+  "verification_report_hash": "sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749",
+  "gate_checks": [
+    {
+      "name": "bundle_atomicity",
+      "status": "PASS",
+      "evidence": [
+        "AB-AGMRING-E-001 v1 binds exactly one knowledge unit, one frozen ProblemSpec version, one FinalProofArtifact, and one independent VerificationReport.",
+        "The convergence theorem, invariant-mean properties, eventual transverse-rate upper bound, subsystem statements, and conditional arrangement/orientation extensions are components of one unified even-cycle theorem under the same frozen forward convention and lifecycle.",
+        "The separately identified OPEN and NEEDS_EVIDENCE items are scope exclusions, not additional admitted knowledge units."
+      ]
+    },
+    {
+      "name": "artifact_binding",
+      "status": "PASS",
+      "evidence": [
+        "The supplied AdmissionBundle byte SHA-256 is 23e0a4413a50f46f258c2440cfbabe325fca169dd15403cc068866f1cd685bfb.",
+        "The active hash policy byte SHA-256 is b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6 and requires exact-byte SHA-256 bindings without normalization or reserialization.",
+        "problem-spec.yaml, final-proof-E.md, and verification-E-v1-payload.json have exact byte hashes 691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc, afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166, and 17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749, respectively.",
+        "The bundle refs and the verification report's internal P-AGMRING-001 v1 / FPA-AGMRING-E-001 v1 bindings match those exact hashes."
+      ]
+    },
+    {
+      "name": "independent_verification",
+      "status": "PASS",
+      "evidence": [
+        "VR-AGMRING-E-001 v1 has decision PASSED, no issues, and an empty residual_uncertainties array.",
+        "Its isolation attestation records fresh_context=true, allowed_inputs_only=true, forbidden_context_observed=false, and enumerates both allowed and explicitly unaccessed inputs.",
+        "The verifier bound the same frozen ProblemSpec and final proof byte hashes carried by the bundle."
+      ]
+    },
+    {
+      "name": "scientific_correctness",
+      "status": "PASS",
+      "evidence": [
+        "The direct S/Q Lyapunov identities, compact positive trapping, equality-locus argument, and omega-limit uniqueness prove consensus and exclude non-diagonal finite positive cycles for every even N under the frozen convention.",
+        "The invariant-mean bounds and regularity, dissipation series, Fourier linearization, transverse norm cos(pi/N), eventual orbitwise upper factor, and stated invariant subsystems are supported by complete analytic arguments.",
+        "The independent verification separately checked all fifteen proof obligations and reported no unresolved mathematical uncertainty within the approved scope."
+      ]
+    },
+    {
+      "name": "provenance_traceability",
+      "status": "PASS",
+      "evidence": [
+        "The proof identifies the frozen ProblemSpec, approved proof-plan ref, upstream confirmed knowledge units, and the only nontrivial external theorem used.",
+        "The cited primary source is Paweł Pasteczka, Invariance Property for Extended Means, Results in Mathematics 78, 146 (2023), DOI 10.1007/s00025-023-01922-6; its incidence-graph definition, Proposition 1, and Theorem 2 support the uses stated in the proof.",
+        "The byte hashes recorded for KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, and KU-AGMRING-D-EXACT-RATE match the current read-only knowledge-library files."
+      ]
+    },
+    {
+      "name": "reproducibility",
+      "status": "PASS",
+      "evidence": [
+        "All admission-critical inputs are immutable exact-byte payloads with independently recomputed SHA-256 values.",
+        "The admitted result is established analytically from displayed definitions and formulas; no numerical or formal-tool output is proof-critical.",
+        "The verifier's finite computations are explicitly corroborative only and include their input scope and result summaries."
+      ]
+    },
+    {
+      "name": "expression_and_scope",
+      "status": "PASS",
+      "evidence": [
+        "The theorem quantifies over every even N>=2 and every positive initial vector under the explicitly frozen forward convention.",
+        "The rate statement is correctly limited to an eventual orbitwise upper contraction factor r_N+epsilon, with n_0 depending on the orbit and epsilon; it is not promoted to an exact or uniform ratio claim.",
+        "The complete exact orbitwise classification for N>4 and closed-form characterizations of K_N remain OPEN, novelty remains NEEDS_EVIDENCE, and reducible local-orientation graphs receive no unconditional consensus claim."
+      ]
+    },
+    {
+      "name": "library_consistency",
+      "status": "PASS",
+      "evidence": [
+        "The read-only knowledge view contains only the confirmed B, C, and D units; no existing KU-AGMRING-E-EVEN-CYCLES entry or conflicting claim was found.",
+        "The N=4 statements in the E theorem agree with the confirmed convergence, invariant-mean, and exact-rate units and use them as upstream knowledge.",
+        "The existing B, C, and D entries remain independently useful narrower units and are not superseded by this admission."
+      ]
+    },
+    {
+      "name": "governance",
+      "status": "PASS",
+      "evidence": [
+        "The audit chain identifies run, producers, artifact IDs and versions, exact integrity bindings, proof-plan provenance, verification status, and isolation attestations.",
+        "No isolation violation, provenance dispute, undisclosed conflicting claim, suspected fabrication, or security concern is present in the supplied record.",
+        "The decision payload intentionally contains no field claiming its own content hash; controlled storage must keep its byte hash externally, and no knowledge-library mutation is performed by the reviewer.",
+        "The admission manifest declares no supersession; novelty and all OPEN items remain outside the confirmed claim set."
+      ]
+    }
+  ],
+  "findings": [],
+  "admission_manifest": {
+    "entry_type": "THEOREM",
+    "canonical_title": "Even-cycle alternating arithmetic-geometric mean iteration under the frozen forward convention",
+    "scope_labels": [
+      "positive-cone",
+      "even-cycles-N>=2",
+      "alternating-arithmetic-geometric-means",
+      "frozen-forward-neighbor-convention",
+      "global-consensus-and-periodic-orbits",
+      "invariant-limit-mean-and-dissipation-series",
+      "Fourier-linearization-and-eventual-rate-upper-bound",
+      "conditional-label-and-orientation-extensions"
+    ],
+    "source_links": [
+      "https://doi.org/10.1007/s00025-023-01922-6"
+    ],
+    "supersedes": [],
+    "review_status": "CONFIRMED"
+  },
+  "rationale": "All nine admission gates pass. The bundle is atomic under the declared composite-theorem boundary, exact-byte bindings are consistent end to end, the independent verification is PASSED with complete isolation and no residual uncertainty, the proof is mathematically adequate within its frozen scope, the external theorem and upstream knowledge are traceable, and the result is reproducible without proof-critical computation. The admission confirms only the proved even-cycle theorem and its stated conditional extensions; it does not confirm novelty, a closed form for K_N, a complete exact orbitwise rate classification for N>4, or consensus for reducible dependency graphs.",
+  "created_at": "2026-08-03T15:22:08.2622656+08:00",
+  "producer_role": "scientific-reviewer"
+}

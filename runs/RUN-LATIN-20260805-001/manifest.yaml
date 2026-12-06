@@ -1,0 +1,600 @@
+run_id: RUN-LATIN-20260805-001
+profile: research
+status: completed
+started_at: "2026-08-05T00:00:00+08:00"
+completed_at: "2026-08-05T17:05:00+08:00"
+event_order_policy: "parent_event_ids and listed event order are authoritative where recorded wall-clock timestamps conflict"
+problem_genesis_ref: "PG-LATIN-20260805-001@1#sha256:20d7929609e602a1c612fe23155905b5c8b284588562cf31281463a1a5d2b02f"
+problem_ref:
+  artifact_id: USER-LATIN-001
+  artifact_type: user_problem
+  version: 1
+  content_hash: "sha256:d8c443027aed313c09cf75b266880d01e2eaa76e5a4ad7debffed5335d88fdd1"
+  path: runs/RUN-LATIN-20260805-001/problem-original.md
+events:
+  - event_id: EV-LATIN-0001
+    timestamp: "2026-08-05T00:00:00+08:00"
+    stage: intake
+    role_id: research_mentor
+    action: run_created
+    input_refs: [USER-LATIN-001]
+    output_refs: [RUN-LATIN-20260805-001]
+    parent_event_ids: []
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0002
+    timestamp: "2026-08-05T15:24:44+08:00"
+    stage: formalization
+    role_id: problem_formalizer
+    action: problem_genesis_and_problem_spec_created
+    input_refs: [USER-LATIN-001]
+    output_refs: ["PG-LATIN-20260805-001@1#sha256:20d7929609e602a1c612fe23155905b5c8b284588562cf31281463a1a5d2b02f", "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"]
+    parent_event_ids: [EV-LATIN-0001]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0003
+    timestamp: "2026-08-05T15:37:43+08:00"
+    stage: independent_exploration
+    role_id: raw_idea_generator
+    action: ideas_and_research_trails_created
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: ["RAW-LATIN-BUNDLE-001@1#sha256:04269f44d23aab11f699268d5c48f9ecc853b194d38a28c4556a4fff8ec54232"]
+    parent_event_ids: [EV-LATIN-0002]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0004
+    timestamp: "2026-08-05T16:05:07+08:00"
+    stage: structural_exploration
+    role_id: structural_expander
+    action: structural_candidates_and_research_trails_created
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: ["STRUCTSET-LATIN-20260805-001@1#sha256:ebbdd15cef4caad5ca2905d2e2e6f9ba90e7cd5e6cc826841e3bfef0e7073e50"]
+    parent_event_ids: [EV-LATIN-0002]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0005
+    timestamp: "2026-08-05T15:37:50+08:00"
+    stage: literature_retrieval
+    role_id: knowledge_retriever
+    action: evidence_report_use_matrix_and_research_trail_created
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: ["RET-LATIN-REPORT-001@1#sha256:47b95cf04a26fbf50ef212a436141e8590a48bd93ba1fc944ab67eb4651ae7fb", "RET-LATIN-ARTIFACTS-001@1#sha256:5d19b9f7ff782c27ff04f8be56a6baed59cc3c80015b6bdb5d96d7563d357cc3"]
+    parent_event_ids: [EV-LATIN-0002]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0006
+    timestamp: "2026-08-05T15:43:00+08:00"
+    stage: adversarial_test
+    role_id: adversarial_attacker
+    action: first_attempt_interrupted_before_submission
+    input_refs: [P-LATIN-20260805-001]
+    output_refs: []
+    parent_event_ids: [EV-LATIN-0002]
+    decision_ref: null
+    status: ABSTAINED
+  - event_id: EV-LATIN-0007
+    timestamp: "2026-08-05T15:45:32+08:00"
+    stage: adversarial_test
+    role_id: adversarial_attacker
+    action: fresh_context_retry_findings_and_trails_created
+    input_refs: [P-LATIN-20260805-001, C1, C2, C3, C4, C5]
+    output_refs: ["ATK-LATIN-20260805-RETRY-001@1#sha256:391603ee45784e03516b5b8041412873b4ab07b3c5d8d768cecd44d1b5053c1a"]
+    parent_event_ids: [EV-LATIN-0006]
+    decision_ref: null
+    status: COUNTEREXAMPLE_FOUND
+  - event_id: EV-LATIN-0008
+    timestamp: "2026-08-05T15:48:00+08:00"
+    stage: mentor_selection
+    role_id: research_mentor
+    action: research_decision_and_candidate_ledger_created
+    input_refs: [RAW-LATIN-BUNDLE-001, STRUCTSET-LATIN-20260805-001, RET-LATIN-20260805-001, ATK-LATIN-20260805-RETRY-001]
+    output_refs: ["D-LATIN-20260805-001@1#sha256:e91f78c689a91ee05d4415444045483de99a3a44f776ae489fee8947e2433f0b"]
+    parent_event_ids: [EV-LATIN-0003, EV-LATIN-0004, EV-LATIN-0005, EV-LATIN-0007]
+    decision_ref: D-LATIN-20260805-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0009
+    timestamp: "2026-08-05T15:50:00+08:00"
+    stage: proof_planning
+    role_id: proof_planner
+    action: first_attempt_interrupted_before_submission
+    input_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001]
+    output_refs: []
+    parent_event_ids: [EV-LATIN-0008]
+    decision_ref: D-LATIN-20260805-001
+    status: ABSTAINED
+  - event_id: EV-LATIN-0010
+    timestamp: "2026-08-05T15:53:00+08:00"
+    stage: proof_planning
+    role_id: proof_planner
+    action: fresh_context_plans_created_then_scope_revised
+    input_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001, RET-LATIN-001, RET-LATIN-004, RET-LATIN-007, RET-LATIN-008, RET-LATIN-009]
+    output_refs: ["PT-LATIN-A-002#sha256:cdb09957929f99a5e82be988b0fde9fd7b5e3ac5b89ebf062a80ab2b3940c5b6", "PT-LATIN-B-002#sha256:ce02e9af6bf43851fa42baf2e9ad0ce295024957aa76eab6f97e942125fca3a5", "PT-LATIN-C-002#sha256:a14247ac74c3c2e45f6e75122afacb68c9eb8b154232e74fd5592c679b74f97e", "PT-LATIN-D-002#sha256:e8106ef27a200bd3adac028420604cecbe06747423a6006e347f5ee047743cf7"]
+    parent_event_ids: [EV-LATIN-0009]
+    decision_ref: D-LATIN-20260805-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0011
+    timestamp: "2026-08-05T15:54:00+08:00"
+    stage: proof_plan_approval
+    role_id: research_mentor
+    action: four_partial_knowledge_unit_plans_approved
+    input_refs: [PT-LATIN-A-002, PT-LATIN-B-002, PT-LATIN-C-002, PT-LATIN-D-002]
+    output_refs: ["APPROVAL-LATIN-20260805-001#sha256:5a559c553061b649af00caf66fe099c01c9a5c247f765e94e1309b071f658481"]
+    parent_event_ids: [EV-LATIN-0010]
+    decision_ref: D-LATIN-20260805-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0012
+    timestamp: "2026-08-05T16:01:00+08:00"
+    stage: proof_construction
+    role_id: proof_constructor
+    action: four_separate_frozen_proof_artifacts_created
+    input_refs: [P-LATIN-20260805-001, APPROVAL-LATIN-20260805-001]
+    output_refs: ["FPA-LATIN-A@1#sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac", "FPA-LATIN-B@1#sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd", "FPA-LATIN-C@1#sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0", "FPA-LATIN-D@1#sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"]
+    parent_event_ids: [EV-LATIN-0011]
+    decision_ref: APPROVAL-LATIN-20260805-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0013
+    timestamp: "2026-08-05T16:08:00+08:00"
+    stage: independent_verification_A
+    role_id: independent_verifier
+    action: verification_report_created
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-A]
+    output_refs: ["VR-LATIN-A@1#sha256:4f0293ab44e9ffd6855e26a7c0df2c3189a68c97917f856ebcf2a585d11a4a4f"]
+    parent_event_ids: [EV-LATIN-0012]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0014
+    timestamp: "2026-08-05T16:09:00+08:00"
+    stage: independent_verification_B
+    role_id: independent_verifier
+    action: verification_report_created
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-B]
+    output_refs: ["VR-LATIN-B@1#sha256:cb26d93bbc309689ba261dce2fadc5d8566c0f9c57d3f3d5b2f68d0dfa4a2cda"]
+    parent_event_ids: [EV-LATIN-0012]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0015
+    timestamp: "2026-08-05T16:10:01+08:00"
+    stage: independent_verification_C
+    role_id: independent_verifier
+    action: verification_report_created
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-C]
+    output_refs: ["VR-LATIN-C-001@1#sha256:65c9e9dc0c716eac3d3f16ada7964aea35dcd2fed0e3ce9aa4a1ffe2e4de6811"]
+    parent_event_ids: [EV-LATIN-0012]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0016
+    timestamp: "2026-08-05T16:11:29+08:00"
+    stage: independent_verification_D
+    role_id: independent_verifier
+    action: verification_report_created
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-D]
+    output_refs: ["VR-LATIN-D-001@1#sha256:e7b0ba8d9a656ee7f642c558a919e2d6e856541561b38c6f7535ac65b0151f74"]
+    parent_event_ids: [EV-LATIN-0012]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0017
+    timestamp: "2026-08-05T16:14:00+08:00"
+    stage: scientific_review_A_v1
+    role_id: scientific_reviewer
+    action: bundle_quarantined_for_binding_inconsistency
+    input_refs: [AB-LATIN-A-001]
+    output_refs: [AD-LATIN-A-001]
+    parent_event_ids: [EV-LATIN-0013]
+    decision_ref: AD-LATIN-A-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0018
+    timestamp: "2026-08-05T16:15:00+08:00"
+    stage: scientific_review_B_v1
+    role_id: scientific_reviewer
+    action: bundle_quarantined_for_binding_inconsistency
+    input_refs: [AB-LATIN-B-001]
+    output_refs: [AD-LATIN-B-001]
+    parent_event_ids: [EV-LATIN-0014]
+    decision_ref: AD-LATIN-B-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0019
+    timestamp: "2026-08-05T16:16:00+08:00"
+    stage: admission_packaging_v2
+    role_id: research_mentor
+    action: stable_artifact_refs_and_exact_file_bindings_separated
+    input_refs: [AD-LATIN-A-001, AD-LATIN-B-001, VR-LATIN-A-001, VR-LATIN-B-001, VR-LATIN-C-001, VR-LATIN-D-001]
+    output_refs: ["AB-LATIN-A-002#sha256:89a3ad673eee9430b34227ead867666df9270d31d2d8f840167e4a0bd9e71b6f", "AB-LATIN-B-002#sha256:7ea5ede3c6b0509781a121aacfe062f512dd8b5e638f1b12c0c9de3acfaf1574", "AB-LATIN-C-002#sha256:76626817fe0d77538612cf8c375dca1ea0a7f43a17001502aa8fa4f8bf9cace4", "AB-LATIN-D-002#sha256:4ec7b2f46732741c3ab22b96060c078e74e7b58747004dab136a99e39cd3db4a"]
+    parent_event_ids: [EV-LATIN-0017, EV-LATIN-0018, EV-LATIN-0015, EV-LATIN-0016]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0020
+    timestamp: "2026-08-05T16:20:00+08:00"
+    stage: scientific_review_A_v2
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-LATIN-A-002]
+    output_refs: ["AD-LATIN-A-002#sha256:03aadb885412d341eab221dc3c564a9926fd8f7e36372e64a6425268e416ede9"]
+    parent_event_ids: [EV-LATIN-0019]
+    decision_ref: AD-LATIN-A-002
+    status: COMPLETED
+  - event_id: EV-LATIN-0021
+    timestamp: "2026-08-05T16:22:00+08:00"
+    stage: scientific_review_B_v2
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-LATIN-B-002]
+    output_refs: ["AD-LATIN-B-002#sha256:aa75aaa366377cce8e42c918d835dfd2d3cb09b2ce8d3971a63bb3acbe76659e"]
+    parent_event_ids: [EV-LATIN-0019]
+    decision_ref: AD-LATIN-B-002
+    status: COMPLETED
+  - event_id: EV-LATIN-0022
+    timestamp: "2026-08-05T16:26:00+08:00"
+    stage: scientific_review_C_v2
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-LATIN-C-002]
+    output_refs: ["AD-LATIN-C-002#sha256:41a8701869be5134221ce1c29ce83f3cea0764c5b68e1aa11adb267a6bf74744"]
+    parent_event_ids: [EV-LATIN-0019]
+    decision_ref: AD-LATIN-C-002
+    status: COMPLETED
+  - event_id: EV-LATIN-0023
+    timestamp: "2026-08-05T16:29:00+08:00"
+    stage: scientific_review_D_v2
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-LATIN-D-002]
+    output_refs: ["AD-LATIN-D-002#sha256:32ed15ec1e0c47eb2899d60cb078e864b9a45e8000ba0d1c1d241984f7c7624f"]
+    parent_event_ids: [EV-LATIN-0019]
+    decision_ref: AD-LATIN-D-002
+    status: COMPLETED
+  - event_id: EV-LATIN-0024
+    timestamp: "2026-08-05T16:30:00+08:00"
+    stage: controlled_storage
+    role_id: controlled_storage
+    action: four_confirmed_knowledge_units_created
+    input_refs: [AD-LATIN-A-002, AD-LATIN-B-002, AD-LATIN-C-002, AD-LATIN-D-002]
+    output_refs: [KU-LATIN-A-NORMALIZATION, KU-LATIN-B-EXACT-ENCODINGS, KU-LATIN-C-BOUNDS-ASYMPTOTIC, KU-LATIN-D-HIGH-DIMENSION]
+    parent_event_ids: [EV-LATIN-0020, EV-LATIN-0021, EV-LATIN-0022, EV-LATIN-0023]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0025
+    timestamp: "2026-08-05T16:39:06+08:00"
+    stage: retrospective_v1
+    role_id: research_retrospector
+    action: incomplete_trace_report_created
+    input_refs: [RUN-LATIN-20260805-001, PG-LATIN-20260805-001, P-LATIN-20260805-001]
+    output_refs: ["RR-LATIN-001-MD#sha256:79f88b3f56f9dfbc393b45961cefb1be265a8bb217b8347f905d0f0e7b27caf9", "RR-LATIN-001-YAML#sha256:7946a522c2c71fe7b4c774bab691a009bd61abfb0537aff68a322c9374295fc2"]
+    parent_event_ids: [EV-LATIN-0024]
+    decision_ref: null
+    status: INCOMPLETE_TRACE
+  - event_id: EV-LATIN-0026
+    timestamp: "2026-08-05T16:42:00+08:00"
+    stage: proof_construction_B_v2
+    role_id: proof_constructor
+    action: governance_metadata_revision_signed_as_new_proof_version
+    input_refs: [FPA-LATIN-B-001, AD-LATIN-B-001]
+    output_refs: ["FPA-LATIN-B-002@2#sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"]
+    parent_event_ids: [EV-LATIN-0025]
+    decision_ref: AD-LATIN-B-001
+    status: COMPLETED
+  - event_id: EV-LATIN-0027
+    timestamp: "2026-08-05T16:44:03+08:00"
+    stage: independent_verification_B_v2
+    role_id: independent_verifier
+    action: fresh_verification_report_created
+    input_refs: [P-LATIN-20260805-001, FPA-LATIN-B-002]
+    output_refs: ["VR-LATIN-B-002@1#sha256:f3710ab62020ce1eb47bf7009380c4098127255373cccd3f4a12e3e9a6d59b63"]
+    parent_event_ids: [EV-LATIN-0026]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0028
+    timestamp: "2026-08-05T16:47:00+08:00"
+    stage: scientific_review_B_v3
+    role_id: scientific_reviewer
+    action: all_original_required_actions_satisfied_and_bundle_accepted
+    input_refs: ["AB-LATIN-B-003#sha256:47dc1d16560167a57d5f552b415599d556ba6bfa2509eca189192e39fcda39a6"]
+    output_refs: ["AD-LATIN-B-003#sha256:e81f402cabf17d664bed1647c145620f452672b50e478c9a0be1ce6b79cce53a"]
+    parent_event_ids: [EV-LATIN-0027]
+    decision_ref: AD-LATIN-B-003
+    status: COMPLETED
+  - event_id: EV-LATIN-0029
+    timestamp: "2026-08-05T16:48:00+08:00"
+    stage: controlled_storage_B_revision
+    role_id: controlled_storage
+    action: knowledge_unit_binding_updated_to_accepted_v3_lifecycle
+    input_refs: [AD-LATIN-B-003]
+    output_refs: [KU-LATIN-B-EXACT-ENCODINGS]
+    parent_event_ids: [EV-LATIN-0028]
+    decision_ref: AD-LATIN-B-003
+    status: COMPLETED
+  - event_id: EV-LATIN-0030
+    timestamp: "2026-08-05T16:49:00+08:00"
+    stage: final_synthesis
+    role_id: research_mentor
+    action: user_research_report_created
+    input_refs: [KU-LATIN-A-NORMALIZATION, KU-LATIN-B-EXACT-ENCODINGS, KU-LATIN-C-BOUNDS-ASYMPTOTIC, KU-LATIN-D-HIGH-DIMENSION]
+    output_refs: ["FINAL-REPORT@1#sha256:1ddb90441b9a0d332ff16b07475f5fba59e990cd4a886d1f50e4a63ea2b44ea2"]
+    parent_event_ids: [EV-LATIN-0029]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0031
+    timestamp: "2026-08-05T16:50:00+08:00"
+    stage: run_terminalization
+    role_id: research_mentor
+    action: manifest_completed_and_missing_handoff_edges_added
+    input_refs: [EV-LATIN-0030]
+    output_refs: [RUN-LATIN-20260805-001-COMPLETED]
+    parent_event_ids: [EV-LATIN-0030]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-LATIN-0032
+    timestamp: "2026-08-05T16:51:00+08:00"
+    stage: retrospective_v2
+    role_id: research_retrospector
+    action: completed_trace_repair_retrospective_created
+    input_refs: [RUN-LATIN-20260805-001, RR-LATIN-001-MD, AD-LATIN-B-003]
+    output_refs: ["RR-LATIN-002-MD#sha256:9b20ac87dd3af530f7bec6396387b9ad846d3c9b2c003ba82cfa764208f872f5", "RR-LATIN-002-YAML#sha256:94f16a0f60077f63bf9cebd44967813b2d6e3959a1aae3ba65a004204d23ad4c"]
+    parent_event_ids: [EV-LATIN-0031]
+    decision_ref: null
+    status: completed
+  - event_id: EV-LATIN-0033
+    timestamp: "2026-08-05T17:05:00+08:00"
+    stage: publication_cleanup
+    role_id: research_mentor
+    action: created_clean_publication_report_after_static_character_check
+    input_refs: [FINAL-REPORT, RR-LATIN-002-MD]
+    output_refs: ["FINAL-REPORT-v2#sha256:3b038655abeebe5a240b9d7c5994b88d7445fcba22a753a8392327cb6604c4c2"]
+    parent_event_ids: [EV-LATIN-0032]
+    decision_ref: null
+    status: completed
+queue_events:
+  - queue_id: Q-LATIN-0001
+    run_id: RUN-LATIN-20260805-001
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    priority: critical_path
+    required_input_refs: ["P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"]
+    context_policy: fresh
+    status: completed
+    blocked_by: concurrency_limit
+    created_at: "2026-08-05T15:25:00+08:00"
+    started_at: "2026-08-05T15:39:00+08:00"
+    completed_at: "2026-08-05T15:45:32+08:00"
+handoff_edges:
+  - edge_id: EDGE-LATIN-0001
+    from_role: problem_formalizer
+    to_role: raw_idea_generator
+    artifact_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    purpose: independent_candidate_generation
+    parent_artifact_refs: [PG-LATIN-20260805-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-LATIN-0002
+    from_role: problem_formalizer
+    to_role: structural_expander
+    artifact_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    purpose: independent_equivalence_and_generalization_analysis
+    parent_artifact_refs: [PG-LATIN-20260805-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-LATIN-0003
+    from_role: problem_formalizer
+    to_role: knowledge_retriever
+    artifact_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    purpose: independent_literature_and_known_results_audit
+    parent_artifact_refs: [PG-LATIN-20260805-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-LATIN-0004
+    from_role: raw_idea_generator
+    to_role: research_mentor
+    artifact_ref: RAW-LATIN-BUNDLE-001
+    purpose: candidate_selection
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: D-LATIN-20260805-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0005
+    from_role: structural_expander
+    to_role: research_mentor
+    artifact_ref: STRUCTSET-LATIN-20260805-001
+    purpose: equivalence_and_generalization_selection
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: D-LATIN-20260805-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0006
+    from_role: knowledge_retriever
+    to_role: research_mentor
+    artifact_ref: RET-LATIN-20260805-001
+    purpose: source_condition_and_known_result_selection
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: D-LATIN-20260805-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0007
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-LATIN-20260805-RETRY-001
+    purpose: reject_unconstrained_slicing_and_freeze_corrected_claims
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: D-LATIN-20260805-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0008
+    from_role: research_mentor
+    to_role: proof_planner
+    artifact_ref: D-LATIN-20260805-001
+    purpose: convert_selected_branches_into_four_separate_proof_plans
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: APPROVAL-LATIN-20260805-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0009
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: APPROVAL-LATIN-20260805-001
+    purpose: construct_four_separate_frozen_knowledge_unit_proofs
+    parent_artifact_refs: [PT-LATIN-A-002, PT-LATIN-B-002, PT-LATIN-C-002, PT-LATIN-D-002]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-LATIN-0010
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-LATIN-A-001
+    purpose: independent_verification_A
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: AD-LATIN-A-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0011
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-LATIN-B-001
+    purpose: independent_verification_B_v1
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: AD-LATIN-B-001
+    status: consumed
+  - edge_id: EDGE-LATIN-0012
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-LATIN-C-001
+    purpose: independent_verification_C
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: AD-LATIN-C-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0013
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-LATIN-D-001
+    purpose: independent_verification_D
+    parent_artifact_refs: [P-LATIN-20260805-001]
+    downstream_decision_ref: AD-LATIN-D-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0014
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: VR-LATIN-A-001
+    purpose: review_atomic_bundle_A
+    parent_artifact_refs: [FPA-LATIN-A-001]
+    downstream_decision_ref: AD-LATIN-A-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0015
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: VR-LATIN-C-001
+    purpose: review_atomic_bundle_C
+    parent_artifact_refs: [FPA-LATIN-C-001]
+    downstream_decision_ref: AD-LATIN-C-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0016
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: VR-LATIN-D-001
+    purpose: review_atomic_bundle_D
+    parent_artifact_refs: [FPA-LATIN-D-001]
+    downstream_decision_ref: AD-LATIN-D-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0017
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-LATIN-B-002
+    purpose: satisfy_quarantine_required_new_verification
+    parent_artifact_refs: [AD-LATIN-B-001]
+    downstream_decision_ref: AD-LATIN-B-003
+    status: consumed
+  - edge_id: EDGE-LATIN-0018
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: VR-LATIN-B-002
+    purpose: review_atomic_bundle_B_v3
+    parent_artifact_refs: [FPA-LATIN-B-002]
+    downstream_decision_ref: AD-LATIN-B-003
+    status: consumed
+  - edge_id: EDGE-LATIN-0019
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-LATIN-A-002
+    purpose: admit_confirmed_normalization_identity
+    parent_artifact_refs: [AB-LATIN-A-002]
+    downstream_decision_ref: AD-LATIN-A-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0020
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-LATIN-B-003
+    purpose: admit_confirmed_exact_encodings_after_full_required_revision
+    parent_artifact_refs: [AB-LATIN-B-003]
+    downstream_decision_ref: AD-LATIN-B-003
+    status: consumed
+  - edge_id: EDGE-LATIN-0021
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-LATIN-C-002
+    purpose: admit_confirmed_bounds_and_asymptotic
+    parent_artifact_refs: [AB-LATIN-C-002]
+    downstream_decision_ref: AD-LATIN-C-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0022
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-LATIN-D-002
+    purpose: admit_confirmed_high_dimensional_generalization
+    parent_artifact_refs: [AB-LATIN-D-002]
+    downstream_decision_ref: AD-LATIN-D-002
+    status: consumed
+  - edge_id: EDGE-LATIN-0023
+    from_role: controlled_storage
+    to_role: research_retrospector
+    artifact_ref: KU-LATIN-A-NORMALIZATION|KU-LATIN-B-EXACT-ENCODINGS|KU-LATIN-C-BOUNDS-ASYMPTOTIC|KU-LATIN-D-HIGH-DIMENSION
+    purpose: terminal_process_audit_after_all_confirmed_units
+    parent_artifact_refs: [AD-LATIN-A-002, AD-LATIN-B-003, AD-LATIN-C-002, AD-LATIN-D-002]
+    downstream_decision_ref: null
+    status: consumed
+terminal_artifacts:
+  - KU-LATIN-A-NORMALIZATION
+  - KU-LATIN-B-EXACT-ENCODINGS
+  - KU-LATIN-C-BOUNDS-ASYMPTOTIC
+  - KU-LATIN-D-HIGH-DIMENSION
+  - FINAL-REPORT
+  - FINAL-REPORT-v2
+  - RR-LATIN-002
+issues:
+  - issue_id: ISS-LATIN-0001
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-LATIN-0006, Q-LATIN-0001]
+    description: "The first adversarial run did not submit within the bounded exploration window."
+    resolution: "Interrupted it and launched a fresh-context retry with the same role and a smaller frozen five-claim contract; the retry submitted a complete isolated artifact."
+    status: resolved
+  - issue_id: ISS-LATIN-0002
+    category: scope
+    detected_by: research_mentor
+    affected_refs: [PT-LATIN-A-001, PT-LATIN-B-001, PT-LATIN-C-001, PT-LATIN-D-001]
+    description: "The first submitted plans incorrectly marked each partial knowledge unit as closing the original arbitrary-n counting problem."
+    resolution: "Required a scope-only revision: each plan now closes only A/B/C/D respectively, while the main problem remains OPEN."
+    status: resolved
+  - issue_id: ISS-LATIN-0003
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-LATIN-0009]
+    description: "The first proof-planning attempt did not submit within the bounded window."
+    resolution: "Used a fresh-context retry with a smaller approved-evidence contract; the retry delivered four plans and one scope revision."
+    status: resolved
+  - issue_id: ISS-LATIN-0004
+    category: admission_packaging
+    detected_by: scientific_reviewer
+    affected_refs: [AB-LATIN-A-001, AB-LATIN-B-001, AD-LATIN-A-001, AD-LATIN-B-001]
+    description: "The first bundles shortened artifact IDs and mixed exact-file hashes with declared stable content hashes."
+    resolution: "Created v2 bundles with exact artifact IDs, stable content hashes for ArtifactRefs, and separately named exact_file_bindings; A/C/D passed review. For B, the original stronger required actions were subsequently completed through proof v2, fresh verification v2, bundle v3, and review v3."
+    status: resolved
+  - issue_id: ISS-LATIN-0005
+    category: admission_governance
+    detected_by: research_retrospector
+    affected_refs: [AD-LATIN-B-001, AD-LATIN-B-002, RR-LATIN-001]
+    description: "B v2 had been accepted after packaging repair even though B v1 explicitly required a new proof version and fresh independent verification."
+    resolution: "Issued FPA-LATIN-B-002 with stable self-hash, obtained fresh isolated VR-LATIN-B-002, created AB-LATIN-B-003 with explicit requirement_disposition, and received AD-LATIN-B-003 ACCEPT. Knowledge-unit B now binds the v3 lifecycle."
+    status: resolved
+  - issue_id: ISS-LATIN-0006
+    category: process_trace
+    detected_by: research_retrospector
+    affected_refs: [RR-LATIN-001, RUN-LATIN-20260805-001]
+    description: "The first retrospective found a nonterminal manifest, missing downstream HandoffEdges, and conflicting wall-clock timestamps."
+    resolution: "Terminalized the manifest, added explicit proof-verification-review-storage-retrospective edges, and declared parent_event_ids plus listed event order authoritative when old wall-clock timestamps conflict. The original timestamp values remain preserved as a record gap."
+    status: resolved_with_record_gap
+  - issue_id: ISS-LATIN-0007
+    category: publication_formatting
+    detected_by: research_mentor
+    affected_refs: [FINAL-REPORT]
+    description: "A static character scan found ten hidden C0 control characters in the first combined report, caused by formula escape sequences during artifact assembly. Mathematical source artifacts and admitted knowledge units were unaffected."
+    resolution: "Preserved FINAL-REPORT as an audit artifact and created FINAL-REPORT-v2 as the clean publication copy; the new file passed a zero-control-character scan."
+    status: resolved

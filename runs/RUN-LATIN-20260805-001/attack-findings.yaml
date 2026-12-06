@@ -1,0 +1,325 @@
+schema_version: "1.0"
+artifact_id: ATK-LATIN-20260805-RETRY-001
+artifact_type: attack_finding
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+problem_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+producer_role: adversarial_attacker
+stage: adversarial_test
+run_status: COUNTEREXAMPLE_FOUND
+isolation_attestation:
+  fresh_context_retry: true
+  allowed_business_input:
+    - runs/RUN-LATIN-20260805-001/problem-spec.yaml
+  external_retrieval_used: false
+  other_exploration_artifacts_read: false
+findings:
+  - finding_id: ATK-LATIN-C1
+    target_id: C1
+    finding_type: survived_checks
+    severity: informational
+    claim_under_test: "对每个正整数 n，L_n=n!(n-1)!R_n。"
+    construction:
+      objects:
+        - "任取固定标号的 n 阶拉丁方 A。"
+        - "先作唯一的符号置换，使第一行依次为 1,...,n；再作唯一的、固定第一行的行置换，使第一列依次为 1,...,n。"
+      satisfies_assumptions:
+        - "符号置换及行置换保持每行、每列均为 [n] 的排列。"
+        - "第一步唯一，因为 A 的第一行是排列；第二步唯一，因为第一列是排列，且左上角已为 1。"
+      violates_goal: "未发现违反；该规范化把每个拉丁方送到唯一约化拉丁方。"
+    missing_or_needed_assumptions:
+      - "L_n 必须按固定行、列、符号标号计数，R_n 必须采用 ProblemSpec 的约化定义。"
+      - "‘规范化’须指定为上述确定性映射；不能仅凭‘可交换行列’便直接断言纤维大小。"
+    reproduction_steps:
+      - "读取 A 第一行，唯一确定使其变为 1,...,n 的符号置换。"
+      - "在所得方阵中，按第一列符号唯一重排行 2,...,n，第一行保持不动。"
+      - "逆向选择任意符号置换（n! 种）与任意对行 2,...,n 的置换（(n-1)! 种），且唯一恢复原方阵。"
+    evidence:
+      - "直接双射核验：每个约化方阵恰有 n!(n-1)! 个逆像。"
+      - "边界 n=1 时因子为 1，等式仍成立。"
+    corrected_statement: "在固定标号计数约定及上述规范化映射下，对所有 n>=1，L_n=n!(n-1)!R_n。"
+    verification_status: verified
+    confidence: 1.0
+
+  - finding_id: ATK-LATIN-C2
+    target_id: C2
+    finding_type: survived_checks
+    severity: informational
+    claim_under_test: "[n]^3 中 n^2 个互异体素的三个坐标平面支撑投影都等于完整 [n]^2，与 n 阶拉丁方等价。"
+    construction:
+      objects:
+        - "令 S 为 [n]^3 的 n^2 元子集，且投影 pi_xy(S)=pi_xz(S)=pi_yz(S)=[n]^2。"
+        - "因 |S|=|[n]^2|=n^2 且 pi_xy 满射，pi_xy|_S 为双射；定义 A(x,y) 为唯一满足 (x,y,A(x,y))∈S 的 z。"
+      satisfies_assumptions:
+        - "pi_xz 为双射蕴含固定 x 时 y↦A(x,y) 不重复，故为 [n] 的排列。"
+        - "pi_yz 为双射蕴含固定 y 时 x↦A(x,y) 不重复，故为 [n] 的排列。"
+      violates_goal: "未发现违反；反向由 S_A={(x,y,A(x,y))} 立即得到三个满投影。"
+    missing_or_needed_assumptions:
+      - "体素必须是 [n]^3 中互异的离散格点/单元，而非允许重数的多重集。"
+      - "‘满投影’必须指正交支撑投影恰覆盖 [n]^2 的每个离散单元，而非仅有连续轮廓或带重数图像。"
+      - "三个投影必须对应 xy、xz、yz 三个坐标平面，并保留坐标标号。"
+    reproduction_steps:
+      - "用 n^2 元性与 xy 满投影证明每个 (x,y) 上恰有一个体素。"
+      - "分别用 xz、yz 满投影核验每行、每列的符号唯一性。"
+      - "从任一拉丁方取其图像集合，核验三个投影均为 [n]^2。"
+    evidence:
+      - "有限集等势满射即双射；三次应用给出所需唯一性。"
+      - "边界 n=1 存在唯一体素与唯一拉丁方。"
+    corrected_statement: "固定坐标标号时，满足 |S|=n^2 且三个坐标平面支撑投影均为 [n]^2 的子集 S⊆[n]^3，与固定标号的 n 阶拉丁方通过图像构造双射。"
+    verification_status: verified
+    confidence: 1.0
+
+  - finding_id: ATK-LATIN-C3
+    target_id: C3
+    finding_type: counterexample
+    severity: critical
+    claim_under_test: "任取 n 个局部合法的置换切片，都可无条件拼接成具有三个满坐标投影的 n^2 体素对象。"
+    construction:
+      objects:
+        - "取 n=2。"
+        - "z=1 与 z=2 两个切片都取置换图 {(1,1),(2,2)}。"
+        - "拼接集合为 S={(1,1,1),(2,2,1),(1,1,2),(2,2,2)}。"
+      satisfies_assumptions:
+        - "每个 z 切片都含每个 x 一次、每个 y 一次，因而各自是合法的 2 阶置换切片。"
+        - "共使用 n 个切片与 n^2=4 个互异三维体素。"
+      violates_goal: "xy 支撑投影只有 {(1,1),(2,2)}，遗漏 (1,2),(2,1)，故并非满 2×2 投影。"
+    missing_or_needed_assumptions:
+      - "切片的二维支撑必须两两不交并共同分割 [n]^2。"
+      - "等价地，若第 z 个切片由置换 sigma_z 给出，则对每个 x，z↦sigma_z(x) 必须是 [n] 的排列。"
+    reproduction_steps:
+      - "逐片核验两切片均为恒等置换图。"
+      - "取并集后计算 xy 投影。"
+      - "观察投影基数为 2 而非 4。"
+    evidence:
+      - "显式 n=2 反例；n=1 不可能失败，因此这是最小阶反例。"
+    corrected_statement: "n 个置换切片能拼成三个满投影对象，当且仅当其支撑共同分割 [n]^2；也即这些置换按切片标号组成一个拉丁方。"
+    verification_status: verified
+    confidence: 1.0
+
+  - finding_id: ATK-LATIN-C4
+    target_id: C4
+    finding_type: survived_checks
+    severity: informational
+    claim_under_test: "对明确的规范化映射，每个约化拉丁方的纤维无重复且大小为 n!(n-1)!。"
+    construction:
+      objects:
+        - "固定一个约化拉丁方 R。"
+        - "对 R 独立施加任意符号置换 alpha（n! 种）以及任意固定第一行的行置换 rho（(n-1)! 种），得到候选逆像。"
+      satisfies_assumptions:
+        - "每个候选仍是固定标号的拉丁方，且按 C1 的确定性规范化返回 R。"
+        - "若两对 (alpha,rho) 与 (alpha',rho') 给出同一方阵，则比较第一行得 alpha=alpha'，再由各行互异得 rho=rho'。"
+      violates_goal: "未发现违反；参数作用在该受限集合上是自由的，故没有重复。"
+    missing_or_needed_assumptions:
+      - "必须先固定 C1 所述规范化映射与逆变换参数；若泛指所有行、列、符号操作序列，则不同操作序列可因稳定子或关系而重复。"
+      - "‘纤维’指方阵集合而非操作序列集合。"
+    reproduction_steps:
+      - "枚举 n! 个符号置换与 (n-1)! 个固定首行的行置换。"
+      - "用第一行比较排除不同符号置换碰撞。"
+      - "在符号置换相同后，用拉丁方各行互异排除不同行置换碰撞。"
+    evidence:
+      - "自由作用/唯一逆参数的直接核验。"
+      - "n=1 时纤维大小为 1。"
+    corrected_statement: "相对于 C1 的确定性规范化映射，任一约化拉丁方的逆像与 S_n×S_{n-1} 双射，故恰有 n!(n-1)! 个互异元素。"
+    verification_status: verified
+    confidence: 1.0
+
+  - finding_id: ATK-LATIN-C5
+    target_id: C5
+    finding_type: counterexample
+    severity: critical
+    claim_under_test: "低维拉丁解可以在不施加跨切片兼容条件时递归拼成高维拉丁解。"
+    construction:
+      objects:
+        - "取 n=2 的二维拉丁方 A=[[1,2],[2,1]]。"
+        - "取两个完全相同的合法切片 A_1=A_2=A，并定义三维数组 B(x,y,z)=A_z(x,y)。"
+      satisfies_assumptions:
+        - "每个固定 z 的二维切片都是合法的 2 阶拉丁方。"
+        - "使用了 n=2 个低维合法解进行堆叠。"
+      violates_goal: "沿新坐标 z 的线 B(1,1,1),B(1,1,2)=(1,1) 不是 [2] 的排列，故 B 不是每条坐标线均拉丁的三维解。"
+    missing_or_needed_assumptions:
+      - "除每个切片内部合法外，还必须要求对每个旧坐标位置 u，z↦A_z(u) 是 [n] 的排列。"
+      - "递归前必须明确高维拉丁对象采用‘每条坐标线为排列’的定义。"
+    reproduction_steps:
+      - "核验 A 的每行每列均为 (1,2) 的排列。"
+      - "复制 A 作为两个 z 切片。"
+      - "检查位置 (1,1) 上的新坐标线，得到重复符号 1。"
+    evidence:
+      - "显式 n=2、二维到三维反例；n=1 无法失败，因此按阶数最小。"
+    corrected_statement: "设 A_z:[n]^d→[n]（z∈[n]）各自是 d 维拉丁超立方；由 B(u,z)=A_z(u) 得到 (d+1) 维拉丁超立方，当且仅当对每个 u∈[n]^d，z↦A_z(u) 也是 [n] 的排列。"
+    verification_status: verified
+    confidence: 1.0
+
+research_trail_entries:
+  - trail_id: TRAIL-LATIN-C1
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:45:32+08:00"
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: C1
+    prompting_question: "规范化是否存在、唯一，且是否确实给出声称的乘法因子？"
+    proposal: "将规范化固定为符号置换后接固定首行的行置换，并检查双射与 n=1 边界。"
+    public_rationale:
+      summary: "乘法公式需要可逆且无碰撞的规范化，而不仅是规范形存在性。"
+      basis_refs: [C1, DEF-LATIN-001, DEF-LATIN-002, DEF-LATIN-003, DEF-LATIN-004]
+    material_tests:
+      - test: "唯一规范化与唯一逆参数核验"
+        outcome: supports
+        evidence_refs: [ATK-LATIN-C1]
+      - test: "n=1 边界"
+        outcome: supports
+        evidence_refs: [ATK-LATIN-C1]
+    evidence_gained:
+      - "在固定标号及明确规范化映射下公式成立。"
+    disposition: advanced
+    disposition_reason: "直接双射覆盖全部 n>=1，未发现反例。"
+    negative_result_value: null
+    next_step:
+      proposal: "以修正版作为可证明候选。"
+      trigger_refs: [ATK-LATIN-C1]
+    downstream_effects:
+      - "导师可保留 C1，但须携带规范化定义。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-C2
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:45:32+08:00"
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: C2
+    prompting_question: "三个满投影是否足以且必要地强制拉丁条件？"
+    proposal: "把体素模型精确为 [n]^3 的 n^2 元子集，并测试投影满射能否升级为双射。"
+    public_rationale:
+      summary: "n^2 元性与投影目标同基数，可能把覆盖条件强化成逐对唯一。"
+      basis_refs: [C2, A-LATIN-002]
+    material_tests:
+      - test: "三个有限投影的满射—双射核验"
+        outcome: supports
+        evidence_refs: [ATK-LATIN-C2]
+      - test: "多重体素、连续轮廓和坐标遗失的类型检查"
+        outcome: weakens
+        evidence_refs: [ATK-LATIN-C2]
+    evidence_gained:
+      - "离散互异体素和支撑投影语义下存在双射；未精确定义时主张不适用。"
+    disposition: limited
+    disposition_reason: "数学核心成立，但必须补齐离散对象与投影语义。"
+    negative_result_value: "排除了把连续视觉轮廓或多重集直接等同于拉丁方的过强表述。"
+    next_step:
+      proposal: "采用修正版集合图像模型。"
+      trigger_refs: [ATK-LATIN-C2]
+    downstream_effects:
+      - "导师仅应在显式集合模型下保留 C2。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-C3
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:45:32+08:00"
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: C3
+    prompting_question: "切片内部合法是否自动保证跨切片投影完整？"
+    proposal: "在最小非平凡阶 n=2 重复同一置换切片，检查 xy 投影。"
+    public_rationale:
+      summary: "局部约束不比较不同切片；重复切片是直接检测跨切片兼容性的最小机制。"
+      basis_refs: [C3, INT-LATIN-002]
+    material_tests:
+      - test: "n=2 两个恒等置换切片的重复拼接"
+        outcome: refutes
+        evidence_refs: [ATK-LATIN-C3]
+    evidence_gained:
+      - "全称的无条件拼接主张被最小反例否定。"
+      - "所缺条件恰是切片支撑分割 [n]^2。"
+    disposition: rejected
+    disposition_reason: "存在满足所有局部合法条件但缺失满 xy 投影的显式对象。"
+    negative_result_value: "否定证据把问题转化为刻画置换族何时形成支撑分割。"
+    next_step:
+      proposal: "研究满足逐点互异条件的置换族；该条件等价于拉丁方兼容性。"
+      trigger_refs: [ATK-LATIN-C3]
+    downstream_effects:
+      - "导师应驳回无条件版本，只保留带兼容条件的修正版。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-C4
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:45:32+08:00"
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: C4
+    prompting_question: "纤维计数是否因自同构或不同操作序列而发生碰撞？"
+    proposal: "限制到 C1 的唯一逆参数，并分别用第一行和行互异性检查稳定子。"
+    public_rationale:
+      summary: "群操作计数只有在作用自由或商除稳定子后才能直接使用参数个数。"
+      basis_refs: [C4, C1]
+    material_tests:
+      - test: "符号参数碰撞检查"
+        outcome: supports
+        evidence_refs: [ATK-LATIN-C4]
+      - test: "固定首行的行置换碰撞检查"
+        outcome: supports
+        evidence_refs: [ATK-LATIN-C4]
+      - test: "把纤维误作全部操作序列的类型检查"
+        outcome: weakens
+        evidence_refs: [ATK-LATIN-C4]
+    evidence_gained:
+      - "对明确规范化映射，逆像参数唯一；泛指操作序列则表述不足。"
+    disposition: limited
+    disposition_reason: "集合纤维版本成立，但需排除未规范化的操作序列解释。"
+    negative_result_value: "识别出稳定子风险属于替代解释，而非当前受限纤维的反例。"
+    next_step:
+      proposal: "将纤维显式定义为规范化映射的逆像集合。"
+      trigger_refs: [ATK-LATIN-C4]
+    downstream_effects:
+      - "导师可合并 C4 与 C1 的双射证明义务。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-C5
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:45:32+08:00"
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: C5
+    prompting_question: "低维切片的内部拉丁性是否控制新增坐标方向的线？"
+    proposal: "在 n=2 重复同一二维拉丁方并检查新增坐标线。"
+    public_rationale:
+      summary: "切片定义不约束不同切片同一位置的符号，重复切片可直接暴露这一缺口。"
+      basis_refs: [C5, INT-LATIN-002]
+    material_tests:
+      - test: "两个相同 2 阶拉丁方堆叠后的新坐标线检查"
+        outcome: refutes
+        evidence_refs: [ATK-LATIN-C5]
+    evidence_gained:
+      - "无兼容条件的递归全称主张被 n=2 反例否定。"
+      - "必要且充分的附加条件是每个旧位置沿新坐标取遍 [n]。"
+    disposition: rejected
+    disposition_reason: "所有切片局部合法而新方向出现常值线。"
+    negative_result_value: "否定证据将递归构造精确化为切片内部条件与逐位置横向条件的合取。"
+    next_step:
+      proposal: "仅研究满足逐位置横向排列条件的兼容切片族。"
+      trigger_refs: [ATK-LATIN-C5]
+    downstream_effects:
+      - "导师应驳回无条件高维递归，仅保留当且仅当兼容条件。"
+    visibility: research_state
+    status: COMPLETED
+
+stop_reason: "已按限定预算完成恰好五项攻击；C3 与 C5 各有经核验的 critical 最小反例。"
+created_at: "2026-08-05T15:45:32+08:00"
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:56ea2c6ca012d5f0627425ebdbb4dcd8e247a3f10b7af44277b03e7d9b0066fa"

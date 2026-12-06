@@ -1,0 +1,30 @@
+approval_id: APPROVAL-LATIN-20260805-001
+run_id: RUN-LATIN-20260805-001
+approver_role: research_mentor
+approved_at: "2026-08-05T15:54:00+08:00"
+parent_decision_ref: D-LATIN-20260805-001
+plans:
+  - knowledge_unit: A
+    plan_ref: "PT-LATIN-A-002#sha256:cdb09957929f99a5e82be988b0fde9fd7b5e3ac5b89ebf062a80ab2b3940c5b6"
+    obligation_count: 5
+    status: approved
+  - knowledge_unit: B
+    plan_ref: "PT-LATIN-B-002#sha256:ce02e9af6bf43851fa42baf2e9ad0ce295024957aa76eab6f97e942125fca3a5"
+    obligation_count: 6
+    status: approved
+  - knowledge_unit: C
+    plan_ref: "PT-LATIN-C-002#sha256:a14247ac74c3c2e45f6e75122afacb68c9eb8b154232e74fd5592c679b74f97e"
+    obligation_count: 5
+    status: approved
+  - knowledge_unit: D
+    plan_ref: "PT-LATIN-D-002#sha256:e8106ef27a200bd3adac028420604cecbe06747423a6006e347f5ee047743cf7"
+    obligation_count: 8
+    status: approved
+scope_decision:
+  closes_original_problem: false
+  main_problem_status: OPEN
+  excluded_claims:
+    - simple_closed_form_nonexistence
+    - exact_n12_count
+    - variable_dimension_asymptotic
+status: COMPLETED

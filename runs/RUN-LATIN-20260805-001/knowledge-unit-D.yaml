@@ -1,0 +1,8 @@
+knowledge_unit_id: KU-LATIN-D-HIGH-DIMENSION
+status: CONFIRMED
+admission_decision_ref: AD-LATIN-D-002
+statement: "Strong-line d-dimensional permutations are exactly ordered compatible lower-dimensional slice families; P_2(n)=L_n; for each fixed d, P_d(n)=(n/e^d+o(n))^(n^d)."
+proof_ref: FPA-LATIN-D-001
+verification_ref: VR-LATIN-D-001
+scope: high_dimensional_generalization
+main_problem_status: OPEN

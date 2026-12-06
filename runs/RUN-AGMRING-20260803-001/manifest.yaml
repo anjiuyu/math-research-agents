@@ -1,0 +1,764 @@
+run_id: RUN-AGMRING-20260803-001
+profile: audit
+status: completed
+started_at: "2026-08-03T00:00:00+08:00"
+completed_at: "2026-08-03T15:24:00+08:00"
+problem_ref:
+  artifact_id: USER-AGMRING-001
+  artifact_type: user_problem
+  version: 1
+  content_hash: "sha256:8826048f66638c0fbb5e12c0f0df1c4337221bae2bdf47a3a58f74574de61760"
+  path: runs/RUN-AGMRING-20260803-001/problem.md
+events:
+  - event_id: EV-AGM-0001
+    timestamp: "2026-08-03T00:00:00+08:00"
+    stage: intake
+    role_id: research_mentor
+    action: run_created
+    input_refs: [USER-AGMRING-001]
+    output_refs: [RUN-AGMRING-20260803-001]
+    parent_event_ids: []
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0002
+    timestamp: "2026-08-03T00:01:00+08:00"
+    stage: formalization
+    role_id: problem_formalizer
+    action: run_interrupted
+    input_refs: [USER-AGMRING-001]
+    output_refs: []
+    parent_event_ids: [EV-AGM-0001]
+    decision_ref: null
+    status: ABSTAINED
+  - event_id: EV-AGM-0003
+    timestamp: "2026-08-03T00:02:00+08:00"
+    stage: formalization
+    role_id: problem_formalizer
+    action: artifact_created
+    input_refs: [USER-AGMRING-001]
+    output_refs: [P-AGMRING-001]
+    parent_event_ids: [EV-AGM-0001, EV-AGM-0002]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0004
+    timestamp: "2026-08-03T00:05:00+08:00"
+    stage: independent_exploration
+    role_id: raw_idea_generator
+    action: artifacts_created
+    input_refs: [P-AGMRING-001]
+    output_refs: [IDEA-AGMRING-RAW-001, IDEA-AGMRING-RAW-002, IDEA-AGMRING-RAW-003, IDEA-AGMRING-RAW-004, IDEA-AGMRING-RAW-005]
+    parent_event_ids: [EV-AGM-0003]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0005
+    timestamp: "2026-08-03T00:05:00+08:00"
+    stage: structural_exploration
+    role_id: structural_expander
+    action: artifacts_created
+    input_refs: [P-AGMRING-001]
+    output_refs: [STRUCT-AGMRING-001, STRUCT-AGMRING-002, STRUCT-AGMRING-003, STRUCT-AGMRING-004, STRUCT-AGMRING-005, STRUCT-AGMRING-006, STRUCT-AGMRING-007, STRUCT-AGMRING-008]
+    parent_event_ids: [EV-AGM-0003]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0006
+    timestamp: "2026-08-03T00:06:00+08:00"
+    stage: literature_retrieval
+    role_id: knowledge_retriever
+    action: artifacts_created
+    input_refs: [P-AGMRING-001]
+    output_refs: [RET-AGMRING-001, RET-AGMRING-002, RET-AGMRING-003, RET-AGMRING-004, RET-AGMRING-005, RET-AGMRING-006, RET-AGMRING-007, RET-AGMRING-008, RET-AGMRING-009, RET-AGMRING-010]
+    parent_event_ids: [EV-AGM-0003]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0007
+    timestamp: "2026-08-03T00:07:00+08:00"
+    stage: adversarial_test
+    role_id: adversarial_attacker
+    action: artifacts_created
+    input_refs: [P-AGMRING-001]
+    output_refs: [ATK-AGMRING-BUNDLE-001]
+    parent_event_ids: [EV-AGM-0003]
+    decision_ref: null
+    status: COUNTEREXAMPLE_FOUND
+  - event_id: EV-AGM-0008
+    timestamp: "2026-08-03T00:08:00+08:00"
+    stage: mentor_selection
+    role_id: research_mentor
+    action: decision_created
+    input_refs: [IDEA-AGMRING-RAW-002, STRUCT-AGMRING-004, STRUCT-AGMRING-006, RET-AGMRING-002, ATK-AGMRING-BUNDLE-001]
+    output_refs: [D-AGMRING-001]
+    parent_event_ids: [EV-AGM-0004, EV-AGM-0005, EV-AGM-0006, EV-AGM-0007]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0009
+    timestamp: "2026-08-03T00:09:00+08:00"
+    stage: proof_planning_B
+    role_id: proof_planner
+    action: run_interrupted
+    input_refs: [P-AGMRING-001, D-AGMRING-001]
+    output_refs: []
+    parent_event_ids: [EV-AGM-0008]
+    decision_ref: D-AGMRING-001
+    status: ABSTAINED
+  - event_id: EV-AGM-0010
+    timestamp: "2026-08-03T00:10:00+08:00"
+    stage: proof_planning_B
+    role_id: proof_planner
+    action: artifact_revised_and_approved
+    input_refs: [P-AGMRING-001, D-AGMRING-001, RET-AGMRING-002]
+    output_refs: [PT-AGMRING-B-002]
+    parent_event_ids: [EV-AGM-0008, EV-AGM-0009]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0011
+    timestamp: "2026-08-03T00:11:00+08:00"
+    stage: proof_construction_B
+    role_id: proof_constructor
+    action: artifact_created
+    input_refs: [P-AGMRING-001, PT-AGMRING-B-002, RET-AGMRING-002]
+    output_refs: [FPA-AGMRING-B-001]
+    parent_event_ids: [EV-AGM-0010]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0012
+    timestamp: "2026-08-03T00:12:00+08:00"
+    stage: independent_verification_B
+    role_id: independent_verifier
+    action: report_created
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001]
+    output_refs: [VR-AGMRING-B-001]
+    parent_event_ids: [EV-AGM-0011]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0013
+    timestamp: "2026-08-03T00:13:00+08:00"
+    stage: admission_packaging_B
+    role_id: research_mentor
+    action: bundle_created
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001, VR-AGMRING-B-001]
+    output_refs: [AB-AGMRING-B-001]
+    parent_event_ids: [EV-AGM-0012]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0014
+    timestamp: "2026-08-03T00:14:00+08:00"
+    stage: scientific_review_B
+    role_id: scientific_reviewer
+    action: bundle_returned_for_revision
+    input_refs: [AB-AGMRING-B-001]
+    output_refs: [AD-AGMRING-B-001]
+    parent_event_ids: [EV-AGM-0013]
+    decision_ref: AD-AGMRING-B-001
+    status: COMPLETED
+  - event_id: EV-AGM-0015
+    timestamp: "2026-08-03T00:15:00+08:00"
+    stage: independent_verification_B
+    role_id: independent_verifier
+    action: report_revised
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001, LIT-AGMRING-A-001, HASH-POLICY-AGMRING-001]
+    output_refs: [VR-AGMRING-B-002]
+    parent_event_ids: [EV-AGM-0014]
+    decision_ref: AD-AGMRING-B-001
+    status: COMPLETED
+  - event_id: EV-AGM-0016
+    timestamp: "2026-08-03T00:16:00+08:00"
+    stage: admission_packaging_B
+    role_id: research_mentor
+    action: bundle_revised
+    input_refs: [AD-AGMRING-B-001, VR-AGMRING-B-002, LIT-AGMRING-A-001, HASH-POLICY-AGMRING-001]
+    output_refs: [AB-AGMRING-B-002]
+    parent_event_ids: [EV-AGM-0015]
+    decision_ref: AD-AGMRING-B-001
+    status: COMPLETED
+  - event_id: EV-AGM-0017
+    timestamp: "2026-08-03T12:29:06+08:00"
+    stage: scientific_review_B
+    role_id: scientific_reviewer
+    action: bundle_quarantined_for_binding_revision
+    input_refs: [AB-AGMRING-B-002]
+    output_refs: [AD-AGMRING-B-002]
+    parent_event_ids: [EV-AGM-0016]
+    decision_ref: AD-AGMRING-B-002
+    status: COMPLETED
+  - event_id: EV-AGM-0018
+    timestamp: "2026-08-03T12:31:00+08:00"
+    stage: checkpoint
+    role_id: research_mentor
+    action: progress_saved_and_run_paused
+    input_refs: [AD-AGMRING-B-002]
+    output_refs: [CHECKPOINT-AGMRING-001, HASH-POLICY-AGMRING-002]
+    parent_event_ids: [EV-AGM-0017]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0019
+    timestamp: "2026-08-03T12:32:00+08:00"
+    stage: resume
+    role_id: research_mentor
+    action: run_resumed_from_checkpoint
+    input_refs: [CHECKPOINT-AGMRING-001, HASH-POLICY-AGMRING-002]
+    output_refs: []
+    parent_event_ids: [EV-AGM-0018]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0020
+    timestamp: "2026-08-03T14:03:40+08:00"
+    stage: independent_verification_B
+    role_id: independent_verifier
+    action: exact_byte_payload_created
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001, LIT-AGMRING-A-001, HASH-POLICY-AGMRING-002]
+    output_refs: [VR-AGMRING-B-003]
+    parent_event_ids: [EV-AGM-0019]
+    decision_ref: AD-AGMRING-B-002
+    status: COMPLETED
+  - event_id: EV-AGM-0021
+    timestamp: "2026-08-03T14:04:00+08:00"
+    stage: admission_packaging_B
+    role_id: research_mentor
+    action: exact_byte_bundle_created
+    input_refs: [VR-AGMRING-B-003, HASH-POLICY-AGMRING-002]
+    output_refs: [AB-AGMRING-B-003]
+    parent_event_ids: [EV-AGM-0020]
+    decision_ref: AD-AGMRING-B-002
+    status: COMPLETED
+  - event_id: EV-AGM-0022
+    timestamp: "2026-08-03T14:06:56+08:00"
+    stage: scientific_review_B
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-AGMRING-B-003]
+    output_refs: [AD-AGMRING-B-003]
+    parent_event_ids: [EV-AGM-0021]
+    decision_ref: AD-AGMRING-B-003
+    status: COMPLETED
+  - event_id: EV-AGM-0023
+    timestamp: "2026-08-03T14:07:00+08:00"
+    stage: controlled_storage_B
+    role_id: controlled_storage
+    action: knowledge_unit_created
+    input_refs: [AD-AGMRING-B-003]
+    output_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    parent_event_ids: [EV-AGM-0022]
+    decision_ref: AD-AGMRING-B-003
+    status: COMPLETED
+  - event_id: EV-AGM-0024
+    timestamp: "2026-08-03T14:08:00+08:00"
+    stage: proof_planning_C
+    role_id: proof_planner
+    action: plan_created_then_revised_and_approved
+    input_refs: [P-AGMRING-001, D-AGMRING-001, AE-AGMRING-C-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    output_refs: [PT-AGMRING-C-002]
+    parent_event_ids: [EV-AGM-0023]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0025
+    timestamp: "2026-08-03T14:09:00+08:00"
+    stage: proof_construction_C
+    role_id: proof_constructor
+    action: artifact_created
+    input_refs: [P-AGMRING-001, PT-AGMRING-C-002, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    output_refs: [FPA-AGMRING-C-001]
+    parent_event_ids: [EV-AGM-0024]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0026
+    timestamp: "2026-08-03T14:10:00+08:00"
+    stage: independent_verification_C
+    role_id: independent_verifier
+    action: exact_byte_payload_created
+    input_refs: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, FPA-AGMRING-C-001]
+    output_refs: [VR-AGMRING-C-001]
+    parent_event_ids: [EV-AGM-0025]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0027
+    timestamp: "2026-08-03T14:11:00+08:00"
+    stage: admission_packaging_C
+    role_id: research_mentor
+    action: bundle_created
+    input_refs: [FPA-AGMRING-C-001, VR-AGMRING-C-001]
+    output_refs: [AB-AGMRING-C-001]
+    parent_event_ids: [EV-AGM-0026]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0028
+    timestamp: "2026-08-03T14:12:00+08:00"
+    stage: scientific_review_C
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-AGMRING-C-001]
+    output_refs: [AD-AGMRING-C-001]
+    parent_event_ids: [EV-AGM-0027]
+    decision_ref: AD-AGMRING-C-001
+    status: COMPLETED
+  - event_id: EV-AGM-0029
+    timestamp: "2026-08-03T14:13:00+08:00"
+    stage: controlled_storage_C
+    role_id: controlled_storage
+    action: knowledge_unit_created
+    input_refs: [AD-AGMRING-C-001]
+    output_refs: [KU-AGMRING-C-LIMIT-MEAN]
+    parent_event_ids: [EV-AGM-0028]
+    decision_ref: AD-AGMRING-C-001
+    status: COMPLETED
+  - event_id: EV-AGM-0030
+    timestamp: "2026-08-03T14:14:00+08:00"
+    stage: proof_planning_D
+    role_id: proof_planner
+    action: plan_created_and_approved
+    input_refs: [P-AGMRING-001, D-AGMRING-001, AE-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    output_refs: [PT-AGMRING-D-001]
+    parent_event_ids: [EV-AGM-0029]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0031
+    timestamp: "2026-08-03T14:15:00+08:00"
+    stage: proof_construction_D
+    role_id: proof_constructor
+    action: blocked_contract_missing_machine_approval
+    input_refs: [PT-AGMRING-D-001]
+    output_refs: []
+    parent_event_ids: [EV-AGM-0030]
+    decision_ref: D-AGMRING-001
+    status: BLOCKED_CONTRACT
+  - event_id: EV-AGM-0032
+    timestamp: "2026-08-03T14:16:00+08:00"
+    stage: proof_planning_D
+    role_id: research_mentor
+    action: machine_approval_added
+    input_refs: [PT-AGMRING-D-001]
+    output_refs: [PT-AGMRING-D-001-APPROVED]
+    parent_event_ids: [EV-AGM-0031]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0033
+    timestamp: "2026-08-03T14:17:00+08:00"
+    stage: proof_construction_D
+    role_id: proof_constructor
+    action: artifact_created_after_contract_retry
+    input_refs: [P-AGMRING-001, PT-AGMRING-D-001-APPROVED, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    output_refs: [FPA-AGMRING-D-001]
+    parent_event_ids: [EV-AGM-0032]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0034
+    timestamp: "2026-08-03T14:18:00+08:00"
+    stage: independent_verification_D
+    role_id: independent_verifier
+    action: exact_byte_payload_created
+    input_refs: [P-AGMRING-001, FPA-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    output_refs: [VR-AGMRING-D-001]
+    parent_event_ids: [EV-AGM-0033]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0035
+    timestamp: "2026-08-03T14:19:00+08:00"
+    stage: admission_packaging_D
+    role_id: research_mentor
+    action: bundle_created
+    input_refs: [FPA-AGMRING-D-001, VR-AGMRING-D-001]
+    output_refs: [AB-AGMRING-D-001]
+    parent_event_ids: [EV-AGM-0034]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0036
+    timestamp: "2026-08-03T14:20:00+08:00"
+    stage: scientific_review_D
+    role_id: scientific_reviewer
+    action: bundle_accepted
+    input_refs: [AB-AGMRING-D-001]
+    output_refs: [AD-AGMRING-D-001]
+    parent_event_ids: [EV-AGM-0035]
+    decision_ref: AD-AGMRING-D-001
+    status: COMPLETED
+  - event_id: EV-AGM-0037
+    timestamp: "2026-08-03T14:21:00+08:00"
+    stage: controlled_storage_D
+    role_id: controlled_storage
+    action: knowledge_unit_created
+    input_refs: [AD-AGMRING-D-001]
+    output_refs: [KU-AGMRING-D-EXACT-RATE]
+    parent_event_ids: [EV-AGM-0036]
+    decision_ref: AD-AGMRING-D-001
+    status: COMPLETED
+  - event_id: EV-AGM-0038
+    timestamp: "2026-08-03T14:22:00+08:00"
+    stage: proof_planning_E
+    role_id: proof_planner
+    action: plan_created_and_machine_approved
+    input_refs: [P-AGMRING-001, D-AGMRING-001, AE-AGMRING-E-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE]
+    output_refs: [PT-AGMRING-E-001-APPROVED]
+    parent_event_ids: [EV-AGM-0037]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0039
+    timestamp: "2026-08-03T15:01:00+08:00"
+    stage: proof_construction_E
+    role_id: proof_constructor
+    action: agent_started
+    input_refs: [P-AGMRING-001, AE-AGMRING-E-001, "PT-AGMRING-E-001#sha256:dddd4a44101c0e7da605f2e19ebdc86ea8c58a59fc59768d70a22003bd09e789", KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE]
+    output_refs: ["FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"]
+    parent_event_ids: [EV-AGM-0038]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0040
+    timestamp: "2026-08-03T15:12:00+08:00"
+    stage: independent_verification_E
+    role_id: independent_verifier
+    action: agent_started
+    input_refs: [P-AGMRING-001, "FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"]
+    output_refs: ["VR-AGMRING-E-001@1#sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749"]
+    parent_event_ids: [EV-AGM-0039]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0041
+    timestamp: "2026-08-03T15:19:00+08:00"
+    stage: admission_packaging_E
+    role_id: research_orchestrator
+    action: bundle_created
+    input_refs: [P-AGMRING-001, "FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166", "VR-AGMRING-E-001@1#sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749"]
+    output_refs: ["AB-AGMRING-E-001@1#sha256:23e0a4413a50f46f258c2440cfbabe325fca169dd15403cc068866f1cd685bfb"]
+    parent_event_ids: [EV-AGM-0040]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0042
+    timestamp: "2026-08-03T15:20:00+08:00"
+    stage: scientific_review_E
+    role_id: scientific_reviewer
+    action: agent_started
+    input_refs: ["AB-AGMRING-E-001@1#sha256:23e0a4413a50f46f258c2440cfbabe325fca169dd15403cc068866f1cd685bfb"]
+    output_refs: ["AD-AGMRING-E-001@1#sha256:bf0ef338bfa747b9d6fa6e952d2f2c9d54819b9de2d94be71026c5cec97b08fe"]
+    parent_event_ids: [EV-AGM-0041]
+    decision_ref: D-AGMRING-001
+    status: COMPLETED
+  - event_id: EV-AGM-0043
+    timestamp: "2026-08-03T15:24:00+08:00"
+    stage: controlled_storage_E
+    role_id: controlled_storage
+    action: confirmed_knowledge_record_created
+    input_refs: ["AD-AGMRING-E-001@1#sha256:bf0ef338bfa747b9d6fa6e952d2f2c9d54819b9de2d94be71026c5cec97b08fe"]
+    output_refs: [KU-AGMRING-E-EVEN-CYCLES]
+    parent_event_ids: [EV-AGM-0042]
+    decision_ref: AD-AGMRING-E-001
+    status: COMPLETED
+  - event_id: EV-AGM-0044
+    timestamp: "2026-08-03T15:25:00+08:00"
+    stage: retrospective
+    role_id: research_retrospector
+    action: agent_started
+    input_refs: [RUN-AGMRING-20260803-001, P-AGMRING-001, D-AGMRING-001, AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+    output_refs: ["RR-AGMRING-001@1#sha256:4db5dc94454aea5a2fbd7e8acda91d0d0a80248287ae454a92d6d10a5d609d36", "RR-AGMRING-001-HUMAN@1#sha256:0f7ff3e6bc5f044098c04c247928664e05afcd7809cc9d5637391457587f3919"]
+    parent_event_ids: [EV-AGM-0043]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0045
+    timestamp: "2026-08-03T15:38:00+08:00"
+    stage: final_synthesis
+    role_id: research_orchestrator
+    action: user_report_created
+    input_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE, KU-AGMRING-E-EVEN-CYCLES, RR-AGMRING-001]
+    output_refs: ["FINAL-REPORT@1#sha256:96ae97d18f1c52a0583387649ebb08f25178a4421d0114842e29d8cf8290b915", CHECKPOINT-COMPLETED]
+    parent_event_ids: [EV-AGM-0044]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0046
+    timestamp: "2026-08-03T16:00:00+08:00"
+    stage: post_publication_editorial
+    role_id: research_orchestrator
+    action: publication_views_and_value_labels_created
+    input_refs: ["FPA-AGMRING-B-001@1#sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45", "FPA-AGMRING-D-001@1#sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c", USER-EDITORIAL-FEEDBACK-001]
+    output_refs: ["PUB-AGMRING-B-001@1#sha256:05b7d6e7cdbccba7680564d644f86e37e6951e7684dc877b460b3947f7feb8a2", "PUB-AGMRING-D-001@1#sha256:b1d81856927ff50f3e8db9bf9d0a0821101c837f04725079213a78ad35f80ab8", "FINAL-REPORT@2-editorial#sha256:bd274b24a15d9e9b0c83041d11acf6c9634463facf70808f71326fc6c31bb3e8", "EDITORIAL-CHECK@1#sha256:38ed80638f31740acd31040c297c29d49206e47cf9608ed6026a94bddcdbc3ba"]
+    parent_event_ids: [EV-AGM-0045]
+    decision_ref: null
+    status: COMPLETED
+  - event_id: EV-AGM-0047
+    timestamp: "2026-08-03T16:20:00+08:00"
+    stage: retrospective_provenance_and_system_upgrade
+    role_id: research_orchestrator
+    action: agent_structure_evaluated_problem_provenance_corrected_and_public_research_trail_protocol_created
+    input_refs: [RR-AGMRING-001, USER-RETROSPECTIVE-DEPTH-REQUEST-001]
+    output_refs: ["AGENT-STRUCTURE-EVALUATION@2#sha256:da751be5e25028b134081e0670ce48deebfb7a8beb22e53a910dedacc1182811", "RESEARCH-CHRONICLE-V2@2#sha256:e5ef8b65cb8ae3dca8947945cd0a900a08f97ca960e7614ca7d55067ac490551", "PROBLEM-EVOLUTION-PROVENANCE@1#sha256:457b9331a3a8eba2011fdfbb875faeeea6c4d191de75f26489bd6f17c11700b3", AGENT-SYSTEM-PROTOCOL-0.4.0]
+    parent_event_ids: [EV-AGM-0044, EV-AGM-0046]
+    decision_ref: null
+    status: COMPLETED
+handoff_edges:
+  - edge_id: EDGE-AGM-0001
+    from_role: problem_formalizer
+    to_role: raw_idea_generator
+    artifact_ref: P-AGMRING-001
+    purpose: independent_idea_generation
+    parent_artifact_refs: [USER-AGMRING-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0002
+    from_role: problem_formalizer
+    to_role: structural_expander
+    artifact_ref: P-AGMRING-001
+    purpose: structural_analysis
+    parent_artifact_refs: [USER-AGMRING-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0003
+    from_role: problem_formalizer
+    to_role: knowledge_retriever
+    artifact_ref: P-AGMRING-001
+    purpose: literature_classification
+    parent_artifact_refs: [USER-AGMRING-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0004
+    from_role: problem_formalizer
+    to_role: adversarial_attacker
+    artifact_ref: P-AGMRING-001
+    purpose: independent_counterexample_and_boundary_test
+    parent_artifact_refs: [USER-AGMRING-001]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0005
+    from_role: raw_idea_generator
+    to_role: research_mentor
+    artifact_ref: IDEA-AGMRING-RAW-002
+    purpose: select_global_convergence_and_mean_bound_route
+    parent_artifact_refs: [P-AGMRING-001]
+    downstream_decision_ref: null
+    status: consumed
+  - edge_id: EDGE-AGM-0006
+    from_role: structural_expander
+    to_role: research_mentor
+    artifact_ref: STRUCT-AGMRING-006
+    purpose: select_rate_linearization_route
+    parent_artifact_refs: [P-AGMRING-001]
+    downstream_decision_ref: null
+    status: consumed
+  - edge_id: EDGE-AGM-0007
+    from_role: knowledge_retriever
+    to_role: research_mentor
+    artifact_ref: RET-AGMRING-002
+    purpose: establish_applicable_general_theory
+    parent_artifact_refs: [P-AGMRING-001]
+    downstream_decision_ref: null
+    status: consumed
+  - edge_id: EDGE-AGM-0008
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-AGMRING-006
+    purpose: disprove_universal_rate_and_force_exception_classification
+    parent_artifact_refs: [P-AGMRING-001]
+    downstream_decision_ref: null
+    status: consumed
+  - edge_id: EDGE-AGM-0009
+    from_role: research_mentor
+    to_role: proof_planner
+    artifact_ref: D-AGMRING-001
+    purpose: plan_B_global_convergence_before_downstream_units
+    parent_artifact_refs: [P-AGMRING-001, RET-AGMRING-002, ATK-AGMRING-BUNDLE-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0010
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-B-002
+    purpose: construct_B_global_convergence_proof
+    parent_artifact_refs: [P-AGMRING-001, D-AGMRING-001, RET-AGMRING-002]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0011
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-AGMRING-B-001
+    purpose: independently_verify_B_global_convergence
+    parent_artifact_refs: [P-AGMRING-001, PT-AGMRING-B-002]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0012
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-B-001
+    purpose: review_B_admission_bundle
+    parent_artifact_refs: [FPA-AGMRING-B-001, VR-AGMRING-B-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0013
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-B-003
+    purpose: review_exact_byte_bound_B_bundle
+    parent_artifact_refs: [FPA-AGMRING-B-001, VR-AGMRING-B-003, HASH-POLICY-AGMRING-002]
+    downstream_decision_ref: AD-AGMRING-B-002
+    status: ready
+  - edge_id: EDGE-AGM-0014
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: "PT-AGMRING-C-002#sha256:3f9063a22d8dd96d96e175d8f857cda3b6fb31d2ce07e7f695241222aa6b6fe4"
+    purpose: construct_C_invariant_mean_properties_proof
+    parent_artifact_refs: [P-AGMRING-001, D-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0015
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: "FPA-AGMRING-C-001@1#sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7"
+    purpose: independently_verify_C_limit_mean_properties
+    parent_artifact_refs: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0016
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-C-001
+    purpose: review_C_limit_mean_admission_bundle
+    parent_artifact_refs: [FPA-AGMRING-C-001, VR-AGMRING-C-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0017
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: "PT-AGMRING-D-001#sha256:b00fac6d0b17d904d763f3c47bb1a500bfc1cc46bc1ed086f1282480c63e430f"
+    purpose: construct_D_exact_rate_classification_proof
+    parent_artifact_refs: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0018
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: "FPA-AGMRING-D-001@1#sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c"
+    purpose: independently_verify_D_exact_rate_classification
+    parent_artifact_refs: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0019
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-D-001
+    purpose: review_D_exact_rate_admission_bundle
+    parent_artifact_refs: [FPA-AGMRING-D-001, VR-AGMRING-D-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0020
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-E-001-APPROVED
+    purpose: construct_E_even_cycle_generalization
+    parent_artifact_refs: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0021
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: "FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"
+    purpose: independently_verify_E_even_cycle_generalization
+    parent_artifact_refs: [P-AGMRING-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0022
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: "AB-AGMRING-E-001@1#sha256:23e0a4413a50f46f258c2440cfbabe325fca169dd15403cc068866f1cd685bfb"
+    purpose: review_E_even_cycle_admission_bundle
+    parent_artifact_refs: [FPA-AGMRING-E-001, VR-AGMRING-E-001]
+    downstream_decision_ref: D-AGMRING-001
+    status: ready
+  - edge_id: EDGE-AGM-0023
+    from_role: scientific_reviewer
+    to_role: research_retrospector
+    artifact_ref: "AD-AGMRING-E-001@1#sha256:bf0ef338bfa747b9d6fa6e952d2f2c9d54819b9de2d94be71026c5cec97b08fe"
+    purpose: trigger_terminal_run_retrospective_after_all_admission_decisions
+    parent_artifact_refs: [AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, KU-AGMRING-E-EVEN-CYCLES]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0024
+    from_role: research_retrospector
+    to_role: user
+    artifact_ref: "RR-AGMRING-001-HUMAN@1#sha256:0f7ff3e6bc5f044098c04c247928664e05afcd7809cc9d5637391457587f3919"
+    purpose: deliver_human_readable_process_and_agent_linkage_retrospective
+    parent_artifact_refs: [RR-AGMRING-001, FINAL-REPORT]
+    downstream_decision_ref: null
+    status: ready
+  - edge_id: EDGE-AGM-0025
+    from_role: research_orchestrator
+    to_role: user
+    artifact_ref: "FINAL-REPORT@2-editorial#sha256:bd274b24a15d9e9b0c83041d11acf6c9634463facf70808f71326fc6c31bb3e8"
+    purpose: deliver_editorially_revised_publication_views_and_explicit_value_classification
+    parent_artifact_refs: [PUB-AGMRING-B-001, PUB-AGMRING-D-001, EDITORIAL-CHECK]
+    downstream_decision_ref: null
+    status: ready
+queue_events:
+  - queue_id: Q-AGM-0001
+    run_id: RUN-AGMRING-20260803-001
+    role_id: adversarial_attacker
+    stage: adversarial_test
+    priority: critical_path
+    required_input_refs: [P-AGMRING-001]
+    context_policy: fresh
+    status: completed
+    blocked_by: concurrency_limit
+    created_at: "2026-08-03T00:03:00+08:00"
+    started_at: "2026-08-03T00:04:00+08:00"
+    completed_at: "2026-08-03T00:07:00+08:00"
+terminal_artifacts:
+  - AD-AGMRING-B-003
+  - KU-AGMRING-B-GLOBAL-CONVERGENCE
+  - AD-AGMRING-C-001
+  - KU-AGMRING-C-LIMIT-MEAN
+  - AD-AGMRING-D-001
+  - KU-AGMRING-D-EXACT-RATE
+  - AD-AGMRING-E-001
+  - KU-AGMRING-E-EVEN-CYCLES
+  - RR-AGMRING-001
+  - FINAL-REPORT
+  - PUB-AGMRING-B-001
+  - PUB-AGMRING-D-001
+  - FINAL-REPORT-V2-EDITORIAL
+  - AGENT-STRUCTURE-EVALUATION
+  - RESEARCH-CHRONICLE-V2
+  - PROBLEM-EVOLUTION-PROVENANCE
+issues:
+  - issue_id: ISS-AGM-0007
+    category: retrospective_trace_granularity
+    detected_by: user
+    affected_refs: [RR-AGMRING-001, agents/PROTOCOL.md, agents/ARTIFACTS.md]
+    description: "The original run recorded candidates, decisions, and handoffs but did not require contemporaneous public rationale entries detailed enough to reconstruct every intuition, retrieval-use judgment, rejection, and evidence-triggered successor in chronological order."
+    resolution: "Created a best-evidence v2 chronicle with explicit record gaps and a separate problem-provenance audit; upgraded the agent protocol through 0.4.0 with ProblemGenesis, ResearchTrailEntry, RetrievalUseMatrix, CandidateLedger, chronological rejection-and-recovery chains, and a prohibition on reconstructing private chain-of-thought or misattributing pre-run problem design to in-run agents."
+    status: resolved
+  - issue_id: ISS-AGM-0006
+    category: publication_quality
+    detected_by: user
+    affected_refs: [FPA-AGMRING-B-001, FPA-AGMRING-D-001, FINAL-REPORT]
+    description: "The frozen B/D proof files contained minor LaTeX/readability residue, and the human report did not place the general-instance, instance-specific, and novelty-evidence labels beside every main theorem."
+    resolution: "Preserved the verified source artifacts unchanged; created non-canonical publication views with corrected LaTeX and balanced delimiters; added per-theorem value labels to FINAL-REPORT v2-editorial; recorded static-check results."
+    status: resolved
+  - issue_id: ISS-AGM-0005
+    category: encoding
+    detected_by: research_orchestrator
+    affected_refs: [FPA-AGMRING-E-001, EV-AGM-0039]
+    description: "The first submitted E proof file contained 22 unintended control characters caused by escaped LaTeX sequences, so it was not frozen or handed to verification."
+    resolution: "The proof constructor repaired the affected LaTeX, rescanned the file with control_count=0, and froze a new exact-byte hash afc7e86f... before independent verification."
+    status: resolved
+  - issue_id: ISS-AGM-0004
+    category: contract
+    detected_by: proof_constructor
+    affected_refs: [PT-AGMRING-D-001, EV-AGM-0031]
+    description: "D 计划在账本中已批准，但文件内部仍保留 proposed/ready_for_approval，且缺少批准者、时间和义务摘要。"
+    resolution: "不修改数学义务，仅补齐逐项 approved 状态与机器可读 approval 块；以全新 proof_constructor 上下文重启。"
+    status: resolved
+  - issue_id: ISS-AGM-0003
+    category: admission_packaging
+    detected_by: scientific_reviewer
+    affected_refs: [VR-AGMRING-B-002, AB-AGMRING-B-002, AD-AGMRING-B-002]
+    description: "保存的验证摘要版与验证者完整版使用了同一摘要，导致不可复算绑定；旧语义摘要规则也不具备唯一可执行序列化。"
+    resolution: "已创建 hash-policy-v2.yaml，恢复后须用无自指载荷的精确字节哈希签发 v3 报告与 v3 审稿包。"
+    status: resolved
+  - issue_id: ISS-AGM-0002
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-AGM-0009]
+    description: "首次 B 证明规划未在合理时间内提交结构化工件。"
+    resolution: "用更小输入契约重启；首版因未落实导师选定的 S/Q 主干被退回，第二版修订后获批准。"
+    status: resolved
+  - issue_id: ISS-AGM-0001
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-AGM-0002]
+    description: "首次形式化运行长时间未形成结构化工件，已终止并改用更小输出契约重试。"
+    resolution: "以全新上下文重新启动 problem_formalizer，不复用未完成上下文。"
+    status: resolved
+checkpoint_ref: CHECKPOINT.md

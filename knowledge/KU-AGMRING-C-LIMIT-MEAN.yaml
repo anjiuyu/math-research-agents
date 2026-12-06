@@ -1,0 +1,13 @@
+knowledge_unit_id: KU-AGMRING-C-LIMIT-MEAN
+status: CONFIRMED
+admission_decision_ref: "AD-AGMRING-C-001@1#sha256:8e3072e65840e6ec2062b9799bc677c4e10ce1ab89a8571d643670feeebab0f0"
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-C-001@1#sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7"
+verification_ref: "VR-AGMRING-C-001@1#sha256:53545575486f8f064c5c01f9ef8fd0a8d3ec594ee91231d378b70b22d65649de"
+title: "Invariant common-limit mean for the four-variable alternating arithmetic-geometric iteration"
+claims:
+  - "K is F-invariant, continuous, positively homogeneous, strictly coordinatewise increasing, and concave but not convex."
+  - "G(x)<=K(x)<=A(x), with equality exactly for constant x, and the iterated bounds are nested and converge to K."
+  - "K is half-turn invariant but not one-step rotation invariant."
+  - "K admits convergent arithmetic and logarithmic-geometric dissipation series."
+open_scope: [finite_closed_form, integral_representation, variational_characterization, novelty]

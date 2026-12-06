@@ -1,0 +1,107 @@
+lineage:
+  run_id: RUN-LATIN-20260805-001
+  parent_decision_ref: D-LATIN-20260805-001
+  input_artifact_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001, RET-LATIN-001]
+  downstream_role: proof_constructor
+proof_obligations:
+  - obligation_id: PO-LATIN-A-001
+    proposition_id: P-LATIN-20260805-001
+    statement: "对任意 n 阶拉丁方，存在唯一的符号置换把第一行变为 1,2,...,n。"
+    kind: uniqueness
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "固定标号与第一行是 [n] 的排列。"
+    dependencies: []
+    allowed_methods: [definition_unfolding, explicit_permutation]
+    source_scope: [P-LATIN-20260805-001]
+    discharge_criterion: "给出由第一行唯一确定的符号置换，并核对其保持拉丁条件。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-A-002
+    proposition_id: P-LATIN-20260805-001
+    statement: "第一行已标准化的拉丁方存在唯一的、固定第一行位置的行置换，使第一列也变为 1,2,...,n。"
+    kind: uniqueness
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "固定行标号与第一列是 [n] 的排列。"
+    dependencies: [PO-LATIN-A-001]
+    allowed_methods: [definition_unfolding, explicit_permutation]
+    source_scope: [P-LATIN-20260805-001]
+    discharge_criterion: "构造并唯一确定该行置换，核对第一行不变且结果约化。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-A-003
+    proposition_id: P-LATIN-20260805-001
+    statement: "规范化映射把每个标号拉丁方唯一编码为一个约化拉丁方、一个符号置换和一个固定第一行位置的行置换。"
+    kind: equivalence
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "编码中的行、列、符号均采用固定标号。"
+    dependencies: [PO-LATIN-A-001, PO-LATIN-A-002]
+    allowed_methods: [bijection, composition_of_permutations]
+    source_scope: [P-LATIN-20260805-001, RET-LATIN-001]
+    discharge_criterion: "证明编码良定义、单射，并明确两个置换参数分别有 n! 与 (n-1)! 种。"
+    risk: medium
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-A-004
+    proposition_id: P-LATIN-20260805-001
+    statement: "任一约化拉丁方与上述两项置换数据可唯一反向重建原标号拉丁方。"
+    kind: existence
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "反向操作作用于固定标号集合。"
+    dependencies: [PO-LATIN-A-003]
+    allowed_methods: [inverse_map, bijection]
+    source_scope: [P-LATIN-20260805-001, RET-LATIN-001]
+    discharge_criterion: "写明逆映射并核对与规范化映射双向复合均为恒等。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-A-005
+    proposition_id: P-LATIN-20260805-001
+    statement: "对所有 n>=1，L_n=n!(n-1)!R_n。"
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "计数采用固定行、列、符号标号。"
+    dependencies: [PO-LATIN-A-004]
+    allowed_methods: [product_rule, bijective_counting]
+    source_scope: [P-LATIN-20260805-001, RET-LATIN-001]
+    discharge_criterion: "由双射及两项置换数据的基数推出等式，并单独核对 n=1。"
+    risk: low
+    status: proposed
+    blocker: null
+proof_tree:
+  tree_id: PT-LATIN-A-002
+  revision_status: revised
+  proposition_id: P-LATIN-20260805-001
+  root_obligation_id: PO-LATIN-A-005
+  semantics: explicit_per_node
+  nodes:
+    - obligation_id: PO-LATIN-A-005
+      children: [PO-LATIN-A-004]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-A-004
+      children: [PO-LATIN-A-003]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-A-003
+      children: [PO-LATIN-A-001, PO-LATIN-A-002]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-A-001
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-A-002
+      children: [PO-LATIN-A-001]
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: false
+    closes_knowledge_unit: A
+    main_problem_status: OPEN
+    uncovered_aspects:
+      - "不证明简单闭式不存在。"
+      - "不提供或证明 n=12 的精确值。"
+      - "不处理高维维数随 n 变化的渐近。"
+  planning_status: ready_for_approval

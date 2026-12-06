@@ -1,0 +1,38 @@
+artifact_id: AE-AGMRING-E-001
+artifact_type: ApprovedEvidenceSet
+version: 1
+run_id: RUN-AGMRING-20260803-001
+parent_decision_ref: D-AGMRING-001
+problem_ref: P-AGMRING-001:E
+required_upstream_knowledge:
+  - KU-AGMRING-B-GLOBAL-CONVERGENCE
+  - KU-AGMRING-C-LIMIT-MEAN
+  - KU-AGMRING-D-EXACT-RATE
+frozen_natural_convention:
+  - "N=2m with m>=1; indices are modulo N."
+  - "(F_N(x))_i=(x_i+x_(i+1))/2 for odd i and sqrt(x_i*x_(i+1)) for even i."
+  - "For N=2 the two directed coordinate pairs are (1,2) and (2,1), giving the classical two-variable AGM iteration."
+approved_claims_for_planning:
+  direct_global_convergence:
+    - "Odd A-edges and even G-edges are two perfect matchings."
+    - "S(x)-S(F_Nx)=(1/2) sum_even (sqrt(x_i)-sqrt(x_(i+1)))^2."
+    - "Q(F_Nx)/Q(x)=product_odd ((x_i+x_(i+1))/(2sqrt(x_i*x_(i+1))))>=1."
+    - "The two equality loci intersect only at consensus, enabling the same omega-limit proof for every even N."
+  limit_mean:
+    - "Define K_N by consensus; prove invariance, G_N<=K_N<=A_N with constant-only equality, nested bounds, continuity, homogeneity, strict coordinate monotonicity, concavity, nonconvexity, and invariance under rotations by two sites."
+    - "Generalize both orbit-dissipation series with coefficients 1/(2N) and 1/N."
+  rate:
+    - "At a positive diagonal, both A and G linearize to adjacent averaging W_N=(I+S)/2."
+    - "Fourier eigenvalues are lambda_k=(1+exp(2*pi*i*k/N))/2; transverse spectral radius is r_N=cos(pi/N)."
+    - "Prove an eventual nonlinear upper contraction factor r_N+epsilon and explain r_N=1/sqrt2 at N=4 and r_N->1 with 1-r_N~pi^2/(2N^2)."
+    - "Do not claim an all-orbit exact ratio cos(pi/N); alternating two-value data have quadratic AGM rate 0, and periodic subspaces can inherit smaller-ring rates."
+  arrangement_and_orientation:
+    - "With the same forward incidence graph, any A/G label arrangement remains covered by the continuous strict extended-means theorem, but K and Lyapunov identities may change; the diagonal Jacobian is unchanged."
+    - "Reversing every edge is permutation-conjugate to the forward convention."
+    - "For arbitrary local orientations, state graph ergodicity/strong connectivity as the sufficient general-theory condition; do not assert consensus when the dependency graph is reducible."
+source_refs: [IDEA-AGMRING-RAW-005, STRUCT-AGMRING-008, ATK-AGMRING-009, RET-AGMRING-002]
+open_scope:
+  - "Complete exact orbitwise rate classification for all N>4."
+  - "Closed forms for K_N."
+  - "Novelty."
+status: APPROVED_FOR_PLANNING

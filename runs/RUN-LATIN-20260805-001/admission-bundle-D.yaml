@@ -1,0 +1,18 @@
+bundle_id: AB-LATIN-D-001
+knowledge_unit_id: KU-LATIN-D-HIGH-DIMENSION
+problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_ref: "FPA-LATIN-D@1#sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"
+verification_report_ref: "VR-LATIN-D@1#sha256:7cf28d732da80b75c0f60f56a6e220fdfa31fef26bb8fb5735bc9de5d7337ce6"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  verified_proof_hash: "sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"
+  isolation_attestation: true
+provenance_refs: [RET-LATIN-008, RET-LATIN-009]
+library_view_version: empty
+scope_claims:
+  - "Strong-line d-dimensional permutations decompose bijectively into ordered compatible lower-dimensional slices."
+  - "P_2(n)=L_n."
+  - "For each fixed d, P_d(n)=(n/e^d+o(n))^(n^d)."
+exclusions: [unconstrained_slice_gluing, variable_dimension_asymptotic, weak_latin_cube_definitions]
+status: ready_for_review

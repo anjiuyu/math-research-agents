@@ -1,0 +1,638 @@
+schema_version: "1.0"
+artifact_id: RET-LATIN-20260805-001
+artifact_type: retrieval_evidence_bundle
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+producer_role: knowledge_retriever
+status: COMPLETED
+created_at: "2026-08-05T15:33:40+08:00"
+problem_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+report_ref: "retrieval-report.md#sha256:47b95cf04a26fbf50ef212a436141e8590a48bd93ba1fc944ab67eb4651ae7fb"
+run_status: COMPLETED
+isolation_attestation:
+  only_business_input_read: runs/RUN-LATIN-20260805-001/problem-spec.yaml
+  other_exploration_artifacts_read: false
+  private_memory_received: false
+  result: passed
+
+search_targets:
+  - id: SEARCH-LATIN-REL
+    statement: "核验 L_n 与约化拉丁方数 R_n 的关系及适用计数约定。"
+  - id: SEARCH-LATIN-EXACT
+    statement: "核验当前已知精确阶数与 L_n、R_n 数值。"
+  - id: SEARCH-LATIN-FORMULA
+    statement: "寻找精确系数式、显式有限和、递推或可执行算法表示。"
+  - id: SEARCH-LATIN-ASYM
+    statement: "核验经典/当前渐近量级与明确上下界。"
+  - id: SEARCH-LATIN-HIGH-D
+    statement: "核验三维 permutation arrays、拉丁超立方和高维 permutations 与用户切片直觉的关系。"
+  - id: SEARCH-LATIN-CLOSED
+    statement: "为一般闭式的谨慎表述建立证据边界。"
+
+retrieval_evidence:
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-001
+    result_kind: exact_theorem
+    title: "拉丁矩形/拉丁方的规范化计数关系"
+    normalized_statement: >-
+      对 k×n 拉丁矩形，L_{k,n}=n!K_{k,n}=n!(n-1)!R_{k,n}/(n-k)!；
+      特别地，对本题有标号 n 阶拉丁方，L_n=n!(n-1)!R_n。
+    relation:
+      target_id: SEARCH-LATIN-REL
+      relevance: "直接核验用户主张 UPC-LATIN-001。"
+      required_conditions:
+        - "行、列、符号固定标号。"
+        - "R_n 的第一行和第一列均为自然顺序。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Douglas S. Stones"]
+      work_title: "The Many Formulae for the Number of Latin Rectangles"
+      year: 2010
+      locator: "Eq. (1)-(2), https://doi.org/10.37236/487 ; direct PDF https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1a1/pdf"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.99
+    not_supported:
+      - "按同构类计数也有相同固定阶乘因子。"
+      - "R_n 存在简单闭式。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-002
+    result_kind: exact_theorem
+    title: "11 阶拉丁方与拉丁矩形的精确枚举"
+    normalized_statement: >-
+      McKay 与 Wanless 完成 11 列各高度拉丁矩形的精确枚举，特别得到
+      R_11=5363937773277371298119673540771840，
+      L_11=776966836171770144107444346734230682311065600000。
+    relation:
+      target_id: SEARCH-LATIN-EXACT
+      relevance: "给出当前精确表最高阶命中的原始枚举依据。"
+      required_conditions:
+        - "有标号拉丁方；R_11 使用约化定义。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Brendan D. McKay", "Ian M. Wanless"]
+      work_title: "On the Number of Latin Squares"
+      year: 2005
+      locator: "Annals of Combinatorics 9(3), 335-344, https://doi.org/10.1007/s00026-005-0261-7 ; author PDF https://users.cecs.anu.edu.au/~bdm/papers/ls11.pdf"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.99
+    not_supported:
+      - "n≥12 的精确值。"
+      - "一般闭式的不存在性。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-003
+    result_kind: exact_theorem
+    title: "L_n 与 R_n 的当前精确数值表（n=1,...,11）"
+    normalized_statement:
+      columns: [n, R_n, L_n]
+      rows:
+        - [1, 1, 1]
+        - [2, 1, 2]
+        - [3, 1, 12]
+        - [4, 4, 576]
+        - [5, 56, 161280]
+        - [6, 9408, 812851200]
+        - [7, 16942080, 61479419904000]
+        - [8, 535281401856, 108776032459082956800]
+        - [9, 377597570964258816, 5524751496156892842531225600]
+        - [10, 7580721483160132811489280, 9982437658213039871725064756920320000]
+        - [11, 5363937773277371298119673540771840, 776966836171770144107444346734230682311065600000]
+    relation:
+      target_id: SEARCH-LATIN-EXACT
+      relevance: "关闭 n≤11 的精确值子目标，并与原始 11 阶论文交叉核验。"
+      required_conditions:
+        - "OEIS A000315 的 offset 为 1，表示约化数。"
+        - "OEIS A002860 的 offset 为 1，表示全部有标号拉丁方。"
+      mismatches: []
+    source:
+      type: database
+      authors: ["The OEIS Foundation Inc."]
+      work_title: "OEIS A000315 and A002860"
+      year: 2026
+      locator: "https://oeis.org/A000315 ; https://oeis.org/A002860/list"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.98
+    not_supported:
+      - "有限前缀所暗示的递推或闭式。"
+      - "数据库未列 n=12 即证明 n=12 未被任何人计算。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-004
+    result_kind: exact_theorem
+    title: "MacMahon 型永久式系数公式"
+    normalized_statement: >-
+      对 n×n 不定元矩阵 X，L_n 是 per(X)^n 中单项式
+      ∏_{i=1}^n∏_{j=1}^n x_{ij} 的系数。
+    relation:
+      target_id: SEARCH-LATIN-FORMULA
+      relevance: "给出精确系数表示，并严格表达有序置换矩阵切片的互斥覆盖。"
+      required_conditions:
+        - "X 的 n^2 个元是彼此独立的不定元。"
+        - "永久式按符号标号取 n 次幂。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Douglas S. Stones"]
+      work_title: "The Many Formulae for the Number of Latin Rectangles"
+      year: 2010
+      locator: "Theorem 5.1, https://doi.org/10.37236/487"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.99
+    not_supported:
+      - "公式可在多项式时间计算。"
+      - "n 张置换矩阵可以相互独立选择。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-005
+    result_kind: exact_theorem
+    title: "Shao–Wei 0–1 矩阵永久式有限和"
+    normalized_statement: >-
+      若 B_n 是全部 n×n 0–1 矩阵，σ_0(A) 是 A 的零元数，则
+      L_n=n! Σ_{A∈B_n}(-1)^{σ_0(A)} binom(per(A),n)。
+    relation:
+      target_id: SEARCH-LATIN-FORMULA
+      relevance: "给出适用于任意 n 的显式精确有限和。"
+      required_conditions:
+        - "求和遍历全部 2^{n^2} 个 0–1 矩阵。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Jia-yu Shao", "Wan-di Wei"]
+      work_title: "A Formula for the Number of Latin Squares"
+      year: 1992
+      locator: "Discrete Mathematics 110, 293-296, https://doi.org/10.1016/0012-365X(92)90722-R"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.99
+    not_supported:
+      - "存在容易计算的简单闭式。"
+      - "不存在其他形式的闭式。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-006
+    result_kind: proof_method
+    title: "二分图 1-因子分解递推"
+    normalized_statement: >-
+      拉丁方等价于 K_{n,n} 的带标号 1-因子分解。若 m(B) 是图 B 的
+      1-因子分解数，固定边 e，且 F_e 是包含 e 的所有完美匹配，则
+      m(B)=Σ_{F∈F_e}m(B-F)，基例 m(∅)=1。
+    relation:
+      target_id: SEARCH-LATIN-FORMULA
+      relevance: "给出可执行的精确递推；McKay–Wanless 的 11 阶枚举按图同构类压缩状态。"
+      required_conditions:
+        - "B 为可 1-因子分解的正则二分图。"
+        - "固定边 e 使每个分解被其唯一包含 e 的因子计数一次。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Douglas S. Stones", "Brendan D. McKay", "Ian M. Wanless"]
+      work_title: "Stones 2010 §6, presenting the McKay–Wanless enumeration method"
+      year: 2010
+      locator: "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1a1/pdf ; original enumeration https://doi.org/10.1007/s00026-005-0261-7"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.97
+    not_supported:
+      - "关于 n 的常系数或低阶标量递推。"
+      - "多项式时间精确计数。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-007
+    result_kind: exact_theorem
+    title: "经典永久式上下界与拉丁方主指数渐近"
+    normalized_statement: >-
+      对每个正整数 n，(n!)^{2n}/n^{n^2} ≤ L_n ≤ ∏_{k=1}^n(k!)^{n/k}。
+      因而 log L_n=n^2 log n-2n^2+o(n^2)，等价地
+      L_n=(n/e^{2+o(1)})^{n^2}。
+    relation:
+      target_id: SEARCH-LATIN-ASYM
+      relevance: "给出有明确条件的上下界和匹配主指数的渐近量级。"
+      required_conditions:
+        - "n→∞ 时使用 Stirling 公式。"
+        - "上下界分别来自 Egorychev–Falikman 和 Brégman 的永久式定理。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Douglas S. Stones"]
+      work_title: "The Many Formulae for the Number of Latin Rectangles"
+      year: 2010
+      locator: "§3 and §7, https://doi.org/10.37236/487"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.98
+    not_supported:
+      - "L_n/(n/e^2)^{n^2}→1。"
+      - "上下界在乘法因子尺度接近。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-008
+    result_kind: definition
+    title: "高维 permutation 的强线条件定义及二维等价"
+    normalized_statement: >-
+      d 维 permutation 是 [n]^{d+1} 上的 0–1 数组，每条坐标线恰有一个 1；
+      d=1 是置换矩阵，d=2 与 n 阶拉丁方同义。其数量上界为
+      ((1+o(1))n/e^d)^{n^d}（固定 d，n→∞）。
+    relation:
+      target_id: SEARCH-LATIN-HIGH-D
+      relevance: "把用户三维 n^2 占用单元的投影直觉严格化，并提供高维标准术语。"
+      required_conditions:
+        - "每条坐标线恰一个 1，而不只是某些平面边际平衡。"
+        - "渐近上界中 d 固定。"
+      mismatches:
+        - "统计学 Latin hypercube sampling 的对象通常是 n×d 采样矩阵，不同于此定义。"
+    source:
+      type: paper
+      authors: ["Nathan Linial", "Zur Luria"]
+      work_title: "An Upper Bound on the Number of High-Dimensional Permutations"
+      year: 2014
+      locator: "Combinatorica 34, 471-486, https://doi.org/10.1007/s00493-011-2842-8 ; arXiv https://arxiv.org/abs/1106.0649"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.99
+    not_supported:
+      - "弱平面平衡 Latin cube 也等价。"
+      - "维数 d 随 n 增长时仍有同一渐近。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-009
+    result_kind: exact_theorem
+    title: "固定维高维 permutations 的匹配渐近"
+    normalized_statement: >-
+      对每个固定维数 d，d 维 permutations 的数量 P_d(n) 满足
+      P_d(n)=(n/e^d+o(n))^{n^d}，从而与 Linial–Luria 上界匹配。
+    relation:
+      target_id: SEARCH-LATIN-HIGH-D
+      relevance: "给出高维推广的当前主指数渐近，并在 d=2 时恢复拉丁方。"
+      required_conditions:
+        - "d 固定。"
+        - "n→∞。"
+        - "采用每条坐标线恰一个 1 的强定义。"
+      mismatches: []
+    source:
+      type: paper
+      authors: ["Peter Keevash"]
+      work_title: "The Existence of Designs II"
+      year: 2018
+      locator: "Theorem 1.8, https://arxiv.org/abs/1802.05900 ; author PDF https://people.maths.ox.ac.uk/keevash/papers/designsII.pdf"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.98
+    not_supported:
+      - "有限阶精确计数。"
+      - "d=d(n) 的变维渐近。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-010
+    result_kind: exact_theorem
+    title: "小拉丁立方的完全普查"
+    normalized_statement: >-
+      在每条线均为符号排列的强定义下，维数 3 拉丁立方的有标号总数，
+      对 n=1,...,6 依次为 1, 2, 24, 55296, 2781803520,
+      994393803303936000；原论文完全枚举 n≤6。
+    relation:
+      target_id: SEARCH-LATIN-HIGH-D
+      relevance: "给出用户高维方向的独立小阶精确数据，并防止与普通 L_n 混淆。"
+      required_conditions:
+        - "维数 3 的数组填符号，每条坐标线含每个符号一次。"
+        - "全部坐标与符号有标号。"
+      mismatches:
+        - "用户最初 n^2 个三维占用单元对应普通拉丁方，而不是这里有 n^3 个符号单元的拉丁立方。"
+    source:
+      type: paper
+      authors: ["Brendan D. McKay", "Ian M. Wanless"]
+      work_title: "A Census of Small Latin Hypercubes"
+      year: 2008
+      locator: "SIAM Journal on Discrete Mathematics 22(2), https://doi.org/10.1137/070693874 ; data https://users.cecs.anu.edu.au/~bdm/data/latincubes.html ; cross-check https://oeis.org/A098679"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: verified_source
+    confidence: 0.98
+    not_supported:
+      - "普通拉丁方 L_n 的数值。"
+      - "采用弱平面平衡定义的 Latin cube 数量。"
+
+  - artifact_type: retrieval_evidence
+    evidence_id: RET-LATIN-011
+    result_kind: no_result
+    title: "n=12 精确值与容易计算的一般闭式的限定范围未命中"
+    normalized_statement: >-
+      截至 2026-08-05，本轮在 McKay/Wanless 作者页面与原始枚举论文、
+      Stones 公式综述、OEIS A000315/A002860、以及检索到的 2020-2026 拉丁方论文中，
+      未找到 n=12 的精确 L_12 或 R_12，也未找到对任意 n 都容易计算的简单表达。
+      已找到多种适用于任意 n 的精确公式，因此不能写成“没有公式”。
+    relation:
+      target_id: SEARCH-LATIN-CLOSED
+      relevance: "限定一般闭式和当前精确阶数的措辞，防止不存在性/新颖性过claim。"
+      required_conditions:
+        - "只解释本轮明确记录的来源与检索覆盖。"
+      mismatches: []
+    source:
+      type: database
+      authors: ["The OEIS Foundation Inc.", "Brendan D. McKay", "Ian M. Wanless", "Douglas S. Stones"]
+      work_title: "Cross-source search scope recorded in RetrievalUseMatrix"
+      year: 2026
+      locator: "https://oeis.org/A002860 ; https://users.monash.edu.au/~iwanless/ ; https://doi.org/10.37236/487"
+      accessed_at: "2026-08-05T15:33:40+08:00"
+    verification_status: partially_verified
+    confidence: 0.82
+    novelty_claim_authorized: false
+    not_supported:
+      - "已证明不存在任何闭式。"
+      - "n=12 从未被任何人计算。"
+      - "未来不可能超过 11 阶。"
+
+retrieval_use_matrix:
+  matrix_id: RUM-LATIN-20260805-001
+  run_id: RUN-LATIN-20260805-001
+  search_target_ref: "SEARCH-LATIN-REL|EXACT|FORMULA|ASYM|HIGH-D|CLOSED"
+  search_scope:
+    concepts:
+      - "有标号拉丁方与约化拉丁方"
+      - "拉丁矩形与 1-因子分解"
+      - "永久式系数/包含–排除公式"
+      - "永久式上下界与拉丁方渐近"
+      - "3-dimensional permutation arrays"
+      - "Latin cubes / Latin hypercubes / d-dimensional permutations"
+    synonyms_and_variants:
+      - "reduced / normalized / standard Latin square"
+      - "1-factorisation of K_{n,n}"
+      - "multidimensional permutation / d-ary quasigroup"
+      - "regular/permutation cube versus weak plane-balanced Latin cube"
+    source_classes:
+      - "原始同行评审论文"
+      - "作者主页与作者版全文/数据"
+      - "权威综述论文"
+      - "OEIS 数值数据库（与原论文交叉核验）"
+    date_or_language_limits:
+      - "英语来源为主；覆盖经典来源的现代综述至 2026-08-05 的当前页面/论文。"
+      - "未系统检索所有非英语期刊、未发表手稿、封闭商业数据库与私人计算结果。"
+    uncovered_scope:
+      - "未对‘闭式’指定函数类，因而不能做数学上的不存在性检验。"
+      - "未穷尽 2026-08-05 当日所有尚未索引的预印本。"
+      - "未调查按同构、同位或主类计数的完整数表。"
+      - "未调查维数随阶数增长的高维 permutation 渐近。"
+  condition_rows:
+    - evidence_ref: RET-LATIN-001
+      source_result: "L_n=n!(n-1)!R_n"
+      target_condition: "固定行列符号标号；首行首列自然顺序的 R_n"
+      source_condition: "相同定义，并给出更一般 k×n 关系"
+      match: exact
+      usable_for: ["关闭 UPC-LATIN-001", "把 L_n 精确表由 R_n 转换"]
+      not_usable_for: ["同构类计数", "高维规范化因子"]
+      use_decision: applied
+      decision_reason: "定义与量词完全匹配。"
+      downstream_refs: ["research_mentor", "proof_planner"]
+    - evidence_ref: RET-LATIN-002
+      source_result: "11 阶及 11 列拉丁矩形原始枚举"
+      target_condition: "当前精确阶数与数值"
+      source_condition: "有标号/约化 11 阶对象"
+      match: exact
+      usable_for: ["R_11", "L_11", "枚举算法可信度"]
+      not_usable_for: ["L_12", "一般闭式"]
+      use_decision: applied
+      decision_reason: "原始同行评审枚举论文。"
+      downstream_refs: ["research_mentor", "scientific_reviewer"]
+    - evidence_ref: RET-LATIN-003
+      source_result: "n=1,...,11 数据库表"
+      target_condition: "全精确表"
+      source_condition: "与本题相同的有标号/约化定义"
+      match: exact
+      usable_for: ["逐阶精确值", "与论文交叉核验"]
+      not_usable_for: ["独立证明", "排除未收录新结果"]
+      use_decision: applied
+      decision_reason: "权威数据库且给出原论文引用；11 阶另由原论文核对。"
+      downstream_refs: ["research_mentor"]
+    - evidence_ref: RET-LATIN-004
+      source_result: "永久式幂的系数公式"
+      target_condition: "精确系数表示与切片直觉"
+      source_condition: "有标号拉丁矩形；k=n 特化"
+      match: exact
+      usable_for: ["精确公式", "解释切片兼容条件"]
+      not_usable_for: ["高效计算", "独立切片乘法"]
+      use_decision: applied
+      decision_reason: "目标正是 n 阶特例。"
+      downstream_refs: ["research_mentor", "proof_planner"]
+    - evidence_ref: RET-LATIN-005
+      source_result: "2^{n^2} 个 0–1 矩阵上的永久式有限和"
+      target_condition: "一般精确公式与闭式措辞"
+      source_condition: "全部有标号 n 阶拉丁方"
+      match: exact
+      usable_for: ["反驳‘没有公式’", "提供显式有限和"]
+      not_usable_for: ["易计算闭式", "闭式不存在性"]
+      use_decision: applied
+      decision_reason: "陈述完全匹配但复杂度很高。"
+      downstream_refs: ["research_mentor", "scientific_reviewer"]
+    - evidence_ref: RET-LATIN-006
+      source_result: "1-因子分解状态递推"
+      target_condition: "精确递推或算法"
+      source_condition: "正则二分图状态；轨道求和恢复 R_{k,n}"
+      match: partial
+      usable_for: ["精确枚举框架", "切片逐步构造"]
+      not_usable_for: ["只依赖 n 的简单标量递推", "低复杂度保证"]
+      use_decision: applied
+      decision_reason: "是可执行精确递推，但状态变量是图而非单一阶数。"
+      downstream_refs: ["research_mentor", "proof_planner"]
+    - evidence_ref: RET-LATIN-007
+      source_result: "经典上下界与 log 渐近"
+      target_condition: "任意 n 的界与 n→∞ 主量级"
+      source_condition: "所有正整数 n；渐近时 n→∞"
+      match: exact
+      usable_for: ["上下界", "主指数渐近"]
+      not_usable_for: ["比值渐近", "精细次主项"]
+      use_decision: applied
+      decision_reason: "上下界条件与计数约定一致。"
+      downstream_refs: ["research_mentor", "proof_planner"]
+    - evidence_ref: RET-LATIN-008
+      source_result: "强线高维 permutation 定义与上界"
+      target_condition: "严格化三维/高维直觉"
+      source_condition: "每条坐标线恰一个 1；固定维"
+      match: exact
+      usable_for: ["三维数组等价", "高维标准术语", "上界"]
+      not_usable_for: ["弱 Latin cube", "统计 Latin hypercube sampling", "变维"]
+      use_decision: applied
+      decision_reason: "与严格化后的占用数组完全相同。"
+      downstream_refs: ["research_mentor"]
+    - evidence_ref: RET-LATIN-009
+      source_result: "高维 permutation 匹配渐近"
+      target_condition: "高维当前渐近量级"
+      source_condition: "固定维 d，n→∞，强线定义"
+      match: exact
+      usable_for: ["高维主指数渐近", "d=2 恢复二维结果"]
+      not_usable_for: ["有限 n 精确值", "d 随 n 增长"]
+      use_decision: applied
+      decision_reason: "补齐 Linial–Luria 上界的匹配下界。"
+      downstream_refs: ["research_mentor", "scientific_reviewer"]
+    - evidence_ref: RET-LATIN-010
+      source_result: "维数 3、n≤6 完全枚举"
+      target_condition: "高维小阶精确数据"
+      source_condition: "强线拉丁立方、有标号"
+      match: exact
+      usable_for: ["维数 3 小阶总数", "区分普通拉丁方与拉丁立方"]
+      not_usable_for: ["普通 L_n", "弱 Latin cube"]
+      use_decision: limited
+      decision_reason: "仅服务高维旁支，且必须固定术语。"
+      downstream_refs: ["research_mentor"]
+    - evidence_ref: RET-LATIN-011
+      source_result: "限定覆盖内未命中 n=12 与易计算一般闭式"
+      target_condition: "当前状态和闭式谨慎措辞"
+      source_condition: "明确列出的公开英语来源与数据库"
+      match: partial
+      usable_for: ["写成‘本轮未找到’", "禁止不存在性过claim"]
+      not_usable_for: ["新颖性声明", "不存在性声明", "穷尽所有未索引结果"]
+      use_decision: limited
+      decision_reason: "负面检索只在记录范围内有效。"
+      downstream_refs: ["research_mentor", "scientific_reviewer"]
+  no_result_interpretation:
+    statement: >-
+      本轮在所列原始论文、作者页面、权威综述与 OEIS 中未命中 n=12 精确值或
+      对任意 n 容易计算的简单表达；不排除未索引、非英语、未发表或未来结果，
+      也不把未定义的“闭式”当作可证明不存在的对象。
+    novelty_claim_authorized: false
+  status: COMPLETED
+
+research_trail_entries:
+  - trail_id: TRAIL-LATIN-RET-001
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:33:40+08:00"
+    role_id: knowledge_retriever
+    stage: retrieval
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: RET-LATIN-20260805-001
+    prompting_question: >-
+      在不把用户直觉当作假设的前提下，哪些已发表结果能精确刻画 L_n、
+      支持当前数值与渐近，并严格连接三维/高维切片直觉？
+    proposal: >-
+      分别核验规范化计数、精确枚举、精确公式/算法、永久式界、强线高维对象；
+      将“闭式未命中”与“不存在闭式”严格分开。
+    public_rationale:
+      summary: >-
+        ProblemSpec 明确授权这些结果类别，并要求任何不存在性断言有充分证据；
+        因而应优先寻找直接定理与原始枚举，再用权威数据库做当前状态交叉核验。
+      basis_refs:
+        - "P-LATIN-20260805-001@1"
+    material_tests:
+      - test: "比较 Stones 的 reduced/normalised 定义与 ProblemSpec 的 R_n 定义。"
+        outcome: supports
+        evidence_refs: [RET-LATIN-001]
+      - test: "用原始 11 阶枚举论文与 OEIS 两个序列交叉核验数值和最高精确阶。"
+        outcome: supports
+        evidence_refs: [RET-LATIN-002, RET-LATIN-003]
+      - test: "检查是否存在适用于任意 n 的精确表达，以测试‘没有公式’说法。"
+        outcome: refutes
+        evidence_refs: [RET-LATIN-004, RET-LATIN-005, RET-LATIN-006]
+      - test: "核对经典永久式上下界是否给出同一主指数。"
+        outcome: supports
+        evidence_refs: [RET-LATIN-007]
+      - test: "逐项比较用户投影/切片条件与每条坐标线唯一 1 的标准定义。"
+        outcome: supports
+        evidence_refs: [RET-LATIN-004, RET-LATIN-008, RET-LATIN-009]
+      - test: "检查 Latin cube / Latin hypercube 是否存在互不等价的术语约定。"
+        outcome: supports
+        evidence_refs: [RET-LATIN-008, RET-LATIN-010]
+      - test: "在截至 2026-08-05 的记录来源中寻找 n=12 精确值与易计算一般表达。"
+        outcome: inconclusive
+        evidence_refs: [RET-LATIN-011]
+    evidence_gained:
+      - RET-LATIN-001
+      - RET-LATIN-002
+      - RET-LATIN-003
+      - RET-LATIN-004
+      - RET-LATIN-005
+      - RET-LATIN-006
+      - RET-LATIN-007
+      - RET-LATIN-008
+      - RET-LATIN-009
+      - RET-LATIN-010
+      - RET-LATIN-011
+    disposition: advanced
+    disposition_reason: >-
+      五个正向检索目标均有高质量直接命中；两个负面问题只保留为范围限定的未命中，
+      不作不存在性或新颖性声明。
+    negative_result_value: >-
+      未命中 n=12 或易计算一般表达，促使最终措辞从“没有闭式”收缩为
+      “已有一般精确公式，但本轮未找到易计算的简单表达，当前精确表核验至 11 阶”。
+    next_step:
+      proposal: "由导师决定采用关系式、数值表、永久式界和高维等价中的哪些内容进入证明规划。"
+      trigger_refs: [RET-LATIN-001, RET-LATIN-007, RET-LATIN-008, RET-LATIN-011]
+    downstream_effects:
+      - "可直接核对 UPC-LATIN-001。"
+      - "限制 UPC-LATIN-002 的表述强度。"
+      - "为切片路线增加两两不交与全覆盖的必要兼容条件。"
+      - "高维方向必须先冻结强线定义和计数标号约定。"
+    visibility: research_state
+    status: COMPLETED
+
+research_envelope:
+  envelope_id: ENV-LATIN-RET-001
+  run_id: RUN-LATIN-20260805-001
+  problem_id: P-LATIN-20260805-001
+  problem_version: 1
+  sender_role: knowledge_retriever
+  recipient_role: research_mentor
+  stage: retrieval
+  artifact_type: retrieval_evidence
+  artifact_id: RET-LATIN-20260805-001
+  artifact_version: 1
+  content_hash: "sha256:47b95cf04a26fbf50ef212a436141e8590a48bd93ba1fc944ab67eb4651ae7fb"
+  parent_envelope_ids: []
+  parent_artifact_refs:
+    - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  decision_refs: []
+  payload:
+    report_ref: "retrieval-report.md#sha256:47b95cf04a26fbf50ef212a436141e8590a48bd93ba1fc944ab67eb4651ae7fb"
+    evidence_refs:
+      - RET-LATIN-001
+      - RET-LATIN-002
+      - RET-LATIN-003
+      - RET-LATIN-004
+      - RET-LATIN-005
+      - RET-LATIN-006
+      - RET-LATIN-007
+      - RET-LATIN-008
+      - RET-LATIN-009
+      - RET-LATIN-010
+      - RET-LATIN-011
+    matrix_ref: RUM-LATIN-20260805-001
+    trail_refs: [TRAIL-LATIN-RET-001]
+  claims:
+    - text: "L_n=n!(n-1)!R_n under the frozen labelled counting convention."
+      confidence: 0.99
+      evidence_refs: [RET-LATIN-001]
+    - text: "Exact labelled counts are cross-verified for n=1,...,11."
+      confidence: 0.98
+      evidence_refs: [RET-LATIN-002, RET-LATIN-003]
+    - text: "General exact representations exist, but no easily computable simple expression was found in the recorded scope."
+      confidence: 0.90
+      evidence_refs: [RET-LATIN-004, RET-LATIN-005, RET-LATIN-006, RET-LATIN-011]
+    - text: "The logarithmic asymptotic is log L_n=n^2 log n-2n^2+o(n^2)."
+      confidence: 0.98
+      evidence_refs: [RET-LATIN-007]
+    - text: "The user's three-dimensional full-projection model, once made line-exact, is precisely the 3-array representation of a Latin square."
+      confidence: 0.97
+      evidence_refs: [RET-LATIN-004, RET-LATIN-008]
+  provenance:
+    created_at: "2026-08-05T15:33:40+08:00"
+    source_refs:
+      - "https://doi.org/10.37236/487"
+      - "https://doi.org/10.1007/s00026-005-0261-7"
+      - "https://doi.org/10.1016/0012-365X(92)90722-R"
+      - "https://oeis.org/A000315"
+      - "https://oeis.org/A002860"
+      - "https://doi.org/10.1007/s00493-011-2842-8"
+      - "https://arxiv.org/abs/1802.05900"
+      - "https://doi.org/10.1137/070693874"
+  visibility: mentor_only
+  status: proposed
+
+stop_reason: >-
+  每个检索目标已有至少一个高质量命中或限定范围 no_result；新增来源不再提供独立信息。
+hash_scope: "SHA-256 of UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:01770995d01fa91ffc55d1e99eaab920fba70fa42c756bfc948d7e5c33a0b7f9"

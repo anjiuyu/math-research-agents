@@ -1,0 +1,17 @@
+bundle_id: AB-AGMRING-B-001
+knowledge_unit_id: KU-AGMRING-B-GLOBAL-CONVERGENCE
+problem_spec_ref: "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+proof_ref: "FPA-AGMRING-B-001@1#sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+verification_report_ref: "VR-AGMRING-B-001@1#sha256:d52c7c4f8c60fadbe19f9e8ec217233430dda33dc675cfba75180d1db32d5f28"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+  verified_proof_hash: "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+  isolation_attestation: true
+provenance_refs: [D-AGMRING-001, PT-AGMRING-B-002, RET-AGMRING-002]
+library_view_version: "empty-local-kdb"
+scope_claims:
+  - "Every orbit from (0,infinity)^4 converges to one positive diagonal point."
+  - "There is no positive non-diagonal finite periodic orbit."
+  - "The extended-means general theorem applies; it supplies no exact rate."
+status: pending_review

@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "id": "VR-AGMRING-E-001",
+  "decision": "PASSED",
+  "problem_spec_id": "P-AGMRING-001",
+  "problem_spec_version": 1,
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "problem_spec_semantic_hash": "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a",
+  "proof_id": "FPA-AGMRING-E-001",
+  "proof_version": 1,
+  "proof_hash": "sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166",
+  "isolation_attestation": {
+    "fresh_context": true,
+    "allowed_inputs_only": true,
+    "forbidden_context_observed": false,
+    "business_inputs_read": [
+      "runs/RUN-AGMRING-20260803-001/problem-spec.yaml",
+      "runs/RUN-AGMRING-20260803-001/final-proof-E.md"
+    ],
+    "control_documents_read": [
+      "agents/PROTOCOL.md",
+      "agents/ARTIFACTS.md",
+      "agents/registry.yaml",
+      "agents/audit/independent-verifier.md"
+    ],
+    "explicitly_not_accessed": [
+      "ProofPlan contents",
+      "mentor decisions or ratings",
+      "exploration or attack artifacts",
+      "other FinalProofArtifacts",
+      "prior VerificationReports",
+      "RunManifest",
+      "agent messages, private memory, drafts, caches, logs, or research databases"
+    ],
+    "external_access_scope": "Only the proof's explicitly cited primary paper was opened; independent computations used only formulas present in the two allowed business inputs and standard public mathematics.",
+    "upstream_reference_policy": "Upstream artifact identifiers printed inside the FinalProofArtifact were treated only as inert provenance strings; none of their targets was opened or used as evidence."
+  },
+  "checks": [
+    {
+      "name": "input_binding_and_freeze",
+      "status": "PASS",
+      "evidence": [
+        "The ProblemSpec byte SHA-256 is exactly 691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc and its status is FROZEN.",
+        "The FinalProofArtifact byte SHA-256 is exactly afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166; its id/version are FPA-AGMRING-E-001 v1 and its proposition id is P-AGMRING-001:E."
+      ]
+    },
+    {
+      "name": "statement_match_and_orientation_scope",
+      "status": "PASS",
+      "evidence": [
+        "Task E is an even-cycle generalization and the ProblemSpec marks neighbor orientation/wraparound ambiguity as nonblocking.",
+        "The proof explicitly freezes the forward convention (F_N x)_i=M_i(x_i,x_{i+1}) with indices modulo even N, treats N=2 separately where needed, and never silently substitutes a different convention.",
+        "The extra label and orientation results are stated conditionally and do not alter the frozen main theorem."
+      ]
+    },
+    {
+      "name": "S_Q_identities_equality_loci_and_omega_limit",
+      "status": "PASS",
+      "evidence": [
+        "Odd and even edges are perfect matchings, giving S(x)-S(F_Nx)=1/2 sum_{i even}(sqrt(x_i)-sqrt(x_{i+1}))^2 and Q(F_Nx)/Q(x)=product_{i odd}(x_i+x_{i+1})/(2sqrt(x_i x_{i+1})).",
+        "Their equality loci are respectively all even G-edge equalities and all odd A-edge equalities; their intersection is the diagonal, including N=2.",
+        "Q_n>=Q_0 and x_i^(n)<=S_0 imply x_i^(n)>=Q_0/S_0^(N-1), so the orbit stays in a compact positive box. Every omega-limit point makes both Lyapunov increments vanish and is the unique point (S_infinity/N)1; hence the full orbit converges.",
+        "The monotone S and Q chains also force every finite periodic orbit to be diagonal."
+      ]
+    },
+    {
+      "name": "K_bounds_endpoint_equality_and_nested_limits",
+      "status": "PASS",
+      "evidence": [
+        "Deleting the first iterate proves invariance; S_n/N decreases and Q_n^(1/N) increases to the consensus limit, yielding G_N<=K_N<=A_N.",
+        "If either endpoint equality holds, two consecutive Lyapunov equalities propagate equality from one perfect matching to distance-two coordinates and then around the connected even cycle. Thus either endpoint equality occurs only for constant inputs; the N=2 degeneration is handled correctly."
+      ]
+    },
+    {
+      "name": "K_regularity_monotonicity_concavity_and_symmetry",
+      "status": "PASS",
+      "evidence": [
+        "The cited extended-means theorem applies because A and G are continuous strict bivariate means and the forward incidence graph is strongly connected and aperiodic via its self-loops; it supplies compact-uniform convergence, continuity, nondecreasingness, and positive homogeneity.",
+        "A single strict coordinate inequality propagates through D -> D union (D-1) to every coordinate within N-1 steps. Homogeneity and nondecreasingness then prove strict increase of K_N in each coordinate.",
+        "Coordinatewise concavity and monotonicity are preserved under iteration; the pointwise consensus limit is concave. The symmetric two-point witness with midpoint 1 violates convexity using the already-proved strict A_N endpoint.",
+        "Rotation by two sites commutes with F_N, so K_N is invariant under every even rotation; no one-site invariance is claimed."
+      ]
+    },
+    {
+      "name": "dissipation_series",
+      "status": "PASS",
+      "evidence": [
+        "Telescoping the S identity yields coefficient 1/(2N) in the arithmetic representation.",
+        "Taking logarithms and telescoping the Q identity yields coefficient 1/N in the logarithmic-geometric representation. All summands are nonnegative and both series have finite monotone partial-sum limits."
+      ]
+    },
+    {
+      "name": "Fourier_spectrum_and_transverse_norm",
+      "status": "PASS",
+      "evidence": [
+        "At every c1, both A and G have differential (u+v)/2, so DF_N(c1)=W_N=(I+S)/2.",
+        "The discrete Fourier modes have eigenvalues lambda_k=(1+exp(2pi i k/N))/2. Since W_N is normal, its Euclidean norm on 1-perp is max_{k nonzero}|lambda_k|=cos(pi/N).",
+        "The edge cases r_2=0 and r_4=1/sqrt(2), the limit r_N->1, and 1-r_N~pi^2/(2N^2) are all correct."
+      ]
+    },
+    {
+      "name": "nonlinear_eventual_upper_factor",
+      "status": "PASS",
+      "evidence": [
+        "Writing x^(n)=a_n1+z_n with z_n in 1-perp, C^1 Taylor expansion about the compact diagonal segment near the positive limit gives a remainder bounded by epsilon||z_n|| uniformly along the orbit tail.",
+        "Orthogonal projection and ||W_N|_{1-perp}||=r_N give ||P_N x^(n+1)||_2 <= (r_N+epsilon)||P_N x^(n)||_2 for all sufficiently large n.",
+        "The quantifiers are orbitwise and epsilon-dependent. The proof explicitly says this is only an eventual upper factor and does not claim a universal or exact full-orbit ratio."
+      ]
+    },
+    {
+      "name": "N2_N4_alternating_and_even_periodic_subsystems",
+      "status": "PASS",
+      "evidence": [
+        "Alternating two-value vectors form an invariant classical AGM subsystem, and the exact adjacent transverse ratio is |sqrt(a_n)-sqrt(b_n)|/[2(sqrt(a_n)+sqrt(b_n))], which tends to 0.",
+        "For N=4, writing x=(p+alpha,q+beta,p-alpha,q-beta) shows the nonalternating part w=(alpha,beta) obeys w_(n+1)=B_n w_n with B_n tending to (1/2)[[1,1],[-1,1]], whose two singular values are 1/sqrt(2). The remaining alternating transverse component is killed to first order and is o(||w_n||); therefore nonalternating trajectories have exact norm ratio 1/sqrt(2), while w=0 is precisely the alternating AGM class with ratio 0.",
+        "For even L dividing N, the repeated-coordinate embedding intertwines F_L and F_N, commutes with mean-zero projection, and scales Euclidean norms by sqrt(N/L), so all defined adjacent transverse ratios are inherited exactly."
+      ]
+    },
+    {
+      "name": "label_arrangements_and_direction_graphs",
+      "status": "PASS",
+      "evidence": [
+        "Any A/G labeling on the same forward incidence graph retains continuous strict coordinate means and the same ergodic graph, so the primary theorem gives consensus. The proof correctly withholds the special S/Q identities and a fixed formula for K under relabeling, while the diagonal Jacobian stays W_N.",
+        "Global edge reversal is correctly conjugated by phi(i)=2-i modulo even N, which preserves label parity.",
+        "For local left/right choices, strong connectivity plus self-loops implies ergodicity and is a sufficient consensus hypothesis. For N>2, enumeration-free degree counting correctly shows strong connectivity forces all directions to agree; no consensus assertion is made for reducible graphs."
+      ]
+    },
+    {
+      "name": "open_and_needs_evidence_boundaries",
+      "status": "PASS",
+      "evidence": [
+        "The complete exact orbitwise rate classification for every N>4 remains OPEN.",
+        "Closed forms for general K_N remain OPEN.",
+        "Novelty remains NEEDS_EVIDENCE, consistently with task A and the ProblemSpec rule that absence in search is not evidence of novelty.",
+        "No unconditional consensus is claimed for reducible dependency graphs, and arbitrary-label invariant means or special S/Q identities are not identified with those of the frozen alternating system."
+      ]
+    }
+  ],
+  "issues": [],
+  "theorem_checks": [
+    {
+      "id": "TC-E-001",
+      "name": "Pasteczka extended-means theorem",
+      "status": "PASS",
+      "source": {
+        "citation": "Paweł Pasteczka, Invariance Property for Extended Means, Results in Mathematics 78, 146 (2023)",
+        "doi": "10.1007/s00025-023-01922-6",
+        "primary_url": "https://link.springer.com/article/10.1007/s00025-023-01922-6"
+      },
+      "verified_statement": "The paper defines incidence edges as (input index, output index); Proposition 1 makes continuous strict averaging mappings uniformly weakly contractive for an ergodic incidence graph; Theorem 2 gives a unique continuous strict invariant mean, compact-uniform consensus convergence, coordinatewise nondecreasingness when the base means are nondecreasing, and positive homogeneity when the base means are positively homogeneous.",
+      "hypothesis_match": [
+        "I=(0,infinity) is an interval.",
+        "p=N and d_i=2 are finite positive integers.",
+        "A and G are continuous strict bivariate means, nondecreasing in each argument, and positively homogeneous.",
+        "Edges i->i and i+1->i give every self-loop and a directed Hamilton cycle, hence an irreducible aperiodic graph."
+      ]
+    },
+    {
+      "id": "TC-E-002",
+      "name": "Discrete Fourier diagonalization of cyclic averaging",
+      "status": "PASS",
+      "source": "standard finite Fourier analysis, independently recomputed",
+      "verified_statement": "For S h_i=h_(i+1), Fourier mode k has eigenvalue exp(2pi i k/N), hence W_N has lambda_k=(1+exp(2pi i k/N))/2 and transverse norm cos(pi/N)."
+    },
+    {
+      "id": "TC-E-003",
+      "name": "C1 linearization bound near a compact diagonal segment",
+      "status": "PASS",
+      "source": "standard multivariable mean-value integral formula, independently checked",
+      "verified_statement": "Uniform continuity of DF_N on a compact positive neighborhood makes the Taylor remainder at a1 bounded by epsilon||z|| uniformly for a near the positive orbit limit."
+    },
+    {
+      "id": "TC-E-004",
+      "name": "Low-dimensional exact-rate classification",
+      "status": "PASS",
+      "source": "independent algebraic verification from the displayed map; no upstream knowledge artifact was opened",
+      "verified_statement": "N=2 is the classical AGM ratio-zero case. For N=4 the alternating subspace is exactly the fast class; every nonalternating orbit retains a nonzero slow opposite-pair component and its Euclidean transverse ratio tends to 1/sqrt(2)."
+    }
+  ],
+  "tool_checks": [
+    {
+      "id": "TOOL-E-001",
+      "tool": "local file hashing and UTF-8 read",
+      "status": "PASS",
+      "scope": "Only the four mandatory control documents and the two allowed business inputs were read.",
+      "result": "Both supplied byte hashes matched exactly; the ProblemSpec was FROZEN and the proof metadata matched P-AGMRING-001:E."
+    },
+    {
+      "id": "TOOL-E-002",
+      "tool": "primary-source web verification",
+      "status": "PASS_WITH_NONMATERIAL_RETRY",
+      "scope": "The proof's explicit DOI citation only.",
+      "result": "A direct DOI open was rejected by the browser safety filter and supplied no evidence. A title/DOI search then opened the official Springer full article and the author-posted arXiv record; the official article's graph definition, Proposition 1, Theorem 2, and Example 2 matched the proof's use."
+    },
+    {
+      "id": "TOOL-E-003",
+      "tool": "independent standard-library numerical and finite-graph audit",
+      "status": "PASS",
+      "scope": "Fresh calculations from formulas in the allowed inputs for N=2,4,6,8,10 and the N=12,L=4 embedding.",
+      "result": {
+        "maximum_S_identity_absolute_error": 3.552713678800501e-15,
+        "maximum_Q_ratio_absolute_error": 3.552713678800501e-15,
+        "Fourier_norm_maximum_error": 1.1102230246251565e-16,
+        "N4_generic_last_ratios": [
+          0.7071067811753311,
+          0.7071067811923729,
+          0.7071067811953626,
+          0.7071067811698819
+        ],
+        "N4_target": 0.7071067811865475,
+        "N12_L4_intertwining_maximum_error": 0.0,
+        "strong_local_orientation_patterns": {
+          "N4": 2,
+          "N6": 2,
+          "N8": 2
+        },
+        "interpretation": "The only strongly connected local-direction patterns found were the two globally uniform orientations. Numerical checks are corroborative only; the decision rests on the analytic checks above."
+      }
+    },
+    {
+      "id": "TOOL-E-004",
+      "tool": "system clock",
+      "status": "PASS",
+      "result": "Creation timestamp obtained as 2026-08-03T15:17:14.1358208+08:00."
+    }
+  ],
+  "residual_uncertainties": [],
+  "created_at": "2026-08-03T15:17:14.1358208+08:00",
+  "producer_role": "independent-verifier"
+}

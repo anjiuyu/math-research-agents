@@ -1,0 +1,87 @@
+schema_version: "1.0"
+id: AD-LATIN-D-002
+bundle_id: AB-LATIN-D-002
+bundle_version: 2
+knowledge_unit_id: KU-LATIN-D-HIGH-DIMENSION
+decision: ACCEPT
+destination: KNOWLEDGE_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"
+verification_report_hash: "sha256:e7b0ba8d9a656ee7f642c558a919e2d6e856541561b38c6f7535ac65b0151f74"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-D-002 只绑定一个复合知识单元 KU-LATIN-D-HIGH-DIMENSION、一份最终证明 FPA-LATIN-D-001@1 和一份独立验证报告 VR-LATIN-D-001@1。"
+      - "二维特例、兼容切片双射和固定维渐近是同一强轴线高维 permutation 定理的三个相互绑定子句，不含独立严格性见证或第二验证生命周期。"
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "复算 problem-spec.yaml：移除顶层 content_hash 行后的 SHA-256 为 a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2；完整文件 SHA-256 为 5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406。"
+      - "复算 final-proof-D.md 完整文件 SHA-256 为 f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937。"
+      - "复算 verification-D.yaml：移除顶层 content_hash 行后的 SHA-256 为 e7b0ba8d9a656ee7f642c558a919e2d6e856541561b38c6f7535ac65b0151f74；完整文件 SHA-256 为 7cf28d732da80b75c0f60f56a6e220fdfa31fef26bb8fb5735bc9de5d7337ce6。"
+      - "包引用、exact_file_bindings、证明内部 problem_ref 与验证报告内部 problem/proof 绑定逐项一致。"
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "VR-LATIN-D-001@1 的 decision=PASSED、status=COMPLETED、issues=[]、residual_uncertainties=[]。"
+      - "isolation_attestation 声明 fresh_context=true、allowed_inputs_only=true、forbidden_context_observed=false。"
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "维数约定一致：d 维 permutation 是 [n]^(d+1) 上的 0-1 数组；固定一个坐标得到 [n]^d 上的 (d-1) 维 permutation。"
+      - "对固定切片方向 r，逐位置条件 sum_t S_t(y)=1 恰是原数组 r 方向轴线条件；它与每个 S_t 的全部片内强轴线条件合起来既必要又充分，并由 T(x_r=t,y)=S_t(y) 给出唯一拼接。"
+      - "d=2 时 T(i,j,k)=1 iff A(i,j)=k 的正逆构造核对全部三类轴线，并保持行、列、符号及切片值的固定标号，因此 P_2(n)=L_n。"
+      - "未使用无兼容切片计数 P_d(n)=P_(d-1)(n)^n，也未混入弱平面平衡定义。"
+  - name: provenance_traceability
+    status: PASS
+    evidence:
+      - "RET-LATIN-008 可定位至 Linial--Luria, An Upper Bound on the Number of High-Dimensional Permutations, arXiv:1106.0649 / Combinatorica 34 (2014), DOI 10.1007/s00493-011-2842-8；其 [n]^(d+1) 强轴线定义及 d=2 拉丁方对应与成品一致。"
+      - "RET-LATIN-009 可定位至 Peter Keevash, The Existence of Designs II, arXiv:1802.05900, Theorem 1.8；原文对象定义和渐近公式与成品映射一致。"
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "自足双射只依赖逐条目定义和有限求和，可由工件直接复核。"
+      - "外部定理应用给出作者、论文、arXiv、定理号、对象映射、量词限制及可复算的工件摘要，不依赖未登记计算或形式化工具。"
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "渐近量词明确为：对每个固定 d，当 n 趋于无穷时 P_d(n)=(n/e^d+o(n))^(n^d)。"
+      - "成品明确排除 d=d(n) 的变维渐近、无约束切片拼接和弱 Latin cube 定义，并声明 main_problem_status=OPEN。"
+      - "结论是 ProblemSpec 明确授权的高维推广部分结果，没有增强为任意 n 的精确计数、一般闭式或不存在性结论。"
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "AdmissionBundle 声明 library_view_version=empty；当前审稿视图中没有需要处理的既有条目冲突或版本替代关系。"
+      - "本决定仅接纳 KU-LATIN-D-HIGH-DIMENSION，不改变主问题开放状态。"
+  - name: governance
+    status: PASS
+    evidence:
+      - "审计链包含冻结 ProblemSpec、冻结最终证明、通过的独立验证及 v2 精确文件绑定。"
+      - "AB-LATIN-D-002 显式 supersedes AB-LATIN-D-001；本决定只针对 v2，不覆盖或改写旧审计记录。"
+findings: []
+admission_manifest:
+  entry_type: THEOREM
+  canonical_title: "强轴线高维 permutations 的兼容切片双射、二维拉丁方特例与固定维渐近"
+  scope_labels:
+    - labelled_high_dimensional_permutations
+    - strong_coordinate_line_definition
+    - compatible_ordered_slices
+    - latin_squares
+    - fixed_dimension_asymptotics
+  source_links:
+    - "https://arxiv.org/abs/1106.0649"
+    - "https://doi.org/10.1007/s00493-011-2842-8"
+    - "https://arxiv.org/abs/1802.05900"
+    - "https://people.maths.ox.ac.uk/keevash/papers/designsII.pdf"
+  supersedes: []
+  review_status: CONFIRMED
+rationale: >-
+  v2 审稿包的命题、证明和验证摘要以及证明/验证整文件摘要均复算一致；独立验证为 PASSED 且隔离声明完整。
+  强轴线维数约定、P_2(n)=L_n 的固定标号双射、按切片值标号的逐位置兼容条件之必要性与充分性均闭合。
+  Keevash Theorem 1.8 的对象定义、公式和固定维适用范围与成品一致，成品明确排除了变维渐近、弱定义和无兼容拼接。
+  全部门禁通过且无阻断项，准予作为单一复合定理知识单元进入 Knowledge Database。
+created_at: "2026-08-05T16:28:44+08:00"
+producer_role: scientific-reviewer
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:a7a29b900d59eaa308b8e1a18598dd6199399fe5f4e5bb167aea727af323914f"

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "AD-AGMRING-B-003",
+  "version": 3,
+  "bundle_id": "AB-AGMRING-B-003",
+  "knowledge_unit_id": "KU-AGMRING-B-GLOBAL-CONVERGENCE",
+  "decision": "ACCEPT",
+  "destination": "KNOWLEDGE_DATABASE",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_hash": "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45",
+  "verification_report_hash": "sha256:4c0d8672dd563055626a16a2e420b2c79300f57b640592b513e062210ccc9552",
+  "gate_checks": [
+    {
+      "name": "admission_bundle_atomicity",
+      "status": "PASS",
+      "evidence": [
+        "AB-AGMRING-B-003 binds exactly one knowledge unit, one frozen problem version, one final proof, and one independent verification report.",
+        "The periodic-orbit statement is a direct corollary of the same Lyapunov equalities and does not introduce an independently versioned theorem, strictness witness, or example."
+      ]
+    },
+    {
+      "name": "artifact_binding",
+      "status": "PASS",
+      "evidence": [
+        "Independent exact-byte SHA-256 recomputation gave problem-spec.yaml=691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc, final-proof-B.md=f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45, and verification-B-v3-payload.json=4c0d8672dd563055626a16a2e420b2c79300f57b640592b513e062210ccc9552.",
+        "All three recomputed hashes match the AdmissionBundle references and the verifier's internal bindings.",
+        "hash-policy-v2.yaml distinguishes the frozen semantic identity from the exact-byte admission binding, so the legacy semantic content_hash in problem-spec.yaml does not constitute version drift."
+      ]
+    },
+    {
+      "name": "independent_verification",
+      "status": "PASS",
+      "evidence": [
+        "VR-AGMRING-B-003@3 has decision PASSED, an affirmative fresh-context and allowed-input-only attestation, no forbidden context observed, no issues, and no residual uncertainties."
+      ]
+    },
+    {
+      "name": "scientific_correctness",
+      "status": "PASS",
+      "evidence": [
+        "The positive invariant box is compact, S is nonincreasing, and Q is nondecreasing with the stated exact equality conditions.",
+        "Every omega-limit point preserves both limiting Lyapunov values; intersecting their equality conditions forces the point to be diagonal, and uniqueness of the cluster point gives full convergence.",
+        "The common limit is positive because K(x)=S_infinity(x)/4 lies in the initial interval [m0(x),M0(x)] with m0(x)>0."
+      ]
+    },
+    {
+      "name": "provenance_traceability",
+      "status": "PASS",
+      "evidence": [
+        "The only nontrivial external theorem used is identified by DOI 10.1007/s00025-023-01922-6.",
+        "The publisher version confirms Theorem 2 and the incidence-graph hypotheses and conclusions used for the extended-means cross-check.",
+        "Independent exact-byte SHA-256 recomputation also gave literature-status-A.yaml=66094aced1a206d92a9c8f90bbf87690eedf2fad55189cc805a643c27a34cd6c and hash-policy-v2.yaml=b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6, matching their bundle references."
+      ]
+    },
+    {
+      "name": "reproducibility",
+      "status": "PASS",
+      "evidence": [
+        "The core proof is analytic and self-contained; it requires no numerical computation, code, formal prover, or environment-dependent result.",
+        "All integrity checks use SHA-256 of exact named-file bytes under HASH-POLICY-AGMRING-002@2."
+      ]
+    },
+    {
+      "name": "scope_expression",
+      "status": "PASS",
+      "evidence": [
+        "The domain is explicitly (0,infinity)^4, and the conclusion has the correct quantifier order: for every initial x there exists a positive K(x) such that F^n(x) converges to K(x) times the all-ones vector.",
+        "The proof constructs K(x)=S_infinity(x)/4; it does not assert one universal K for all initial data.",
+        "Zero-coordinate data are explicitly excluded, and no exact asymptotic rate is claimed."
+      ]
+    },
+    {
+      "name": "library_consistency",
+      "status": "PASS",
+      "evidence": [
+        "The declared library view is empty-local-kdb, so no unresolved local entry conflict or supersession target is present.",
+        "The admission entry makes no novelty claim. Literature task A has execution_status COMPLETED while novelty_status remains NEEDS_EVIDENCE, exactly preserving the unresolved novelty classification."
+      ]
+    },
+    {
+      "name": "governance",
+      "status": "PASS",
+      "evidence": [
+        "The bundle records its superseded bundle version, immutable artifact references, verification decision and isolation attestation, hash policy, provenance references, and destination-compatible review state.",
+        "No isolation violation, source dispute, unresolved verification issue, or undisclosed conflict is present in the permitted review record."
+      ]
+    }
+  ],
+  "findings": [],
+  "admission_manifest": {
+    "entry_type": "THEOREM",
+    "canonical_title": "Global consensus convergence of the four-variable alternating arithmetic-geometric mean iteration",
+    "scope_labels": [
+      "positive-domain",
+      "four-variable-mean-iteration",
+      "global-convergence",
+      "diagonal-consensus",
+      "periodic-orbit-classification"
+    ],
+    "source_links": [
+      "https://doi.org/10.1007/s00025-023-01922-6"
+    ],
+    "supersedes": [],
+    "review_status": "CONFIRMED"
+  },
+  "rationale": "All nine admission gates pass. The exact-byte bindings are consistent under the active hash policy, the independent verification is PASSED with complete isolation attestation and no residual uncertainty, and the analytic proof correctly establishes pointwise-in-initial-data convergence to a positive diagonal limit. The completed literature execution supports the cited theorem application, while novelty remains NEEDS_EVIDENCE and is not asserted by this admission.",
+  "created_at": "2026-08-03T14:06:56.7250155+08:00",
+  "producer_role": "scientific-reviewer"
+}

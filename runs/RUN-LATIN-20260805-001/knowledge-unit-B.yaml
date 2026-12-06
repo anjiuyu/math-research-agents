@@ -1,0 +1,8 @@
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+status: CONFIRMED
+admission_decision_ref: AD-LATIN-B-003
+statement: "L_n equals the number of strong-line 3D 0-1 arrays and compatible ordered permutation-matrix slices, and L_n=[prod_ij x_ij]per(X)^n."
+proof_ref: FPA-LATIN-B-002
+verification_ref: VR-LATIN-B-002
+scope: exact_equivalent_representations
+main_problem_status: OPEN

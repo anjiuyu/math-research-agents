@@ -1,0 +1,27 @@
+bundle_id: AB-AGMRING-C-001
+version: 1
+knowledge_unit_id: KU-AGMRING-C-LIMIT-MEAN
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-C-001@1#sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7"
+verification_report_ref: "VR-AGMRING-C-001@1#sha256:53545575486f8f064c5c01f9ef8fd0a8d3ec594ee91231d378b70b22d65649de"
+verification_binding:
+  decision: PASSED
+  verified_problem_file_hash: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+  verified_proof_file_hash: "sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7"
+  verification_payload_file_hash: "sha256:53545575486f8f064c5c01f9ef8fd0a8d3ec594ee91231d378b70b22d65649de"
+  isolation_attestation: true
+hash_policy_ref: "HASH-POLICY-AGMRING-002@2#sha256:b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6"
+upstream_knowledge_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE]
+provenance_refs: [D-AGMRING-001, PT-AGMRING-C-002, AE-AGMRING-C-001, RET-AGMRING-002]
+library_view_version: "KDB-after-KU-AGMRING-B"
+scope_claims:
+  - "The common limit K is F-invariant, continuous, positively homogeneous, strictly coordinatewise increasing, and concave but not convex."
+  - "G(x)<=K(x)<=A(x), with equality at either endpoint exactly for constant x; the corresponding iterated bounds are nested and converge to K."
+  - "K is half-turn invariant but is not invariant under one-step cyclic rotation, hence is not fully permutation symmetric."
+  - "K has convergent arithmetic and logarithmic-geometric orbit-dissipation series representations."
+open_scope:
+  - "finite elementary closed form"
+  - "integral representation"
+  - "variational characterization"
+  - "novelty"
+status: pending_review

@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "id": "VR-AGMRING-B-003",
+  "version": 3,
+  "decision": "PASSED",
+  "problem_spec_id": "P-AGMRING-001",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_id": "FPA-AGMRING-B-001",
+  "proof_hash": "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45",
+  "isolation_attestation": {
+    "fresh_context": true,
+    "allowed_inputs_only": true,
+    "forbidden_context_observed": false,
+    "business_inputs": [
+      "problem-spec.yaml",
+      "final-proof-B.md"
+    ],
+    "governance_inputs": [
+      "literature-status-A.yaml",
+      "hash-policy-v2.yaml"
+    ]
+  },
+  "checks": [
+    {
+      "name": "statement_match",
+      "status": "PASS",
+      "evidence": [
+        "The proof establishes convergence of every orbit in (0,infinity)^4 to a positive common value, exactly matching task B."
+      ]
+    },
+    {
+      "name": "positive_compact_forward_invariance",
+      "status": "PASS",
+      "evidence": [
+        "Each arithmetic or geometric mean lies between its two positive inputs, so [m0,M0]^4 is compact and forward invariant with m0>0."
+      ]
+    },
+    {
+      "name": "sum_lyapunov_identity",
+      "status": "PASS",
+      "evidence": [
+        "Direct expansion gives S(x)-S(Fx)=((sqrt(b)-sqrt(c))^2+(sqrt(d)-sqrt(a))^2)/2, with equality exactly when b=c and d=a."
+      ]
+    },
+    {
+      "name": "product_lyapunov_identity",
+      "status": "PASS",
+      "evidence": [
+        "Direct cancellation gives Q(Fx)/Q(x)=((a+b)/(2sqrt(ab)))((c+d)/(2sqrt(cd)))>=1, with equality exactly when a=b and c=d."
+      ]
+    },
+    {
+      "name": "omega_limit_argument",
+      "status": "PASS",
+      "evidence": [
+        "For any convergent subsequence x^(n_j)->y, continuity and convergence of S_n and Q_n imply S(y)=S(Fy) and Q(y)=Q(Fy); the two equality cases force y=(t,t,t,t)."
+      ]
+    },
+    {
+      "name": "unique_cluster_point_convergence",
+      "status": "PASS",
+      "evidence": [
+        "Every cluster point equals (S_infinity/4,...,S_infinity/4); compactness plus uniqueness of the cluster point implies convergence of the full orbit, and the invariant box gives a positive limit."
+      ]
+    },
+    {
+      "name": "periodic_and_boundary_claims",
+      "status": "PASS",
+      "evidence": [
+        "A periodic orbit makes both monotone Lyapunov chains constant, forcing every point diagonal. The zero-coordinate example is explicitly outside the frozen positive domain."
+      ]
+    },
+    {
+      "name": "pasteczka_2023_theorem_use",
+      "status": "PASS",
+      "evidence": [
+        "Theorem 2 of DOI 10.1007/s00025-023-01922-6 applies with I=(0,infinity), d=(2,2,2,2), means (A,G,A,G), and alpha=((1,2),(2,3),(3,4),(4,1)). All coordinate means are continuous and strict; the incidence graph is irreducible via its directed four-cycle and aperiodic because every vertex has a loop. The theorem yields a unique continuous strict invariant mean and compact-uniform convergence to the diagonal mean mapping."
+      ]
+    },
+    {
+      "name": "exact_byte_hash_binding",
+      "status": "PASS",
+      "evidence": [
+        "Independent SHA-256 computation of the named files agrees with hash-policy-v2.yaml for both problem-spec.yaml and final-proof-B.md."
+      ]
+    }
+  ],
+  "issues": [],
+  "theorem_checks": [
+    {
+      "source": "https://doi.org/10.1007/s00025-023-01922-6",
+      "result": "PASS",
+      "details": "Publisher version confirms the incidence-graph definition and Theorem 2 hypotheses and conclusions used in the proof."
+    }
+  ],
+  "tool_checks": [
+    {
+      "tool": "SHA-256 exact-byte file hashing",
+      "result": "PASS",
+      "details": "problem-spec.yaml=691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc; final-proof-B.md=f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+    },
+    {
+      "tool": "Springer publisher page lookup",
+      "result": "PASS",
+      "details": "Verified Theorem 2 and the alpha-incidence graph definitions in the version of record for DOI 10.1007/s00025-023-01922-6."
+    }
+  ],
+  "residual_uncertainties": [],
+  "created_at": "2026-08-03T14:03:40+08:00",
+  "producer_role": "independent-verifier"
+}

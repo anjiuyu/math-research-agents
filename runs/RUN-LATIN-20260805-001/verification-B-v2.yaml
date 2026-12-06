@@ -1,0 +1,145 @@
+schema_version: "1.0"
+id: VR-LATIN-B-002
+artifact_type: VerificationReport
+artifact_version: 1
+verification_target_revision: "B-v2"
+run_id: RUN-LATIN-20260805-001
+decision: PASSED
+status: COMPLETED
+problem_spec_id: P-LATIN-20260805-001
+problem_spec_version: 1
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+problem_spec_file_hash: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+proof_id: FPA-LATIN-B-002
+proof_version: 2
+proof_hash: "sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+proof_file_hash: "sha256:b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+verification_binding:
+  problem_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  proof_ref: "FPA-LATIN-B-002@2#sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+  proof_full_file_sha256: "b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+  allowed_business_inputs:
+    - "runs/RUN-LATIN-20260805-001/problem-spec.yaml"
+    - "runs/RUN-LATIN-20260805-001/final-proof-B-v2.md"
+  governance_inputs:
+    - agents/PROTOCOL.md
+    - agents/ARTIFACTS.md
+    - agents/registry.yaml
+    - agents/audit/independent-verifier.md
+  statement: "验证在独立新上下文中进行；除规定的系统治理文件外，只读取冻结 ProblemSpec 与 final-proof-B-v2.md，未读取 v1 验证、证明计划、探索材料、导师决定、证明者 memory、草稿或工具历史。"
+checks:
+  - name: input_freeze_and_identity
+    status: PASS
+    evidence:
+      - "ProblemSpec 的 status 为 FROZEN，ID/版本为 P-LATIN-20260805-001@1。"
+      - "证明工件的 freeze_status 为 FROZEN_FOR_VERIFICATION，ID/版本为 FPA-LATIN-B-002@2。"
+      - "证明中的 problem_ref 与复算后的 ProblemSpec 内容摘要完全一致。"
+  - name: statement_match
+    status: PASS
+    evidence:
+      - "ProblemSpec 允许以等价模型或系数公式可靠刻画固定标号的 L_n；证明恰给出这两类结果，没有把部分结果冒充一般闭式。"
+      - "证明中的 n、[n]、固定行列符号标号及 L_n 计数对象与 ProblemSpec 一致，未改变定义域、量词或结论强度。"
+  - name: axis_array_bijection
+    status: PASS
+    evidence:
+      - "PO-LATIN-B-001 将 (i,j) 轴线和等于 1 对应到函数值唯一性，将 (i,k)、(j,k) 轴线和等于 1 分别对应到每行、每列中每个符号恰出现一次。"
+      - "正反构造逐格互逆；0-1 条件与轴线和为 1 足以保证唯一恢复 A。"
+  - name: slice_family_bijection
+    status: PASS
+    evidence:
+      - "PO-LATIN-B-002 正确推出每个固定 k 的切片是置换矩阵，并由 (i,j) 轴线得到逐格唯一覆盖。"
+      - "PO-LATIN-B-003 从带 k 标号的兼容切片族逐项定义 T，检查全部三类轴线并证明唯一性；切片标号保留了符号标号。"
+  - name: permanent_expansion
+    status: PASS
+    evidence:
+      - "PO-LATIN-B-004 的展开索引是 S_n^n；乘方的 n 个因子位置构成有序标号，恰对应 k=1,...,n 的切片。"
+      - "单项式中 x_ij 的指数确为该网格位置在全部切片中的使用次数。"
+  - name: coefficient_extraction
+    status: PASS
+    evidence:
+      - "PO-LATIN-B-005 逐变量比较指数；目标平方自由单项式出现当且仅当每格使用次数为 1。"
+      - "永久式展开的每个有序置换元组权重均为 1 且系数非负，因此系数准确计数兼容的有序切片族，无抵消或额外阶乘因子。"
+  - name: conclusion_chain
+    status: PASS
+    evidence:
+      - "PO-LATIN-B-006 串联两个显式双射与系数计数，得到 L_n=[prod_(i,j) x_ij] per(X)^n。"
+      - "结论覆盖 ProblemSpec 中所有 n>=1；没有依赖未声明的 n>=2 条件。"
+  - name: assumptions_definitions_and_symbols
+    status: PASS
+    evidence:
+      - "X 的 n^2 个不定元被明确声明为彼此独立且交换，足以支持逐变量系数提取。"
+      - "置换矩阵、切片标号、强轴线条件及系数记号在证明中使用一致。"
+      - "未引入 ProblemSpec 之外的实质假设。"
+  - name: boundary_and_degenerate_cases
+    status: PASS
+    evidence:
+      - "n=1 时唯一拉丁方、唯一 1x1x1 强轴线数组、唯一切片族以及 [x_11]per([x_11]) 均为 1。"
+      - "ProblemSpec 排除 n=0，证明没有暗中使用空对象约定。"
+  - name: completeness
+    status: PASS
+    evidence:
+      - "六个 ProofResult 覆盖对象双射、切片表述、永久式展开、系数筛选和最终串联；所有关键充要关系均给出双向论证。"
+      - "来源段明确限制结论范围，未提出复杂度、闭式不存在性、n=12 数值或渐近结论。"
+  - name: hash_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec 按其 hash_scope 复算为 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2。"
+      - "final-proof-B-v2.md 按声明的换行规范、删除唯一 content_hash 行并保留最终 LF 后，复算为 sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d。"
+      - "final-proof-B-v2.md 原始完整文件字节 SHA-256 为 b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a。"
+issues: []
+theorem_checks:
+  - theorem_or_result: "永久式的定义与乘方分配展开"
+    status: PASS
+    source_requirement: self_contained
+    finding: "证明直接从 per(X) 的定义展开，不依赖外部定理。"
+  - theorem_or_result: "拉丁方与强轴线 0-1 数组、兼容置换矩阵切片族之间的双射"
+    status: PASS
+    source_requirement: self_contained
+    finding: "正反映射、轴线检查及互逆性均在成品中显式证明。"
+  - theorem_or_result: "来源段提及的 Stones, Theorem 5.1"
+    status: PASS
+    source_requirement: not_relied_upon
+    finding: "该来源只作一致性说明；证明自足，最终结论不依赖此引用的真实性或适用性。"
+tool_checks:
+  - id: TC-B2-001
+    tool: "SHA-256 byte hashing and UTF-8 scoped hashing"
+    target: "problem-spec.yaml"
+    procedure: "分别计算原始文件字节摘要，并按声明范围删除唯一顶层 content_hash 行后计算 UTF-8 内容摘要。"
+    result:
+      omitted_hash_line_count: 1
+      scoped_sha256: "a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+      full_file_sha256: "5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+      declared_hash_match: true
+    status: PASS
+  - id: TC-B2-002
+    tool: "SHA-256 byte hashing and UTF-8 scoped hashing"
+    target: "final-proof-B-v2.md"
+    procedure: "按声明将 CRLF/CR 规范化为 LF，删除唯一字面前缀为 '- `content_hash`:' 的行，保留其余行顺序及最终 LF；另对原始完整文件字节计算 SHA-256。"
+    result:
+      omitted_hash_line_count: 1
+      normalized_text_contains_cr: false
+      final_lf_preserved: true
+      scoped_sha256: "9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+      full_file_sha256: "b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+      declared_hash_match: true
+    status: PASS
+  - id: TC-B2-003
+    tool: "independent exhaustive finite enumeration"
+    target: "n=1,2,3,4"
+    procedure: "一侧枚举由行排列组成且各列无重复的数组；另一侧枚举有序置换切片元组并检查每格恰覆盖一次。"
+    result:
+      - {n: 1, latin_squares: 1, compatible_ordered_slices: 1}
+      - {n: 2, latin_squares: 2, compatible_ordered_slices: 2}
+      - {n: 3, latin_squares: 12, compatible_ordered_slices: 12}
+      - {n: 4, latin_squares: 576, compatible_ordered_slices: 576}
+    interpretation: "有限穷举不是一般性证明，但独立支持双射中的标号、顺序和边界处理，且未发现遗漏阶乘因子。"
+    status: PASS
+residual_uncertainties: []
+created_at: "2026-08-05T16:44:03+08:00"
+producer_role: independent-verifier
+hash_scope: "SHA-256 of the UTF-8 encoding of the full YAML document after normalizing CRLF and CR line endings to LF and omitting exactly the single top-level line whose literal prefix is 'content_hash:'; all other lines are retained in order and the final LF is preserved"
+content_hash: "sha256:f3710ab62020ce1eb47bf7009380c4098127255373cccd3f4a12e3e9a6d59b63"

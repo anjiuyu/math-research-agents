@@ -1,0 +1,86 @@
+schema_version: "1.0"
+id: AD-LATIN-C-002
+bundle_id: AB-LATIN-C-002
+knowledge_unit_id: KU-LATIN-C-BOUNDS-ASYMPTOTIC
+decision: ACCEPT
+destination: KNOWLEDGE_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+verification_report_hash: "sha256:65c9e9dc0c716eac3d3f16ada7964aea35dcd2fed0e3ce9aa4a1ffe2e4de6811"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-C-002 binds one knowledge unit, one frozen proof version, and one independent verification report."
+      - "The finite-n bounds and their logarithmic asymptotic consequence form one theorem unit; no independent strictness witness, example, or second theorem is mixed into the bundle."
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec canonical hash recomputed as sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2; complete file SHA-256 is 5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406."
+      - "Frozen proof complete-file SHA-256 recomputed as 319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0."
+      - "VerificationReport canonical hash recomputed as sha256:65c9e9dc0c716eac3d3f16ada7964aea35dcd2fed0e3ce9aa4a1ffe2e4de6811; complete file SHA-256 is 42c357f5857aac375cb1bc42926dfe2689459a5097cd2d57f0360f29d0f0c3e0."
+      - "The bundle refs, exact_file_bindings, and the verification report's internal problem/proof bindings all match these recomputed values and versions."
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "VR-LATIN-C-001 has decision PASSED, status COMPLETED, no issues, and no residual uncertainties."
+      - "Its isolation attestation records a fresh context, allowed inputs only, no forbidden context, and no forbidden inputs read."
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "The classical lower and upper bounds are applied to the same fixed-label L_n and all positive integers n."
+      - "For the lower bound, Stirling gives an O(n log(n+1)) remainder, hence o(n^2)."
+      - "For the upper bound, summing the uniform Stirling remainder gives O(n log^2(n+1))=o(n^2); the remaining n log(n!)-n^2 term has center n^2 log n-2n^2."
+      - "The two logarithmic bounds squeeze log L_n to n^2 log n-2n^2+o(n^2), and exponentiation correctly yields a base n/e^2+o(n)."
+  - name: provenance
+    status: PASS
+    evidence:
+      - "RET-LATIN-007 locates Douglas S. Stones, The Many Formulae for the Number of Latin Rectangles (2010), sections 3 and 7, DOI 10.37236/487."
+      - "The source-use record identifies the Egorychev-Falikman/van der Waerden lower-bound input and the Bregman permanent upper-bound input, with exact condition matching and explicit unsupported claims."
+      - "The cited journal PDF endpoint was independently reachable as application/pdf during this review."
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "All binding hashes were independently recomputed from the bound files, including both canonical hash scopes and complete-file SHA-256 values."
+      - "The asymptotic derivation is symbolic and exposes every needed estimate and accumulated error order; no opaque computation or formal tool is required."
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "The proof states that log is natural, keeps n in the positive integers, and preserves the fixed row/column/symbol label convention."
+      - "It explicitly excludes ratio asymptotics, multiplicative-error control, and exact formulas; the main exact-count problem remains OPEN."
+      - "The form L_n=(n/e^2+o(n))^(n^2) is expressly limited to logarithmic-main-order meaning and is not upgraded to L_n/(n/e^2)^(n^2)->1."
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "The bundle declares library_view_version: empty, so no existing entry conflict or duplicate requires resolution in the supplied view."
+  - name: governance
+    status: PASS
+    evidence:
+      - "The bundle contains the required verification binding, isolation attestation, provenance ref, scope claims, and explicit exclusions."
+      - "No isolation breach, source dispute, undisclosed conflict, or broken bound-artifact chain was found."
+findings: []
+admission_manifest:
+  entry_type: THEOREM
+  canonical_title: "Classical permanent bounds and logarithmic main-order asymptotics for labelled Latin squares"
+  scope_labels:
+    - latin_squares
+    - fixed_labels
+    - positive_integer_order
+    - permanent_bounds
+    - logarithmic_asymptotics
+    - excludes_ratio_asymptotic
+  source_links:
+    - "https://doi.org/10.37236/487"
+  supersedes: []
+  review_status: CONFIRMED
+rationale: >-
+  The v2 bundle is atomic and every canonical and complete-file binding is stable.
+  The independent verification is PASSED with a complete isolation attestation and no
+  residual uncertainty. The cited classical bounds apply to the frozen labelled
+  Latin-square count, the Stirling expansions and accumulated errors are correct,
+  and squeezing yields exactly the claimed logarithmic main term. The exponential
+  rewrite is carefully scoped and explicitly does not assert ratio asymptotics or
+  multiplicative-error control. All admission gates therefore pass.
+created_at: "2026-08-05T16:25:28+08:00"
+producer_role: scientific-reviewer
+content_hash: "sha256:f375952a60049c5ea5a931135cfd9bce6659eccb7248b88598d329e015e7974a"

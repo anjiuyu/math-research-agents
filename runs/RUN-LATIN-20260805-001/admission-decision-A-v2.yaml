@@ -1,0 +1,93 @@
+schema_version: "1.0"
+id: AD-LATIN-A-002
+artifact_type: AdmissionDecision
+artifact_version: 2
+run_id: RUN-LATIN-20260805-001
+bundle_id: AB-LATIN-A-002
+bundle_version: 2
+knowledge_unit_id: KU-LATIN-A-NORMALIZATION
+decision: ACCEPT
+destination: KNOWLEDGE_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+verification_report_hash: "sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5"
+exact_file_hashes:
+  problem_spec: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+  proof: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+  verification_report: "sha256:4f0293ab44e9ffd6855e26a7c0df2c3189a68c97917f856ebcf2a585d11a4a4f"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-A-002 仅包含知识单元 KU-LATIN-A-NORMALIZATION、一份最终证明 FPA-LATIN-A-001@1 和一份独立验证报告 VR-LATIN-A-001@1。"
+      - "主张仅为规范化计数关系，不混入 R_n 一般公式、n=12 精确值、闭式不存在性或高维推广。"
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "按 ProblemSpec 声明范围移除顶层 content_hash 行后重算为 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2，与 bundle、proof problem_ref 及 verification 内部绑定一致。"
+      - "final-proof-A.md 完整 UTF-8 文件 SHA-256 重算为 sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac，与稳定 proof_ref、bundle exact_file_bindings.proof_sha256 及 verification 内部绑定一致。"
+      - "按 VerificationReport 声明范围移除顶层 content_hash 行后重算为 sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5，与稳定 verification_report_ref 一致。"
+      - "verification-A.yaml 完整 UTF-8 文件 SHA-256 重算为 sha256:4f0293ab44e9ffd6855e26a7c0df2c3189a68c97917f856ebcf2a585d11a4a4f，与 bundle exact_file_bindings.verification_report_sha256 一致。"
+      - "稳定 ArtifactRef 内容摘要与 exact-file 摘要被显式分栏，未再把 VerificationReport 的自排除内容摘要误作完整文件摘要。"
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "VR-LATIN-A-001@1 的 decision 为 PASSED、status 为 COMPLETED、issues 与 residual_uncertainties 均为空。"
+      - "隔离声明确认 fresh_context=true、allowed_inputs_only=true、forbidden_context_observed=false，且验证者仅消费绑定的 ProblemSpec 与 FinalProofArtifact。"
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "第一行排列唯一确定符号置换 sigma；第一列排列随后唯一确定固定 1 的行置换 q。"
+      - "显式逆映射 A(r,j)=sigma^{-1}(C(q^{-1}(r),j)) 证明规范化编码在约化方、S_n 与固定 1 的行置换集合的直积之间构成双射。"
+      - "乘法原理给出 L_n=n!(n-1)!R_n，且 n=1 时 0!=1 的边界情形单独核对无误。"
+  - name: provenance_traceability
+    status: PASS
+    evidence:
+      - "证明核心自足，仅依赖冻结定义、有限集合双射、置换复合与乘法原理。"
+      - "RET-LATIN-001 可定位至 Douglas S. Stones (2010), Eq. (1)-(2), DOI 10.37236/487，且其固定标号与约化条件与本知识单元完全匹配；该来源仅作一致性支持，不替代证明。"
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "结论不依赖外部计算或形式化工具；逐项定义的 Phi 与 Psi 足以人工复核。"
+      - "验证中的 n=1..4 穷举仅作辅助 sanity check，不是证明成立的必要依赖。"
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "量词明确为所有 n>=1，L_n 是固定行、列、符号标号的总数，R_n 是第一行与第一列均为 1,...,n 的约化方数量。"
+      - "proof、verification 与 bundle 均把主问题标记为仍开放，并明确排除简单闭式、n=12 精确值、R_n 一般公式及高维结论。"
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "bundle 声明 library_view_version: empty；在所提供空库视图下不存在重复条目或未解决冲突。"
+      - "admission manifest 不声称替代任何既有知识条目。"
+  - name: governance
+    status: PASS
+    evidence:
+      - "bundle 记录 supersedes: AB-LATIN-A-001，修订关系可追踪。"
+      - "v2 对 proof 与 VerificationReport 分别提供 exact-file binding，且 stable refs、内部验证绑定和隔离声明完整一致。"
+      - "未发现来源争议、隔离违规、未披露冲突或审计链断裂。"
+findings: []
+admission_manifest:
+  entry_type: THEOREM
+  canonical_title: "标号拉丁方与约化拉丁方的规范化计数关系"
+  scope_labels:
+    - latin_squares
+    - labelled_counting
+    - reduced_latin_squares
+    - normalization_bijection
+    - "n>=1"
+  source_links:
+    - "https://doi.org/10.37236/487"
+  supersedes: []
+  review_status: CONFIRMED
+rationale: >-
+  AB-LATIN-A-002 的单一知识单元具有完整、自足且范围受限的双射证明，独立验证为 PASSED
+  且无残余不确定性。复算确认三个稳定 ArtifactRef 内容摘要均与绑定工件一致；proof 与
+  VerificationReport 的完整文件摘要也与 v2 exact_file_bindings 一致。尤其是 VerificationReport
+  的稳定内容摘要与 exact-file 摘要已被明确区分并分别核验，先前要求隔离处理的摘要/文件绑定问题
+  已闭合。其余正确性、来源、可复现性、范围、库一致性与治理门禁均通过，因此允许进入
+  Knowledge Database；该许可仅覆盖 L_n=n!(n-1)!R_n，不表示主计数问题已经完全解决。
+created_at: "2026-08-05T16:18:49+08:00"
+producer_role: scientific-reviewer
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:8953b7d1517d214eecf2c0d76161bb20d33ffe0fc8753f147dc5b4b799a73c08"

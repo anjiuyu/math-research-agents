@@ -1,0 +1,294 @@
+lineage:
+  run_id: RUN-AGMRING-20260803-001
+  parent_decision_ref: D-AGMRING-001
+  input_artifact_refs:
+    - "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+    - D-AGMRING-001
+    - AE-AGMRING-C-001
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - RET-AGMRING-002
+  downstream_role: proof_constructor
+
+proof_obligations:
+  - obligation_id: PO-AGMRING-C-001
+    proposition_id: P-AGMRING-001:C
+    statement: "For every x in (0,infinity)^4, define K(x) as the unique common coordinate limit supplied by KU-AGMRING-B-GLOBAL-CONVERGENCE, and establish K(F(x))=K(x)."
+    kind: definition_unfolding
+    assumptions: []
+    dependencies: []
+    allowed_methods: [confirmed_limit_definition, shifted_iteration_identity, uniqueness_of_limit]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    discharge_criterion: "K is well-defined and positive on the full frozen domain, and the shifted sequence (F^n(Fx)) is explicitly identified with (F^(n+1)x), yielding the stated invariance without an added assumption."
+    risk: low
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-002
+    proposition_id: P-AGMRING-001:C
+    statement: "For A(y)=(y1+y2+y3+y4)/4 and G(y)=(y1*y2*y3*y4)^(1/4), establish the exact one-step arithmetic and logarithmic-geometric dissipation identities for y and F(y), including their zero sets."
+    kind: equivalence
+    assumptions: []
+    dependencies: []
+    allowed_methods: [direct_symbolic_identity, arithmetic_geometric_mean_inequality, equality_case_analysis]
+    source_scope: [P-AGMRING-001, AE-AGMRING-C-001]
+    discharge_criterion: "Both exact one-step differences are displayed in nonnegative form; A(y)-A(Fy) and log(G(Fy))-log(G(y)) have rigorously identified equality conditions sufficient for the later constant-only endpoint analysis."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-003
+    proposition_id: P-AGMRING-001:C
+    statement: "For every x in (0,infinity)^4, establish G(x)<=K(x)<=A(x), with equality at either endpoint if and only if x is constant."
+    kind: bound
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-002]
+    allowed_methods: [iterate_monotone_bounds, passage_to_confirmed_common_limit, equality_case_propagation]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "Both inequalities hold on the full domain; both equality implications are proved in both directions, and the only equality set is {(t,t,t,t): t>0}."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-004
+    proposition_id: P-AGMRING-001:C
+    statement: "For every x in (0,infinity)^4 and every integer n>=0, establish G(F^n(x))<=K(x)<=A(F^n(x)), with the lower bounds nondecreasing, the upper bounds nonincreasing, and both converging to K(x)."
+    kind: bound
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-003]
+    allowed_methods: [invariance_substitution, induction_on_n, confirmed_global_convergence, continuity_of_A_and_G]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "The inequalities, nesting directions, and two limits are all quantified for every n and every admissible x, with no finite-n or generic-point restriction."
+    risk: low
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-005
+    proposition_id: P-AGMRING-001:C
+    statement: "For every lambda>0 and x in (0,infinity)^4, establish K(lambda*x)=lambda*K(x)."
+    kind: equivalence
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001]
+    allowed_methods: [positive_homogeneity_of_F, induction_on_iterates, passage_to_limit]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    discharge_criterion: "Positive homogeneity is proved for all positive scalars and all admissible x directly from the frozen map and the defining limit."
+    risk: low
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-006
+    proposition_id: P-AGMRING-001:C
+    statement: "Establish that K is continuous on (0,infinity)^4."
+    kind: lemma
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-004]
+    allowed_methods: [Pasteczka_2023_invariant_mean_theorem_with_all_hypotheses_checked, local_uniform_squeezing_by_nested_means]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, RET-AGMRING-002]
+    discharge_criterion: "A complete hypothesis-to-definition mapping for the cited Pasteczka 2023 result is supplied, or an internal local-uniform squeeze is supplied; pointwise convergence alone is not accepted as continuity evidence."
+    risk: high
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-007
+    proposition_id: P-AGMRING-001:C
+    statement: "If x_i<=y_i for i=1,2,3,4, establish K(x)<=K(y)."
+    kind: lemma
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001]
+    allowed_methods: [coordinate_isotonicity_of_F, induction_on_iterates, order_preservation_under_limits]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "Coordinatewise monotonicity is proved for every ordered pair in the frozen domain, with the order propagated through every iterate before taking the common limit."
+    risk: low
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-008
+    proposition_id: P-AGMRING-001:C
+    statement: "If x,y in (0,infinity)^4 satisfy x_i<=y_i for all i and x_j<y_j for at least one j, establish K(x)<K(y)."
+    kind: lemma
+    assumptions: []
+    dependencies: [PO-AGMRING-C-005, PO-AGMRING-C-007]
+    allowed_methods: [strict_influence_propagation_to_F3, minimum_coordinate_ratio, positive_homogeneity, coordinate_monotonicity]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "First prove F^3(x)<F^3(y) coordinatewise, then set lambda=min_i(F^3(y)_i/F^3(x)_i)>1 and use invariance, positive homogeneity, and coordinate monotonicity to conclude K(y)>=lambda*K(x)>K(x); no unsupported claim that F is immediately strictly isotone is used."
+    risk: high
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-009
+    proposition_id: P-AGMRING-001:C
+    statement: "For R2(a,b,c,d)=(c,d,a,b), establish K(R2(x))=K(x) for every x in (0,infinity)^4."
+    kind: equivalence
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001]
+    allowed_methods: [exact_commutation_check, induction_on_iterates, uniqueness_of_common_limit]
+    source_scope: [P-AGMRING-001, AE-AGMRING-C-001]
+    discharge_criterion: "The identity F composed with R2 equals R2 composed with F is checked from the frozen coordinate formula and is transferred to K through the defining limit."
+    risk: low
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-010
+    proposition_id: P-AGMRING-001:C
+    statement: "For R(a,b,c,d)=(b,c,d,a), x=(1,1,2,2), and R(x)=(1,2,2,1), establish the exact separation K(x)<K(R(x)), thereby disproving invariance under one-step rotation and hence full cyclic symmetry."
+    kind: contradiction_target
+    assumptions: []
+    dependencies: [PO-AGMRING-C-004]
+    allowed_methods: [exact_two_iterate_expansion, rational_square_root_bounds, rational_fourth_root_bounds, nested_mean_bounds]
+    source_scope: [P-AGMRING-001, AE-AGMRING-C-001]
+    discharge_criterion: "Using exact expressions and certified rational comparisons only, prove K(x)<=A(F^2(x))<29/20<73/50<G(F^2(R(x)))<=K(R(x)); decimal or numerical-only evidence is rejected."
+    risk: high
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-011
+    proposition_id: P-AGMRING-001:C
+    statement: "For all x,y in (0,infinity)^4 and t in [0,1], establish K(t*x+(1-t)*y)>=t*K(x)+(1-t)*K(y)."
+    kind: lemma
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001]
+    allowed_methods: [joint_concavity_of_coordinate_maps, isotone_concave_composition_induction, passage_of_concavity_to_pointwise_limit]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "Joint concavity is established for every coordinate of every iterate and then passed to the finite-valued common limit on the convex positive domain."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-012
+    proposition_id: P-AGMRING-001:C
+    statement: "For u=(1,4,1,4) and v=(4,1,4,1), establish the exact midpoint counterexample K((u+v)/2)>[K(u)+K(v)]/2, and hence that K is not convex on (0,infinity)^4."
+    kind: contradiction_target
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-003]
+    allowed_methods: [exact_midpoint_evaluation, invariance_under_F, strict_endpoint_bound]
+    source_scope: [P-AGMRING-001, AE-AGMRING-C-001]
+    discharge_criterion: "Compute F(u)=F(v)=(5/2,2,5/2,2), use invariance and the strict upper endpoint bound to obtain K(u)=K(v)<9/4, and compute (u+v)/2=(5/2,5/2,5/2,5/2) so K((u+v)/2)=5/2; these exact relations must explicitly contradict midpoint convexity."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-013
+    proposition_id: P-AGMRING-001:C
+    statement: "For x^(n)=(a_n,b_n,c_n,d_n)=F^n(x), establish the convergent arithmetic-dissipation representation K(x)=A(x)-(1/8)*sum_{n>=0}((sqrt(b_n)-sqrt(c_n))^2+(sqrt(d_n)-sqrt(a_n))^2)."
+    kind: equivalence
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-004]
+    allowed_methods: [finite_telescoping_identity, monotone_convergence_of_nonnegative_partial_sums, confirmed_consensus_limit]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "The finite-N telescoping identity is stated exactly, its remainder A(F^N(x)) is shown to converge to K(x), and convergence of the displayed nonnegative series is thereby certified."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-014
+    proposition_id: P-AGMRING-001:C
+    statement: "For x^(n)=(a_n,b_n,c_n,d_n)=F^n(x), establish the convergent logarithmic-geometric-dissipation representation log K(x)=log G(x)+(1/4)*sum_{n>=0}[log((a_n+b_n)/(2*sqrt(a_n*b_n)))+log((c_n+d_n)/(2*sqrt(c_n*d_n)))]."
+    kind: equivalence
+    assumptions: []
+    dependencies: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-004]
+    allowed_methods: [finite_logarithmic_telescoping_identity, monotone_convergence_of_nonnegative_partial_sums, confirmed_consensus_limit]
+    source_scope: [P-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, AE-AGMRING-C-001]
+    discharge_criterion: "The finite-N logarithmic telescoping identity is stated exactly, its remainder log G(F^N(x)) is shown to converge to log K(x), and convergence of the displayed nonnegative series is certified."
+    risk: medium
+    status: proposed
+    blocker: null
+
+  - obligation_id: PO-AGMRING-C-015
+    proposition_id: P-AGMRING-001:C
+    statement: "Assemble the discharged obligations into the complete approved C-branch characterization of the invariant limit mean K, without asserting any closed-form, integral, variational, or novelty conclusion."
+    kind: terminal_claim
+    assumptions: []
+    dependencies:
+      - PO-AGMRING-C-001
+      - PO-AGMRING-C-002
+      - PO-AGMRING-C-003
+      - PO-AGMRING-C-004
+      - PO-AGMRING-C-005
+      - PO-AGMRING-C-006
+      - PO-AGMRING-C-007
+      - PO-AGMRING-C-008
+      - PO-AGMRING-C-009
+      - PO-AGMRING-C-010
+      - PO-AGMRING-C-011
+      - PO-AGMRING-C-012
+      - PO-AGMRING-C-013
+      - PO-AGMRING-C-014
+    allowed_methods: [dependency_checked_assembly, exact_scope_audit]
+    source_scope: [P-AGMRING-001, D-AGMRING-001, AE-AGMRING-C-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, RET-AGMRING-002]
+    discharge_criterion: "Every dependency is discharged against the frozen domain and mapping, all strictness/equality/symmetry scopes are preserved exactly, and the three unresolved representation classes remain explicitly unclaimed."
+    risk: low
+    status: proposed
+    blocker: null
+
+proof_tree:
+  tree_id: PT-AGMRING-C-002
+  proposition_id: P-AGMRING-001:C
+  root_obligation_id: PO-AGMRING-C-015
+  semantics: all_children_required
+  nodes:
+    - obligation_id: PO-AGMRING-C-015
+      children:
+        - PO-AGMRING-C-001
+        - PO-AGMRING-C-002
+        - PO-AGMRING-C-003
+        - PO-AGMRING-C-004
+        - PO-AGMRING-C-005
+        - PO-AGMRING-C-006
+        - PO-AGMRING-C-007
+        - PO-AGMRING-C-008
+        - PO-AGMRING-C-009
+        - PO-AGMRING-C-010
+        - PO-AGMRING-C-011
+        - PO-AGMRING-C-012
+        - PO-AGMRING-C-013
+        - PO-AGMRING-C-014
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-001
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-002
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-003
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-002]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-004
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-003]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-005
+      children: [PO-AGMRING-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-006
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-004]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-007
+      children: [PO-AGMRING-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-008
+      children: [PO-AGMRING-C-005, PO-AGMRING-C-007]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-009
+      children: [PO-AGMRING-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-010
+      children: [PO-AGMRING-C-004]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-011
+      children: [PO-AGMRING-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-012
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-003]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-013
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-004]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-C-014
+      children: [PO-AGMRING-C-001, PO-AGMRING-C-002, PO-AGMRING-C-004]
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: true
+    uncovered_aspects:
+      - "A finite elementary closed form for K remains OPEN/NEEDS_EVIDENCE and is not authorized as a proof claim."
+      - "An integral representation for K remains OPEN/NEEDS_EVIDENCE and is not authorized as a proof claim."
+      - "A variational characterization of K remains OPEN/NEEDS_EVIDENCE and is not authorized as a proof claim."
+      - "Novelty is outside this proof plan; absence of an exact-match retrieval result is not evidence of novelty."
+  planning_status: ready_for_approval

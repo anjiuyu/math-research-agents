@@ -1,0 +1,416 @@
+schema_version: "1.0"
+run_id: RUN-LATIN-20260805-001
+role_id: raw_idea_generator
+stage: raw_exploration
+run_status: COMPLETED
+input_refs:
+  - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+isolation_attestation:
+  other_exploration_artifacts_read: false
+  external_retrieval_performed: false
+artifact_count: 5
+stop_reason: "已达到本次约束允许的 5 个互异候选方向。"
+research_envelopes:
+  - envelope_id: E-LATIN-RAW-001
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: raw_idea_generator
+    recipient_role: research_mentor
+    stage: raw_exploration
+    artifact_type: idea
+    artifact_id: IDEA-LATIN-RAW-001
+    artifact_version: 1
+    content_hash: "sha256:794e1dff99e641a03d173f553694ed6fb675fc16871c6059382b0d9b803fed65"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: idea
+      idea_id: IDEA-LATIN-RAW-001
+      title: "约化规范化映射的常纤维计数"
+      observation: "行、列和符号的重标号保持拉丁条件；题面给出的约化条件可被视为选择规范代表。"
+      conjecture: "存在一个显式规范化映射从所有标号 n 阶拉丁方到约化拉丁方，且每个约化方恰有 n!(n-1)! 个原像，因此 L_n=n!(n-1)!R_n。"
+      related_domains:
+        - group_actions
+        - orbit_fiber_counting
+        - canonical_forms
+      testable_predictions:
+        - "按第一行确定符号重标号、再按第一列确定剩余行重排，应给出确定的约化像。"
+        - "对 n=1,2,3,4，L_n/[n!(n-1)!] 应分别等于 1,1,1,4。"
+      minimal_test: "穷举 n<=4 的所有行排列数组，筛选列条件并统计约化子集；得到 (L_n,R_n)=(1,1),(2,1),(12,1),(576,4)，均满足候选关系。"
+      assumptions_introduced: []
+      confidence: 0.88
+      novelty: 0.28
+      potential: 0.86
+      knowledge_status: speculative
+    claims:
+      - text: "L_n=n!(n-1)!R_n 可由一个常纤维规范化映射解释。"
+        confidence: 0.88
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T15:34:31+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#UPC-LATIN-001"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-LATIN-RAW-002
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: raw_idea_generator
+    recipient_role: research_mentor
+    stage: raw_exploration
+    artifact_type: idea
+    artifact_id: IDEA-LATIN-RAW-002
+    artifact_version: 1
+    content_hash: "sha256:a3cb5e063c98c1e926e942519ba73e6feaf669c2bec5fc0ff2b10aac06560e52"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: idea
+      idea_id: IDEA-LATIN-RAW-002
+      title: "永久的幂中的全覆盖系数"
+      observation: "把每个符号出现的位置看作 n×n 网格中的一个置换矩阵，则全部 n 个符号的位置应当把网格恰好分拆。"
+      conjecture: "若 X=(x_ij) 且 per(X)=sum_{sigma in S_n} product_i x_{i,sigma(i)}，则 L_n 等于 (per(X))^n 中单项式 product_{i,j}x_ij 的系数。"
+      related_domains:
+        - generating_functions
+        - permanents
+        - exact_cover
+      testable_predictions:
+        - "系数展开中的每个贡献应唯一对应按符号有序的 n 个互不相交置换矩阵。"
+        - "n=2 与 n=3 的目标系数应分别为 2 与 12。"
+      minimal_test: "直接展开 n=2 的 (x11*x22+x12*x21)^2，目标全变量单项式系数为 2；枚举 n=3 的有序置换矩阵分拆得到系数 12。"
+      assumptions_introduced: []
+      confidence: 0.84
+      novelty: 0.65
+      potential: 0.91
+      knowledge_status: speculative
+    claims:
+      - text: "L_n 可表示为永久的 n 次幂中的一个明确系数。"
+        confidence: 0.84
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T15:34:31+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-LATIN-RAW-003
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: raw_idea_generator
+    recipient_role: research_mentor
+    stage: raw_exploration
+    artifact_type: idea
+    artifact_id: IDEA-LATIN-RAW-003
+    artifact_version: 1
+    content_hash: "sha256:e2c81789b62cb9762946670bbdceb314589f37ec1d63e46cdb25f6c77c475a29"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: idea
+      idea_id: IDEA-LATIN-RAW-003
+      title: "按列已用符号集合的精确动态规划"
+      observation: "暴露前 k 行后，继续填下一行只需知道每列已经出现的符号集合；下一行必须是避开这些集合的排列。"
+      conjecture: "令 F(S_1,...,S_n) 为从列禁集状态完成方阵的方法数，则终态 F([n],...,[n])=1，其他状态满足对所有可行排列 pi 求和的递推；从全空状态得到 L_n。"
+      related_domains:
+        - dynamic_programming
+        - latin_rectangles
+        - symmetry_reduction
+      testable_predictions:
+        - "递推只会到达所有 |S_j| 相等且每个符号总出现次数相等的状态。"
+        - "对 n<=4 的直接记忆化计算应返回 1,2,12,576。"
+      minimal_test: "以排列为行进行穷举，逐行拒绝列内重复；全空状态在 n=1,2,3,4 分别产生 1,2,12,576 个叶节点。"
+      assumptions_introduced: []
+      confidence: 0.82
+      novelty: 0.57
+      potential: 0.88
+      knowledge_status: speculative
+    claims:
+      - text: "L_n 具有以 n 个列禁集为状态的有限精确递推，并可按列与符号的同时重标号压缩状态。"
+        confidence: 0.82
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T15:34:31+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-LATIN-RAW-004
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: raw_idea_generator
+    recipient_role: research_mentor
+    stage: raw_exploration
+    artifact_type: idea
+    artifact_id: IDEA-LATIN-RAW-004
+    artifact_version: 1
+    content_hash: "sha256:77d4f7e0a1bc3cdb7b116e4a19fb5c782608236fd9c5d9b8d282a8bc9f262044"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: idea
+      idea_id: IDEA-LATIN-RAW-004
+      title: "逐行永久界相乘得到全局上下界"
+      observation: "任意合法 k 行前缀的下一行允许矩阵都是阶 n、度 d=n-k 的正则二部图邻接矩阵，下一行选择数是其永久。"
+      conjecture: "若对每个 d-正则允许矩阵应用统一永久下界与 Bregman 型上界，则可逐层相乘得到 (n!)^(2n)/n^(n^2) <= L_n <= product_{d=1}^n (d!)^(n/d)。"
+      related_domains:
+        - asymptotic_enumeration
+        - permanent_inequalities
+        - entropy_bounds
+      testable_predictions:
+        - "每个合法 k 行前缀的允许矩阵确为 (n-k)-正则。"
+        - "小阶精确值应落在候选界之间。"
+      minimal_test: "代入 n=1,2,3,4，候选下界约为 1,1,2.37037,25.6289，上界约为 1,2,16.9706,1046.66；精确计数 1,2,12,576 均位于区间内。"
+      assumptions_introduced:
+        - "后续证明需独立核验所用永久不等式的准确陈述及适用条件。"
+      confidence: 0.68
+      novelty: 0.51
+      potential: 0.93
+      knowledge_status: speculative
+    claims:
+      - text: "逐行正则允许矩阵可把永久不等式转化为 L_n 的乘积型上下界。"
+        confidence: 0.68
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T15:34:31+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#goal"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-LATIN-RAW-005
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: raw_idea_generator
+    recipient_role: research_mentor
+    stage: raw_exploration
+    artifact_type: idea
+    artifact_id: IDEA-LATIN-RAW-005
+    artifact_version: 1
+    content_hash: "sha256:06b2b659f44e19da8a0651d065c3e1bea51cd7c6a34c8bb2fa1c32da8f0213de"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: idea
+      idea_id: IDEA-LATIN-RAW-005
+      title: "轴线拉丁超立方与受约束切片拼接"
+      observation: "用户的切片直觉只有在明确每条坐标轴平行线均为一个符号排列时，才产生无歧义的高维计数对象。"
+      conjecture: "定义 H_{d,n} 为函数 A:[n]^d->[n] 且每条轴平行线限制均为排列的数量；沿一轴切片后，H_{d,n} 等于按顺序选择 n 个 (d-1) 维对象并要求它们在每个共同坐标处给出全体符号的兼容元组数。"
+      related_domains:
+        - latin_hypercubes
+        - compatibility_hypergraphs
+        - dimensional_recursion
+      testable_predictions:
+        - "H_{2,n}=L_n，故此定义确实延伸而不改变主对象。"
+        - "n=2 时任意维对象由一个格点值和坐标奇偶性决定，因此 H_{d,2}=2。"
+      minimal_test: "穷举 n=2、d=1,2,3,4 的所有二值数组并检查每条轴线，计数均为 2；d=3 时两张二维切片必须逐格互补，显示切片不能独立任取。"
+      assumptions_introduced:
+        - "采用每条轴平行线均为排列的高维定义，并保持所有坐标与符号均有标号。"
+      confidence: 0.76
+      novelty: 0.79
+      potential: 0.81
+      knowledge_status: speculative
+    claims:
+      - text: "精确定义后的高维对象具有带逐格兼容条件的切片递推，而非无约束地拼接低维对象。"
+        confidence: 0.76
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T15:34:31+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#INT-LATIN-002"
+        - "P-LATIN-20260805-001@1#A-LATIN-002"
+    visibility: mentor_only
+    status: proposed
+
+research_trail_entries:
+  - trail_id: TRAIL-LATIN-RAW-001
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:34:31+08:00"
+    role_id: raw_idea_generator
+    stage: raw_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#UPC-LATIN-001"
+    parent_trail_ids: []
+    candidate_ref: IDEA-LATIN-RAW-001
+    prompting_question: "题面中的规范化关系能否由一个可计数、无歧义的纤维结构解释？"
+    proposal: "构造到约化拉丁方的规范化映射并计算每个纤维。"
+    public_rationale:
+      summary: "约化同时固定第一行和第一列，正好可消除符号与行重标号自由度；常纤维将直接把 R_n 转换为 L_n。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-002"
+        - "P-LATIN-20260805-001@1#UPC-LATIN-001"
+    material_tests:
+      - test: "穷举 n<=4 并分别统计总数和约化数。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "小阶统计 (L_n,R_n)=(1,1),(2,1),(12,1),(576,4) 与常纤维大小 n!(n-1)! 一致。"
+    disposition: proposed
+    disposition_reason: "关系直接服务主计数，且存在短小的双向规范化核查义务。"
+    negative_result_value: null
+    next_step:
+      proposal: "形式化写出规范化映射、逆向重标号参数及唯一性检查。"
+      trigger_refs:
+        - IDEA-LATIN-RAW-001
+    downstream_effects:
+      - "若核验通过，可将后续精确算法转移到较小的 R_n。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-RAW-002
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:34:31+08:00"
+    role_id: raw_idea_generator
+    stage: raw_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    parent_trail_ids: []
+    candidate_ref: IDEA-LATIN-RAW-002
+    prompting_question: "能否把每个符号的位置独立编码，再用一个系数抽取强制它们覆盖整个网格？"
+    proposal: "把 L_n 写成 (per(X))^n 的全变量单项式系数。"
+    public_rationale:
+      summary: "单个符号的位置是置换矩阵；全覆盖系数恰好检测 n 个有序置换矩阵是否无重叠并覆盖全部格点。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    material_tests:
+      - test: "展开 n=2，并对 n=3 枚举有序置换矩阵分拆。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "目标系数在 n=2,3 分别为 2,12，与直接拉丁条件计数一致。"
+    disposition: proposed
+    disposition_reason: "给出紧凑精确表示，并可继续连接系数提取、包含排斥或动态规划。"
+    negative_result_value: null
+    next_step:
+      proposal: "证明系数贡献与标号拉丁方之间的一一对应，并比较可行的系数提取算法。"
+      trigger_refs:
+        - IDEA-LATIN-RAW-002
+    downstream_effects:
+      - "可为精确表示或算法候选提供统一代数入口。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-RAW-003
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:34:31+08:00"
+    role_id: raw_idea_generator
+    stage: raw_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    parent_trail_ids: []
+    candidate_ref: IDEA-LATIN-RAW-003
+    prompting_question: "逐行构造时，什么最小公开状态足以决定剩余完成数？"
+    proposal: "以每列已使用符号集合的 n 元组为状态建立精确递推。"
+    public_rationale:
+      summary: "行条件由选择排列自动满足，列条件只依赖各列历史符号集合，因此该状态没有遗漏后续合法性所需信息。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+    material_tests:
+      - test: "逐行枚举 n<=4，遇列重复即剪枝。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "递推叶节点计数为 1,2,12,576；到达状态均满足列集合等势与符号出现次数平衡。"
+    disposition: proposed
+    disposition_reason: "这是有限、可实现且无需闭式的精确刻画，符合用户授权的算法与递推结果类型。"
+    negative_result_value: null
+    next_step:
+      proposal: "定义状态的列—符号重标号轨道，测试同构压缩对 n=5 或 n=6 的状态数削减。"
+      trigger_refs:
+        - IDEA-LATIN-RAW-003
+    downstream_effects:
+      - "可直接形成可核验的小阶精确计数算法。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-RAW-004
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:34:31+08:00"
+    role_id: raw_idea_generator
+    stage: raw_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#goal"
+    parent_trail_ids: []
+    candidate_ref: IDEA-LATIN-RAW-004
+    prompting_question: "即使精确递推过大，逐行选择数是否因正则性而有与历史无关的统一界？"
+    proposal: "对每层允许矩阵的永久取统一上下界并沿 n 层相乘。"
+    public_rationale:
+      summary: "前 k 行使每列禁用 k 个符号，同时每个符号也恰在 k 列中被禁用，所以允许矩阵始终 (n-k)-正则。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+        - "P-LATIN-20260805-001@1#goal"
+    material_tests:
+      - test: "核对 n<=4 精确值是否落在乘积界内，并检查每个前缀允许矩阵的行列度。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "小阶精确值均在候选区间内；允许矩阵的行度和列度都等于 n-k。"
+      - "永久不等式本身尚未在本角色中作来源核验。"
+    disposition: limited
+    disposition_reason: "结构与小阶检查支持路线，但精确常数和适用条件必须由后续证明或检索独立核验。"
+    negative_result_value: "当前证据不能把候选界当作已确认结论；若某个永久界条件不匹配，仍保留逐层正则性作为替代起点。"
+    next_step:
+      proposal: "冻结所需的两个永久不等式陈述，逐项核验条件后再推导乘积与渐近对数。"
+      trigger_refs:
+        - IDEA-LATIN-RAW-004
+    downstream_effects:
+      - "为不依赖精确闭式的上下界与渐近路线提供候选主干。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-LATIN-RAW-005
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T15:34:31+08:00"
+    role_id: raw_idea_generator
+    stage: raw_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#INT-LATIN-002"
+      - "P-LATIN-20260805-001@1#A-LATIN-002"
+    parent_trail_ids: []
+    candidate_ref: IDEA-LATIN-RAW-005
+    prompting_question: "怎样把三维切片直觉变成既延伸 L_n 又不含投影歧义的独立对象？"
+    proposal: "定义每条轴平行线均为排列的拉丁超立方 H_{d,n}，并把切片拼接改写为逐格兼容计数。"
+    public_rationale:
+      summary: "轴线条件在 d=2 时精确恢复题面定义；沿一轴切片自然产生低维对象，但额外轴线强制各切片逐格组成排列。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#DEF-LATIN-001"
+        - "P-LATIN-20260805-001@1#A-LATIN-002"
+    material_tests:
+      - test: "穷举 n=2、d<=4 的二值数组并检查全部轴线。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "H_{d,2}=2 在 d=1,2,3,4 成立；d=3 切片必须逐格互补，否定了无约束任选切片的版本。"
+    disposition: open
+    disposition_reason: "该路线严格落实了非强制高维直觉，但其对主问题 L_n 的反馈价值仍需通过兼容图或递推复杂度测试。"
+    negative_result_value: "小规模检验表明‘任选 n 个低维对象再排序’条件过弱；必须显式加入逐格全符号兼容约束。"
+    next_step:
+      proposal: "构造以 (d-1) 维对象为顶点、逐格兼容为超边的兼容超图，并将 H_{d,n} 写成有序超边计数。"
+      trigger_refs:
+        - IDEA-LATIN-RAW-005
+    downstream_effects:
+      - "把用户切片直觉转成可攻击、可计算的高维子问题，同时明确其不自动给出 L_n 的公式。"
+    visibility: research_state
+    status: COMPLETED
+
+producer_role: raw_idea_generator
+created_at: "2026-08-05T15:34:31+08:00"
+hash_scope: "Each envelope content_hash is SHA-256 of the UTF-8 YAML text nested below its payload key, excluding the payload key itself; the file-level hash is SHA-256 of this UTF-8 file with the final content_hash line omitted."
+content_hash: "sha256:9b5596580209127a3e6cb0c906136e1026652a8b45ac0fde82e84ad766fd5cbf"

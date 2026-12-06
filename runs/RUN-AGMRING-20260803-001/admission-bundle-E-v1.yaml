@@ -1,0 +1,37 @@
+bundle_id: AB-AGMRING-E-001
+version: 1
+knowledge_unit_id: KU-AGMRING-E-EVEN-CYCLES
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"
+verification_report_ref: "VR-AGMRING-E-001@1#sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749"
+verification_binding:
+  decision: PASSED
+  verified_problem_file_hash: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+  verified_proof_file_hash: "sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"
+  verification_payload_file_hash: "sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749"
+  isolation_attestation: true
+hash_policy_ref: "HASH-POLICY-AGMRING-002@2#sha256:b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6"
+upstream_knowledge_refs:
+  - KU-AGMRING-B-GLOBAL-CONVERGENCE
+  - KU-AGMRING-C-LIMIT-MEAN
+  - KU-AGMRING-D-EXACT-RATE
+provenance_refs:
+  - D-AGMRING-001
+  - PT-AGMRING-E-001
+  - AE-AGMRING-E-001
+  - RET-AGMRING-002
+library_view_version: "KDB-after-KU-AGMRING-D"
+scope_claims:
+  - "For every even N=2m under the frozen forward convention, every positive orbit converges to a positive consensus and every finite positive periodic orbit is diagonal."
+  - "The invariant mean K_N lies between the N-variable geometric and arithmetic means with constant-only equality, and is continuous, positively homogeneous, strictly coordinate-increasing, concave but not convex, and invariant under rotations by two sites."
+  - "K_N has the proved arithmetic and logarithmic-geometric dissipation-series representations."
+  - "The diagonal Jacobian is W_N=(I+S)/2 and its transverse Euclidean norm is r_N=cos(pi/N); every orbit has eventual upper contraction factor r_N+epsilon."
+  - "The alternating two-value subsystem has exact error-ratio limit 0, and compatible even-periodic subspaces inherit smaller even-ring dynamics."
+  - "For N>4 the complete exact orbitwise ratio classification remains OPEN; no universal exact-ratio claim is admitted."
+  - "A/G relabelings on the same forward graph converge by the checked extended-means theorem; arbitrary local orientations require an ergodic/strongly-connected dependency graph, and reducible cases receive no unconditional consensus claim."
+open_scope:
+  - "Complete exact orbitwise rate classification for every N>4."
+  - "Closed form, integral formula, or variational characterization for K_N."
+  - "Novelty of the exact map and derived statements."
+novelty_status: NEEDS_EVIDENCE
+status: pending_review

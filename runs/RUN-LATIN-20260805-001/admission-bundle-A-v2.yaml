@@ -1,0 +1,20 @@
+bundle_id: AB-LATIN-A-002
+bundle_version: 2
+supersedes: AB-LATIN-A-001
+knowledge_unit_id: KU-LATIN-A-NORMALIZATION
+problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_ref: "FPA-LATIN-A-001@1#sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+verification_report_ref: "VR-LATIN-A-001@1#sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5"
+exact_file_bindings:
+  proof_sha256: "e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+  verification_report_sha256: "4f0293ab44e9ffd6855e26a7c0df2c3189a68c97917f856ebcf2a585d11a4a4f"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  verified_proof_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+  isolation_attestation: true
+provenance_refs: [RET-LATIN-001]
+library_view_version: empty
+scope_claims: ["For all n>=1, L_n=n!(n-1)!R_n under the frozen labelled convention."]
+exclusions: [simple_closed_form, exact_n12, full_main_problem_closure]
+status: ready_for_review

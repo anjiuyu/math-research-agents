@@ -1,0 +1,130 @@
+schema_version: "1.0"
+id: VR-LATIN-B-001
+artifact_type: VerificationReport
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+decision: PASSED
+problem_spec_id: P-LATIN-20260805-001
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_id: FPA-LATIN-B-001
+proof_hash: "sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+  statement: >-
+    本次验证的业务内容输入严格限于冻结的 problem-spec.yaml 与
+    final-proof-B.md；未读取证明计划、探索产物、导师决定、证明者私有
+    memory、草稿、对话、日志或 RunManifest。文件定位操作只观察文件名，
+    未读取其他运行或其他角色工件的内容。
+checks:
+  - name: input_freeze_and_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec 的 status 为 FROZEN，id=P-LATIN-20260805-001，version=1。"
+      - "FinalProofArtifact 的 freeze_status 为 FROZEN_FOR_VERIFICATION。"
+      - "证明中的 problem_ref 精确绑定 ProblemSpec 声明的摘要 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2。"
+      - "按 ProblemSpec 声明的 hash_scope 省略顶层 content_hash 行后重算 SHA-256，结果与声明摘要一致。"
+  - name: statement_match
+    status: PASS
+    evidence:
+      - "ProblemSpec 允许以等价模型和系数公式可靠刻画固定标号拉丁方数 L_n，且不要求闭式。"
+      - "证明结论保持 n∈Z_{>=1}、固定行列符号标号以及 L_n 的原定义，没有改变对象、量词或计数约定。"
+      - "证明把主问题状态明确标为 OPEN，仅提交精确表示，未宣称已给出一般闭式。"
+  - name: three_dimensional_zero_one_bijection
+    status: PASS
+    evidence:
+      - "从 A 定义 T(i,j,k)=1_{A(i,j)=k} 时，固定 (i,j) 的轴线和为 1 给出函数性。"
+      - "固定 (i,k) 与固定 (j,k) 的轴线和分别等价于每个符号在每行、每列恰出现一次；在有限集合 [n] 上这正是行列排列条件。"
+      - "逆向由每个 (i,j) 唯一的 k 恢复 A，且两构造逐条目互逆，因此是双射而非仅有单向编码。"
+  - name: slice_compatibility
+    status: PASS
+    evidence:
+      - "固定 k 的切片由另外两类轴线和得到每行、每列各一个 1，故为置换矩阵。"
+      - "固定 (i,j) 的轴线和为 1，等价于各切片支撑逐格恰一，因而两两不交并覆盖全部 n×n 网格。"
+      - "反向拼接 T(i,j,k)=M_k(i,j) 同时恢复三类轴线条件，且数组由各切片唯一确定。"
+  - name: labels_and_orderedness
+    status: PASS
+    evidence:
+      - "切片由符号 k∈[n] 标号；改变切片顺序通常对应符号重标号，在本题固定符号标号的 L_n 中应作为不同对象计数。"
+      - "per(X)^n 的 n 个乘法因子位置可标为 k=1,...,n，完全对应有序置换元组 (pi_1,...,pi_n)。"
+      - "虽然各因子是同一多项式，展开系数会按有序选项计重；例如 n=2 的两个相反次序各贡献 1，得到系数 2，未误除以 n!。"
+  - name: permanent_expansion_and_exponents
+    status: PASS
+    evidence:
+      - "直接展开 per(X)^n 的索引集合为 S_n^n，每个元组贡献系数 1。"
+      - "变量 x_ij 的指数 m_ij 等于选择的 n 个置换矩阵在格 (i,j) 上的总使用次数。"
+      - "目标方形单项式 prod_{i,j} x_ij 的全部指数均为 1，当且仅当每格恰由一个切片使用，即切片两两不交并逐格覆盖。"
+      - "永久式各项系数非负，展开中无符号抵消或隐藏权重。"
+  - name: coefficient_counts_labeled_latin_squares
+    status: PASS
+    evidence:
+      - "目标系数逐个计数兼容的有序置换矩阵族；该集合已与固定符号标号的拉丁方显式双射。"
+      - "因此 [prod_{i,j}x_ij]per(X)^n 与 L_n 相等，既不漏计也不重复计数。"
+  - name: boundary_cases
+    status: PASS
+    evidence:
+      - "定义域排除 n=0；对最小允许值 n=1，唯一拉丁方、唯一强轴线数组和 per([x_11]) 中 x_11 的系数都等于 1。"
+      - "独立小阶穷举得到 n=1,2,3,4 时兼容有序切片族数依次为 1,2,12,576，与相应标号拉丁方数一致。"
+      - "证明没有使用 n>=2、奇偶性、可逆性或其他未声明附加条件。"
+  - name: representation_not_efficiency_claim
+    status: PASS
+    evidence:
+      - "证明仅给出精确等价模型与永久式系数表示，并明确不证明多项式时间可计算性、简单闭式不存在性、n=12 精确值或变维渐近。"
+      - "因此没有把精确系数表示误述为高效算法或一般闭式。"
+  - name: completeness_and_symbol_discipline
+    status: PASS
+    evidence:
+      - "T、M_k、pi_k、m_ij 与 X 的含义在各步骤间一致，三类轴线的索引均完整覆盖。"
+      - "PO-LATIN-B-001 至 PO-LATIN-B-006 的串联覆盖编码、逆映射、切片兼容、展开索引、目标单项式判别与最终计数等式。"
+issues: []
+theorem_checks:
+  - id: THM-B-001
+    item: "永久式定义及有限多项式乘法展开"
+    status: PASS
+    result: "仅使用定义和有限分配律即可推出所用展开式，无需外部定理。"
+  - id: THM-B-002
+    item: "Stones, Theorem 5.1"
+    status: NOT_REQUIRED
+    result: "证明虽说明公式与该来源一致，但完整双射与系数计算均已自足给出，验证结论不依赖该外部来源。"
+tool_checks:
+  - id: TOOL-B-001
+    tool: "PowerShell read-only file access"
+    purpose: "读取角色契约、定位指定输入并读取严格限定的两份业务输入"
+    result: >-
+      首次按终端默认编码展示协议文本时出现乱码，随后显式按 UTF-8 完整重读；
+      文件定位只返回路径元数据，实际业务内容只读取
+      runs/RUN-LATIN-20260805-001/problem-spec.yaml 与
+      runs/RUN-LATIN-20260805-001/final-proof-B.md。
+  - id: TOOL-B-002
+    tool: "PowerShell Get-FileHash and .NET SHA-256"
+    purpose: "验证输入摘要及冻结绑定"
+    result:
+      problem_spec_declared_scope_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+      problem_spec_whole_file_hash: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+      proof_whole_file_hash: "sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+      status: PASS
+  - id: TOOL-B-003
+    tool: "PowerShell exhaustive enumeration"
+    purpose: "以有序置换切片族独立复核小阶边界和标号计数"
+    result: "第一次未剪枝实现于 10 秒限制内超时，未产生结果，未用于结论。"
+    status: NO_RESULT
+  - id: TOOL-B-004
+    tool: "PowerShell pruned exhaustive enumeration"
+    purpose: "枚举 n=1,2,3,4 的有序置换切片族并测试逐格不交覆盖"
+    result:
+      - {n: 1, permutation_count: 1, compatible_ordered_slice_families: 1}
+      - {n: 2, permutation_count: 2, compatible_ordered_slice_families: 2}
+      - {n: 3, permutation_count: 6, compatible_ordered_slice_families: 12}
+      - {n: 4, permutation_count: 24, compatible_ordered_slice_families: 576}
+    status: PASS
+  - id: TOOL-B-005
+    tool: "PowerShell system clock"
+    purpose: "取得报告签发时间"
+    result: "2026-08-05T16:06:06+08:00"
+    status: PASS
+residual_uncertainties: []
+created_at: "2026-08-05T16:06:06+08:00"
+producer_role: independent-verifier
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f"

@@ -1,0 +1,24 @@
+bundle_id: AB-AGMRING-D-001
+version: 1
+knowledge_unit_id: KU-AGMRING-D-EXACT-RATE
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-D-001@1#sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c"
+verification_report_ref: "VR-AGMRING-D-001@1#sha256:7fad40afeb67eaf09c1d56bbd2247ca56b0e9f75cc22477e1bc9e6c3c8c69a4a"
+verification_binding:
+  decision: PASSED
+  verified_problem_file_hash: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+  verified_proof_file_hash: "sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c"
+  verification_payload_file_hash: "sha256:7fad40afeb67eaf09c1d56bbd2247ca56b0e9f75cc22477e1bc9e6c3c8c69a4a"
+  isolation_attestation: true
+hash_policy_ref: "HASH-POLICY-AGMRING-002@2#sha256:b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6"
+upstream_knowledge_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+provenance_refs: [D-AGMRING-001, PT-AGMRING-D-001, AE-AGMRING-D-001, RET-AGMRING-010]
+library_view_version: "KDB-after-KU-AGMRING-C"
+scope_claims:
+  - "The universal nonconstant 1/sqrt(2) ratio conjecture is false; (1,4,1,4) is an exact counterexample."
+  - "For nonconstant data in E={a=c,b=d}, the requested Euclidean P-norm ratio tends to 0."
+  - "For data outside E, the requested ratio tends to 1/sqrt(2)."
+  - "Constant data give undefined 0/0; every nonconstant datum has a defined finite-step denominator and a convergent ratio."
+  - "The complex pair rotates directions but does not prevent convergence of this Euclidean norm ratio."
+novelty_status: NEEDS_EVIDENCE
+status: pending_review

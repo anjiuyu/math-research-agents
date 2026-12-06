@@ -1,0 +1,36 @@
+id: VR-AGMRING-B-001
+artifact_type: VerificationReport
+decision: PASSED
+problem_spec_id: P-AGMRING-001
+problem_spec_hash: "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+proof_id: FPA-AGMRING-B-001
+proof_hash: "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+content_hash: "sha256:d52c7c4f8c60fadbe19f9e8ec217233430dda33dc675cfba75180d1db32d5f28"
+producer_role: independent_verifier
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+checks:
+  statement_match: PASS
+  positivity_and_compact_trap: PASS
+  S_identity_and_equality: PASS
+  Q_identity_and_equality: PASS
+  monotone_limits: PASS
+  omega_limit_logic: PASS
+  unique_cluster_implies_full_convergence: PASS
+  positive_limit_and_boundary: PASS
+  finite_periodic_orbits: PASS
+  external_theorem_use: PASS
+  external_conclusion_strength: PASS
+  hash_binding: PASS
+issues: []
+residual_uncertainties: []
+source_audit:
+  source: "https://doi.org/10.1007/s00025-023-01922-6"
+  theorem: "Theorem 2 with Proposition 1 and Theorem 1"
+  result: PASS
+  verified_conclusions:
+    - unique continuous strict invariant mean
+    - compact-uniform convergence to the diagonal invariant map
+    - no closed form or exact rate supplied

@@ -1,0 +1,205 @@
+schema_version: "1.0"
+id: P-LATIN-20260805-001
+artifact_type: ProblemSpec
+version: 1
+run_id: RUN-LATIN-20260805-001
+status: FROZEN
+genesis_ref: "PG-LATIN-20260805-001@1#sha256:20d7929609e602a1c612fe23155905b5c8b284588562cf31281463a1a5d2b02f"
+selected_genesis_revision: PGR-LATIN-20260805-001
+original_statement: |-
+  研究给定任意阶 `n` 时，`n` 阶拉丁方的总数。不要求必须得到最终闭式答案，可以进行探索。
+
+  用户提供的原始直觉仅作为研究起点，不要求后续路线依照它：
+
+  1. 二维中，用 `n` 个方块使沿两个平行方向观察都各有 `n` 个连续方块，可对应 `n!` 种排列。
+  2. 三维中，尝试用 `n^2` 个方块，使三个平行方向观察都是 `n×n` 正方形。把方块分成 `n` 个不同的 z 轴切片，挑选 `n` 个二维排列解，使它们拼成完整平面；切片的上下顺序还可以改变。用户由此猜测可向更高维用低维对象拼接。
+  3. 改写为 `n×n` 网格填入 `n` 个符号，每行每列各符号一次。用户观察到交换行或列仍得到拉丁方，并认识到任意拉丁方都能规范化到第一行、第一列为标准顺序，因而总数与约化拉丁方数 `R_n` 应满足 `L_n = n!(n-1)! R_n`。
+  4. 用户未能进一步确定约化拉丁方数的一般形式，后来得知这是拉丁方计数问题，通常没有已知的一般闭式。用户希望继续判断此前的三维/高维直觉是否有用。
+
+  研究授权边界：可以核对和修正上述直觉，但不得把它当作必须采用的证明路线；可以调查精确值、等价模型、系数公式、递推或算法、上下界、渐近结果及高维推广；没有充分文献证据时，不得声称不存在公式或问题从未被研究；若一般闭式不可得，可以提交可靠的部分结果、开放边界和后续路线。
+normalized_statement: |-
+  对任意给定的正整数 n，令 [n]={1,2,...,n}。n 阶拉丁方是函数 A:[n]×[n]→[n]，使得对每个固定的行指标 i∈[n]，映射 j↦A(i,j) 是 [n] 的一个排列，并且对每个固定的列指标 j∈[n]，映射 i↦A(i,j) 是 [n] 的一个排列。令 L_n 为在行、列和符号均使用固定标号 [n] 时所有此类 A 的数量。
+
+  研究目标是确定或刻画 L_n。最终结果不必是关于任意 n 的闭式；用户明确允许在同一研究范围内给出经可靠核查的精确值、等价模型、系数公式、递推或算法、上下界、渐近结果，以及明确定义后的高维推广，并允许在一般闭式不可得时报告可靠的部分结果和开放边界。
+problem_layers:
+  user_original_question:
+    statement: "研究给定任意阶 n 时，n 阶拉丁方的总数。"
+    provenance_class: USER_ORIGIN
+  user_explicit_research_scope:
+    closed_form_required: false
+    permitted_result_classes:
+      - exact_values
+      - equivalent_models
+      - coefficient_formulas
+      - recurrences
+      - algorithms
+      - lower_and_upper_bounds
+      - asymptotic_results
+      - explicitly_defined_higher_dimensional_generalizations
+    permitted_terminal_reporting:
+      - reliable_partial_results
+      - open_boundaries
+      - follow_up_routes
+    constraints:
+      - "用户直觉可被核对或修正，但不是强制路线。"
+      - "关于不存在公式或从未被研究的断言须有充分文献证据。"
+    provenance_class: USER_ORIGIN
+  formalizer_normalization:
+    - "把阶数 n 的量词显式化为 n∈Z_{≥1}。"
+    - "把 n 阶拉丁方写成满足行、列排列条件的函数 A:[n]×[n]→[n]。"
+    - "依据用户使用固定 n×n 网格、n 个符号及 L_n=n!(n-1)!R_n 的表述，显式登记 L_n 为固定行、列、符号标号下的计数。"
+    - "把‘研究总数’规范化为 COMPUTE 型目标，同时保留用户允许非闭式和部分结果的范围。"
+    provenance_class: FORMALIZER_REFINEMENT
+domain:
+  - name: order
+    set: "Z_{>=1}"
+    description: "拉丁方的正整数阶数。"
+  - name: labels
+    set: "[n]={1,2,...,n}"
+    description: "固定的行标号、列标号和符号标号集合。"
+objects:
+  - symbol: n
+    type: positive_integer
+    description: "任意给定的拉丁方阶数。"
+  - symbol: "[n]"
+    type: finite_label_set
+    description: "集合 {1,2,...,n}。"
+  - symbol: A
+    type: "function [n]x[n] -> [n]"
+    description: "候选 n 阶数组；满足拉丁条件时称为 n 阶拉丁方。"
+  - symbol: L_n
+    type: nonnegative_integer
+    description: "固定行、列及符号标号 [n] 下的 n 阶拉丁方总数。"
+  - symbol: R_n
+    type: nonnegative_integer
+    description: "第一行和第一列均按 1,2,...,n 排列的约化 n 阶拉丁方数量；仅用于登记用户提出的起始主张。"
+quantifiers:
+  - variable: n
+    quantifier: forall
+    range: "Z_{>=1}"
+    scope: "定义 L_n 并研究其确定或刻画。"
+  - variable: i
+    quantifier: forall
+    range: "[n]"
+    scope: "每个固定行 i 的行映射 j↦A(i,j) 是 [n] 的排列。"
+  - variable: j
+    quantifier: forall
+    range: "[n]"
+    scope: "每个固定列 j 的列映射 i↦A(i,j) 是 [n] 的排列。"
+assumptions:
+  - id: AS-LATIN-001
+    statement: "n 是正整数，行、列和符号各自以 [n] 固定标号。"
+    basis: "对象定义与用户的 n×n 网格、n 个符号及约化计数关系表述。"
+goal:
+  kind: COMPUTE
+  statement: "对任意给定 n∈Z_{≥1}，确定或以用户授权的可靠形式刻画 L_n。"
+  closed_form_required: false
+  acceptable_completion: "不改变主计数对象的前提下，可由用户明确授权的任一结果类别组成；任何事实性结论仍须满足后续验证与证据要求。"
+definitions:
+  - id: DEF-LATIN-001
+    term: "n 阶拉丁方"
+    definition: "函数 A:[n]×[n]→[n]，每一行映射和每一列映射都是 [n] 的排列。"
+  - id: DEF-LATIN-002
+    term: "约化 n 阶拉丁方"
+    definition: "第一行与第一列的符号序列都恰为 1,2,...,n 的 n 阶拉丁方。"
+  - id: DEF-LATIN-003
+    term: "L_n"
+    definition: "固定行标号、列标号及符号标号时的 n 阶拉丁方数量。"
+  - id: DEF-LATIN-004
+    term: "R_n"
+    definition: "约化 n 阶拉丁方数量。"
+notation:
+  - symbol: "Z_{>=1}"
+    meaning: "正整数集合。"
+  - symbol: "[n]"
+    meaning: "{1,2,...,n}。"
+  - symbol: "j -> A(i,j)"
+    meaning: "固定 i 后由列标号到该行符号的映射。"
+  - symbol: "i -> A(i,j)"
+    meaning: "固定 j 后由行标号到该列符号的映射。"
+user_provided_claims_to_audit:
+  - id: UPC-LATIN-001
+    claim: "任意拉丁方都能规范化到第一行、第一列为标准顺序，且 L_n=n!(n-1)!R_n。"
+    status: user_provided_unverified
+    treatment: "属于用户明确允许核对和修正的起始主张，不作为 ProblemSpec 的已确认假设或结论。"
+  - id: UPC-LATIN-002
+    claim: "该计数问题通常没有已知的一般闭式。"
+    status: user_reported_background_unverified
+    treatment: "不得据此直接作不存在性或新颖性断言；相关陈述需充分文献证据。"
+nonbinding_starting_material:
+  - id: INT-LATIN-001
+    description: "二维排列的投影视角。"
+    status: user_intuition
+    mandatory: false
+  - id: INT-LATIN-002
+    description: "通过二维切片拼接三维对象并向更高维延伸的直觉。"
+    status: user_intuition
+    mandatory: false
+ambiguities:
+  - id: A-LATIN-001
+    text: "‘最终闭式’没有指定允许的函数类别或闭式标准。"
+    blocking: false
+    resolution: "用户明确说明不要求最终闭式，并列举多种可接受结果类型，因此该术语不阻断核心任务。"
+    question: "仅当后续需要判断某个具体表达式是否算作闭式时，再声明所采用的闭式标准。"
+  - id: A-LATIN-002
+    text: "三维/高维直觉中的‘方块’、观察规则、拼接条件与等价关系尚未形成唯一数学对象。"
+    blocking: false
+    resolution: "它是非强制研究起点及获授权的可选推广，不属于 L_n 的定义，也不阻断拉丁方计数主问题。"
+    question: "若把高维方向冻结为独立正式子问题，需先明确高维对象、每条坐标线或投影应满足的条件，以及按标号还是按同构计数。"
+  - id: A-LATIN-003
+    text: "‘总数’可能在其他语境下指按同构类计数。"
+    blocking: false
+    resolution: "用户给出的 n×n 固定网格、n 个符号及 L_n=n!(n-1)!R_n 的关系共同表明本任务中的 L_n 采用固定行、列和符号标号的标准总数约定。"
+    question: null
+source_trace:
+  - field: original_statement
+    source_excerpt: "研究给定任意阶 `n` 时，`n` 阶拉丁方的总数。不要求必须得到最终闭式答案，可以进行探索。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:3"
+  - field: definitions.DEF-LATIN-001
+    source_excerpt: "改写为 `n×n` 网格填入 `n` 个符号，每行每列各符号一次。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:9"
+  - field: objects.L_n
+    source_excerpt: "总数与约化拉丁方数 `R_n` 应满足 `L_n = n!(n-1)! R_n`。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:9-11"
+  - field: user_provided_claims_to_audit.UPC-LATIN-001
+    source_excerpt: "用户观察到交换行或列仍得到拉丁方，并认识到任意拉丁方都能规范化到第一行、第一列为标准顺序。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:9"
+  - field: nonbinding_starting_material
+    source_excerpt: "用户提供的原始直觉仅作为研究起点，不要求后续路线依照它。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:5"
+  - field: problem_layers.user_explicit_research_scope
+    source_excerpt: "可以调查精确值、等价模型、系数公式、递推或算法、上下界、渐近结果及高维推广。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:18"
+  - field: problem_layers.user_explicit_research_scope.constraints
+    source_excerpt: "没有充分文献证据时，不得声称不存在公式或问题从未被研究。"
+    source_locator: "runs/RUN-LATIN-20260805-001/problem-original.md:19"
+change_log:
+  - change_id: CHG-LATIN-001
+    provenance_class: FORMALIZER_REFINEMENT
+    kind: quantifier_explication
+    description: "将‘任意阶 n’显式写为对所有正整数 n。"
+    semantic_effect: none
+    source_ref: "runs/RUN-LATIN-20260805-001/problem-original.md:3"
+  - change_id: CHG-LATIN-002
+    provenance_class: FORMALIZER_REFINEMENT
+    kind: definition_normalization
+    description: "将网格填符号的自然语言定义规范化为函数及行列排列条件。"
+    semantic_effect: none
+    source_ref: "runs/RUN-LATIN-20260805-001/problem-original.md:9"
+  - change_id: CHG-LATIN-003
+    provenance_class: FORMALIZER_REFINEMENT
+    kind: counting_convention_explication
+    description: "显式登记行、列、符号均固定标号的 L_n 计数约定。"
+    semantic_effect: none
+    source_ref: "runs/RUN-LATIN-20260805-001/problem-original.md:9-11"
+consistency_checks:
+  symbols_closed: passed
+  types_consistent: passed
+  quantifier_scopes_explicit: passed
+  assumptions_noncontradictory: passed
+  goal_interpretable: passed
+  blocking_ambiguities_absent: passed
+created_at: "2026-08-05T15:24:44+08:00"
+producer_role: proposition-formalizer
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"

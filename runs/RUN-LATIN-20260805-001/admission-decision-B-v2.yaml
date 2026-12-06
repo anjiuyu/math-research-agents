@@ -1,0 +1,88 @@
+schema_version: "1.0"
+id: AD-LATIN-B-002
+bundle_id: AB-LATIN-B-002
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+decision: ACCEPT
+destination: KNOWLEDGE_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+verification_report_hash: "sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-B-002 只绑定一个知识单元、一份冻结证明和一份独立验证报告。"
+      - "三维强轴线数组、兼容有序置换矩阵切片族和永久式系数是同一 L_n 计数结论的等价表示，不是多个独立知识单元。"
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec 稳定 ID/版本为 P-LATIN-20260805-001@1；按声明 hash_scope 省略顶层 content_hash 行重算为 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2，与包、证明和验证报告一致。"
+      - "证明头的稳定 ID/版本为 FPA-LATIN-B-001@1；final-proof-B.md 整体文件 SHA-256 重算为 7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd，与 proof_ref、验证报告 proof_hash 和 exact_file_bindings.proof_sha256 全部一致。"
+      - "验证报告稳定 ID/版本为 VR-LATIN-B-001@1；按其声明 hash_scope 重算内容摘要为 sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f，与 verification_report_ref 一致。"
+      - "verification-B.yaml 整体文件 SHA-256 重算为 cb26d93bbc309689ba261dce2fadc5d8566c0f9c57d3f3d5b2f68d0dfa4a2cda，与 exact_file_bindings.verification_report_sha256 一致；v2 已明确区分报告内容摘要 af8c... 与完整文件摘要 cb26...。"
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "绑定报告 decision=PASSED，residual_uncertainties 为空。"
+      - "fresh_context=true、allowed_inputs_only=true、forbidden_context_observed=false，隔离声明完整。"
+      - "报告内部绑定的 ProblemSpec 与证明 ID、版本所对应摘要均与 AB-LATIN-B-002 一致。"
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "A(i,j)=k 与 T(i,j,k)=1 的互逆构造逐项对应函数性、行排列性和列排列性。"
+      - "固定 k 的切片是置换矩阵，跨 k 的逐格恰一条件等价于切片两两不交并覆盖网格。"
+      - "per(X)^n 的展开由有序置换 n 元组索引，目标单项式中每个 x_ij 的指数为 1 当且仅当切片逐格恰一，因此该系数恰计数固定标号拉丁方。"
+  - name: provenance_traceability
+    status: PASS
+    evidence:
+      - "RET-LATIN-004 定位到 Douglas S. Stones, The Many Formulae for the Number of Latin Rectangles, Theorem 5.1, DOI 10.37236/487；来源记录明确本结论为 k=n 特化。"
+      - "证明已从永久式定义、有限展开和显式双射自足推出结论，外部来源仅作一致性核验。"
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "核心结论仅使用有限集合、显式互逆映射和形式多项式展开，不依赖未提供的软件、数据或数值计算。"
+      - "验证报告中的 n=1,2,3,4 穷举只是旁证，不承担证明义务。"
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "范围明确为所有正整数 n；X 的 n^2 个元是彼此独立的交换不定元；切片按固定符号 k 有序标号并须逐格恰一覆盖。"
+      - "结论仅为精确等价模型和系数表示；包的 exclusions 以及证明、验证报告均明确排除 polynomial_time_algorithm、easy_closed_form 和 independent_slice_product。"
+      - "主计数问题继续标为 OPEN；没有把系数表示包装成高效算法、易计算闭式或一般闭式解。"
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "library_view_version=empty；本次没有可比较的现存知识条目或未解决冲突。"
+  - name: governance
+    status: PASS
+    evidence:
+      - "AB-LATIN-B-002 以 bundle_version=2 和 supersedes=AB-LATIN-B-001 显式保留旧包及 AD-LATIN-B-001 的隔离审计历史，没有静默覆盖。"
+      - "旧隔离项已闭合：缩写 ID 均改为工件完整稳定 ID，验证报告内容摘要与完整文件摘要分栏绑定，证明也由完整稳定 ID、版本及 exact-file SHA-256 唯一解析。"
+      - "未观察到隔离违规、来源争议、利益冲突或撤回关系断裂。"
+findings: []
+admission_manifest:
+  entry_type: THEOREM
+  canonical_title: "拉丁方的强轴线、置换切片与永久式系数等价表示"
+  scope_labels:
+    - "n>=1"
+    - labeled_latin_squares
+    - strong_line_3d_zero_one_arrays
+    - ordered_compatible_permutation_slices
+    - permanent_coefficient_representation
+  source_links:
+    - "https://doi.org/10.37236/487"
+  supersedes: []
+  review_status: CONFIRMED
+rationale: >-
+  AB-LATIN-B-002 已关闭 AD-LATIN-B-001 的全部绑定隔离项。ProblemSpec 的
+  声明范围摘要、证明的完整文件摘要、验证报告的声明范围内容摘要及验证报告
+  的完整文件摘要均经独立重算并与各自绑定一致；三个工件的完整稳定 ID 和版本
+  也相互一致。验证报告为 PASSED，隔离声明完整且无残余不确定性。数学内容
+  自足证明：固定标号拉丁方与强轴线三维 0-1 数组、按符号有序标号且逐格
+  恰一覆盖的置换矩阵切片族互相双射，并且
+  L_n=[prod_{i,j} x_ij]per(X)^n。该结论只是一项精确系数表示，不蕴含
+  多项式时间算法、易计算闭式、切片独立乘积或一般闭式解。旧包和旧
+  QUARANTINE 决策仍作为不可变审计记录保留；本 v2 包可进入 Knowledge Database。
+created_at: "2026-08-05T16:21:38+08:00"
+producer_role: scientific-reviewer
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:daf7b6cb51f2c4264619ec7880cb09554586d04aa5042dd9b1da6d34452e28ae"

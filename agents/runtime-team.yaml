@@ -1,0 +1,91 @@
+team_id: math-research-core
+version: 0.2.0
+coordination_protocol: agents/PROTOCOL.md
+role_registry: agents/registry.yaml
+artifact_contracts: agents/ARTIFACTS.md
+
+scheduler:
+  max_concurrent_seats: 4
+  reserved_coordinator_seats: 1
+  worker_seats: 3
+  on_slot_exhaustion: queued
+  queue_contract: QueueEntry
+  context_on_dequeue: fresh
+  priority_order:
+    - contract_unblock
+    - independent_verification
+    - review_revision
+    - adversarial_test
+    - exploration
+    - retrospective
+  record_all_transitions_in: RunManifest
+
+# 当前并发编制；seat 是运行资源，不是可混合的角色身份。
+seats:
+  - seat_id: coordinator
+    owner_role: research_mentor
+    activates:
+      - research_mentor
+    responsibilities:
+      - dispatch
+      - branch_selection
+      - contract_enforcement
+      - final_integration
+
+  - seat_id: exploration_team
+    activates:
+      - raw_idea_generator
+      - structural_expander
+      - knowledge_retriever
+      - adversarial_attacker
+    activation_mode: isolated_runs_only
+    memory_reset_between_roles: true
+
+  - seat_id: proof_team
+    activates:
+      - proof_planner
+      - proof_constructor
+    activation_mode: sequential_least_context
+    memory_reset_between_roles: true
+
+  - seat_id: audit_team
+    activates:
+      - problem_formalizer
+      - independent_verifier
+      - scientific_reviewer
+      - research_retrospector
+    activation_mode: isolated_runs_only
+    memory_reset_between_roles: true
+    ordering:
+      - problem_formalizer
+      - independent_verifier
+      - scientific_reviewer
+      - research_retrospector
+
+run_profiles:
+  demo:
+    exploration_candidate_limit_per_role: 3
+    report_detail: concise
+    retain_failed_branches: true
+  research:
+    exploration_candidate_limit_per_role: 5
+    report_detail: standard
+    retain_failed_branches: true
+  audit:
+    exploration_candidate_limit_per_role: null
+    report_detail: full
+    retain_failed_branches: true
+    require_content_hashes: true
+    require_admission_bundles: true
+
+invariants:
+  - one_active_role_identity_per_run
+  - no_cross_agent_private_memory
+  - exploration_outputs_meet_only_at_mentor
+  - verifier_receives_only_frozen_problem_and_final_proof
+  - knowledge_write_requires_verification_and_review
+  - every_handoff_has_parent_and_downstream_refs
+  - every_run_has_manifest_before_first_role
+  - one_admission_bundle_per_knowledge_unit
+  - retrospective_runs_after_terminal_decision
+  - retrospective_never_changes_knowledge_status

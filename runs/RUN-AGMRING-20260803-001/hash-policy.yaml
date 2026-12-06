@@ -1,0 +1,15 @@
+artifact_id: HASH-POLICY-AGMRING-001
+artifact_type: HashPolicy
+version: 1
+run_id: RUN-AGMRING-20260803-001
+rules:
+  problem_spec_semantic_hash:
+    value: "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+    basis: "Frozen semantic ProblemSpec payload, excluding transport metadata and the content_hash field; retained as the stable proposition binding."
+  problem_spec_file_hash:
+    value: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+    basis: "SHA-256 of the exact bytes of problem-spec.yaml."
+  final_proof_hash:
+    value: "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+    basis: "SHA-256 of the exact bytes of final-proof-B.md."
+policy: "Semantic proposition identity and byte-level file integrity are both recorded and must not be conflated."

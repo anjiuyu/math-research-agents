@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "id": "VR-AGMRING-D-001",
+  "version": 1,
+  "decision": "PASSED",
+  "problem_spec_id": "P-AGMRING-001",
+  "problem_spec_version": 1,
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "problem_spec_declared_hash": "sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a",
+  "proof_id": "FPA-AGMRING-D-001",
+  "proof_version": 1,
+  "proof_hash": "sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c",
+  "proof_hash_scope": "exact_file_bytes",
+  "isolation_attestation": {
+    "fresh_context": true,
+    "allowed_inputs_only": true,
+    "forbidden_context_observed": false,
+    "inputs_read": [
+      "problem-spec.yaml",
+      "knowledge/KU-AGMRING-B-GLOBAL-CONVERGENCE.yaml",
+      "knowledge/KU-AGMRING-C-LIMIT-MEAN.yaml",
+      "final-proof-D.md"
+    ],
+    "forbidden_inputs_not_read": [
+      "ProofPlan",
+      "mentor_decision",
+      "approved_evidence",
+      "prover_memory",
+      "prior_verification",
+      "prior_review"
+    ]
+  },
+  "checks": [
+    {
+      "name": "frozen_input_and_hash_binding",
+      "status": "PASS",
+      "evidence": [
+        "ProblemSpec P-AGMRING-001 version 1 is FROZEN.",
+        "The exact-byte SHA-256 of final-proof-D.md is 96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c.",
+        "The proof's problem_ref matches the declared content_hash inside the frozen ProblemSpec."
+      ]
+    },
+    {
+      "name": "statement_match_and_class_exhaustion",
+      "status": "PASS",
+      "evidence": [
+        "The conclusion addresses Task D's exact asymptotic rate and exception classification without changing the domain, map, iteration, projection norm, or boundary rules.",
+        "Because Delta is a subset of E, Delta, E minus Delta, and the complement of E are pairwise disjoint and exhaust the positive cone."
+      ]
+    },
+    {
+      "name": "coordinate_inverse_recurrence_and_projection_norm",
+      "status": "PASS",
+      "evidence": [
+        "Substitution of the stated inverse coordinates recovers a,b,c,d exactly.",
+        "Direct calculation gives u'=(u+v)/2, q'=(2s-H)/4, and v'=((s+q)v-(s-q)u)/H.",
+        "Direct expansion gives ||Px||_2^2=4q^2+2u^2+2v^2."
+      ]
+    },
+    {
+      "name": "preimages_and_finite_time_nonvanishing",
+      "status": "PASS",
+      "evidence": [
+        "From u'=v'=0, positivity of s and H forces u=v=0, proving F^{-1}(E)=E.",
+        "After reduction to E, q'=0 forces sqrt(s^2-q^2)=s and hence q=0, proving F^{-1}(Delta)=Delta.",
+        "Therefore an orbit outside E never enters E, and a nonconstant orbit never reaches Delta at a finite step; every finite denominator for nonconstant data is nonzero."
+      ]
+    },
+    {
+      "name": "global_convergence_dependency",
+      "status": "PASS",
+      "evidence": [
+        "KU-AGMRING-B-GLOBAL-CONVERGENCE applies to the identical positive domain and mapping and yields convergence to kappa times the all-ones vector with kappa>0.",
+        "KU-AGMRING-C-LIMIT-MEAN consistently identifies the same positive invariant limit mean."
+      ]
+    },
+    {
+      "name": "transverse_jacobian_and_conformality",
+      "status": "PASS",
+      "evidence": [
+        "At every positive diagonal point, D_w T has zero q row and z block B=(1/2)[[1,1],[-1,1]].",
+        "The eigenvalues are (1+i)/2 and (1-i)/2, while B^T B=(1/2)I, so every real direction has Euclidean multiplier 1/sqrt(2).",
+        "The complex phase rotates directions but cannot create a limiting norm oscillation because the limit block is conformal."
+      ]
+    },
+    {
+      "name": "uniform_taylor_estimates_with_varying_s",
+      "status": "PASS",
+      "evidence": [
+        "For a fixed orbit limit kappa>0, delta can be chosen so the full compact set |s-kappa|<=kappa/4 and ||w||<=delta remains strictly inside the positive cone.",
+        "On this compact set T and M have uniformly bounded required derivatives.",
+        "For every allowed s, T(s,0)=0 and D_wT(s,0)=A, so Taylor expansion in w has a uniform O(||w||^2) remainder despite varying s.",
+        "For every allowed s, M(s,0)=B exactly, so the mean-value bound is ||M-B||=O(rho) and needs no |s-kappa| term."
+      ]
+    },
+    {
+      "name": "choice_of_c_d_and_q_small_o_z",
+      "status": "PASS",
+      "evidence": [
+        "The interval 1/sqrt(2)<c<sqrt(1/sqrt(2)) is nonempty, and then c^2<d<1/sqrt(2) can be chosen.",
+        "The upper estimate rho_n<=rho_N c^(n-N), lower estimate ||z_n||>=||z_N|| d^(n-N), and |q_n|<=C rho_(n-1)^2 yield |q_n|/||z_n||<=C_*(c^2/d)^(n-N).",
+        "Because c^2/d<1, q_n=o(||z_n||); the one-step index shift is absorbed into the constant C_*."
+      ]
+    },
+    {
+      "name": "z_ratio_and_projection_ratio_replacement",
+      "status": "PASS",
+      "evidence": [
+        "For data outside E, z_n is nonzero and ||M_n-B|| tends to zero, so ||z_(n+1)||/||z_n|| tends to 1/sqrt(2).",
+        "Using q_n=o(||z_n||) in the exact projection identity at both n and n+1 replaces each projection norm by sqrt(2)||z_n||(1+o(1)), preserving the ratio limit."
+      ]
+    },
+    {
+      "name": "E_class_projection_norm_and_AGM_difference",
+      "status": "PASS",
+      "evidence": [
+        "For (X,Y,X,Y), the exact projection norm is |X-Y| and the restricted iteration is X'=A=(X+Y)/2, Y'=G=sqrt(XY).",
+        "The identity A-G=(X-Y)^2/[2(sqrt(X)+sqrt(Y))^2] gives the next-to-current projection ratio |X-Y|/[2(sqrt(X)+sqrt(Y))^2], which tends to zero as X,Y tend to kappa>0."
+      ]
+    },
+    {
+      "name": "constant_boundary_and_nonconstant_limit_existence",
+      "status": "PASS",
+      "evidence": [
+        "Constant data remain fixed with ratio 0/0 and are correctly kept undefined.",
+        "Every nonconstant class has a finite-step nonzero denominator and a convergent ratio: zero on E minus Delta and 1/sqrt(2) outside E.",
+        "No additional positive initial-data class remains."
+      ]
+    }
+  ],
+  "issues": [],
+  "residual_uncertainties": []
+}

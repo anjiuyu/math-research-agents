@@ -1,0 +1,12 @@
+id: AD-AGMRING-B-001
+version: 1
+bundle_id: AB-AGMRING-B-001
+decision: REVISE
+destination: RESEARCH_DATABASE
+content_hash: "sha256:3e9cead9e91692b90a5bdf97aa7d80c4a8e45025e4699bf4e3f21c339e04434a"
+findings:
+  - {id: R1, severity: BLOCKING, category: BINDING, finding: "verification report lacked an explicit version"}
+  - {id: R2, severity: BLOCKING, category: GOVERNANCE, finding: "A completion versus novelty status was not distinguished"}
+  - {id: R3, severity: MAJOR, category: REPRODUCIBILITY, finding: "hash basis was underspecified"}
+  - {id: R4, severity: MINOR, category: SCOPE, finding: "K must be shown as depending on the initial datum"}
+status: terminal_superseded_by_revised_bundle

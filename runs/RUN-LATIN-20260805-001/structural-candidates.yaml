@@ -1,0 +1,735 @@
+schema_version: "1.0"
+artifact_id: STRUCTSET-LATIN-20260805-001
+artifact_type: structural_candidate
+artifact_version: 1
+producer_role: structural_expander
+run_id: RUN-LATIN-20260805-001
+problem_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+run_status: COMPLETED
+candidate_count: 8
+created_at: "2026-08-05T16:05:00+08:00"
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:b00ede1f5ae4f493c61b78cb8f00d3699601533de94eb694883f3f3397e9b687"
+stop_reason: "已达到八个候选的预算上限，并覆盖等价重述、归约、群作用与明确高维推广；继续拆分只会重复现有证明义务。"
+
+research_envelopes:
+  - envelope_id: E-STRUCT-LATIN-001
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-001
+    artifact_version: 1
+    content_hash: "sha256:1d484125020565ee5fbe8ee009146dfb7def9ae8cd15ec24c96cbf44b9c20f8d"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-001
+      transformation: equivalence
+      original_form: "A:[n]x[n]->[n] 的每行、每列都是排列；计数为 L_n。"
+      candidate_statement: |-
+        对 A 定义 x_{ijk}=1 当且仅当 A(i,j)=k，否则 x_{ijk}=0。则 A 是 n 阶拉丁方，当且仅当三维 0-1 数组 X=(x_{ijk}) 的每条坐标轴平行线之和均为 1。等价地，其支撑集 S⊆[n]^3 有 n^2 个点，且到任一坐标平面 [n]^2 的投影都是双射。
+      changed_assumptions:
+        added:
+          - "引入指示变量 x_{ijk} 与支撑集 S。"
+        removed: []
+        modified: []
+      changed_goal: "把 L_n 改写为满足三组轴线和约束的三维 0-1 数组数量。"
+      relation_claim: "与原计数对象标号保持的一一对应；投影表述需同时保留 0-1 占位和 |S|=n^2。"
+      proof_obligations:
+        - "逐项核对单元格唯一符号、每行每符号一次、每列每符号一次分别对应三类轴线和为 1。"
+        - "证明 |S|=n^2 时满投影等价于投影双射，因而等价于每条对应轴线恰有一个点。"
+      known_risks:
+        - "若只要求二维轮廓覆盖而不固定离散 0-1 支撑与点数，投影条件可能不足。"
+      confidence: 0.94
+      research_value: 0.92
+      knowledge_status: candidate
+    claims:
+      - text: "拉丁方与三维线和为 1 的 0-1 数组存在标号保持双射。"
+        confidence: 0.94
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-001"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-002
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-002
+    artifact_version: 1
+    content_hash: "sha256:c1a1f1bd7d3675641b0a9f8a730ba87382b941561a26a3b7c9fe4e65e69f0462"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-002
+      transformation: equivalence
+      original_form: "用户直觉：选 n 个二维排列切片并改变上下顺序，拼成三维对象。"
+      candidate_statement: |-
+        固定符号 k 的切片 P_k=(x_{ijk})_{i,j} 必须是置换矩阵；这些切片能拼成拉丁方的充要条件不是“每片各自为置换矩阵”，而是额外满足逐格分拆条件 sum_{k=1}^n P_k=J_n。对 0-1 置换矩阵而言，这等价于 P_1,...,P_n 的支撑两两不交；切片次序只对应符号标号的置换。
+      changed_assumptions:
+        added:
+          - "切片支撑两两不交且覆盖全部 n^2 个网格位置，即 sum_k P_k=J_n。"
+        removed:
+          - "任取 n 个二维排列切片即可拼接。"
+        modified:
+          - "切片上下次序改释为符号重标号，而不是新的独立几何自由度。"
+      changed_goal: "计数满足 sum_k P_k=J_n 的有序置换矩阵 n 元组。"
+      relation_claim: "这是对切片拼接直觉的精确修正，并与拉丁方标号计数一一对应。"
+      proof_obligations:
+        - "证明每个 P_k 为置换矩阵恰表示符号 k 在每行、每列各出现一次。"
+        - "证明 sum_k P_k=J_n 恰表示每个单元格被唯一一个符号切片占据。"
+        - "核对切片重排与符号置换为同一作用，避免重复乘以额外 n!。"
+      known_risks:
+        - "若允许重复切片，则每片局部合法但全局会出现重叠与空位。"
+        - "把有序切片改成无序切片会改变计数约定。"
+      confidence: 0.97
+      research_value: 0.98
+      knowledge_status: candidate
+    claims:
+      - text: "切片拼接成立当且仅当 n 个置换矩阵逐格无重叠并覆盖 J_n；任意切片选择不充分。"
+        confidence: 0.97
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-003
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-003
+    artifact_version: 1
+    content_hash: "sha256:df3028f1005f9b0e83f720278f6e8b745720cdb8b87d25ba600ba490f9c356df"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-003
+      transformation: equivalence
+      original_form: "计数固定标号的 n 阶拉丁方。"
+      candidate_statement: |-
+        以行标号和列标号作为 K_{n,n} 的两个顶点部，把单元格 (i,j) 作为边，并用 A(i,j) 给边着色。拉丁条件等价于每种颜色形成一个完美匹配，且所有 n 种颜色分拆全部边。因此 L_n 等于 K_{n,n} 的有序一因子分解数，也等于其使用固定 n 个颜色的适当 n-边着色数。
+      changed_assumptions:
+        added:
+          - "引入固定标号的完全二部图 K_{n,n} 及固定颜色集 [n]。"
+        removed: []
+        modified: []
+      changed_goal: "计数 K_{n,n} 的有序一因子分解；若忽略因子次序，则对应数量为 L_n/n!。"
+      relation_claim: "在行、列、符号均固定标号时为精确双射；无序分解与原问题不等价但相差自由的符号排列因子 n!。"
+      proof_obligations:
+        - "证明顶点处每种颜色恰出现一次等价于行列的排列条件。"
+        - "证明符号重标号在所有拉丁方上自由作用，从而有序与无序分解相差 n!。"
+      known_risks:
+        - "文献中的一因子分解可能默认无序或按图同构计数，不能直接与 L_n 混用。"
+      confidence: 0.96
+      research_value: 0.91
+      knowledge_status: candidate
+    claims:
+      - text: "L_n 是固定标号 K_{n,n} 的有序一因子分解数。"
+        confidence: 0.96
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-001"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-004
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-004
+    artifact_version: 1
+    content_hash: "sha256:65a4048a980d150e23d94e01edf25db7a48a51f7bbfc7a83b92be7be65f550a6"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-004
+      transformation: reduction
+      original_form: "直接计数 n 阶拉丁方 L_n。"
+      candidate_statement: |-
+        令 X=(x_{ij}) 为 n×n 对易变量矩阵，per(X)=sum_{sigma in S_n} product_i x_{i,sigma(i)}。则候选系数公式为 L_n=[product_{i,j} x_{ij}] per(X)^n。幂的 n 个有序因子位置对应固定符号 1,...,n；目标单项式强制每个网格位置恰被一次选中。
+      changed_assumptions:
+        added:
+          - "在整数系数多项式环中引入 n^2 个对易变量与永久式。"
+        removed: []
+        modified: []
+      changed_goal: "把组合计数归约为 per(X)^n 中方形无平方单项式 product_{i,j}x_{ij} 的系数提取。"
+      relation_claim: "候选系数与有序置换矩阵分拆逐项对应，预期精确等于 L_n。"
+      proof_obligations:
+        - "展开 per(X)^n，并证明目标单项式的每个贡献恰对应一个有序的 n 个置换矩阵覆盖。"
+        - "核对相同永久式因子的交换性不会丢失顺序：多项式展开系数必须保留选择的重数。"
+      known_risks:
+        - "若改用无序多重集合解释展开项，会错误漏掉符号标号对应的排列重数。"
+      confidence: 0.93
+      research_value: 0.88
+      knowledge_status: candidate
+    claims:
+      - text: "L_n 可表示为 per(X)^n 的全变量一次项系数。"
+        confidence: 0.93
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#problem_layers.user_explicit_research_scope"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-005
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-005
+    artifact_version: 1
+    content_hash: "sha256:898cc3ad74386b7abaac995faf52c20d59971d38b0c96a35ef87daf40da1a7d7"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-005
+      transformation: reduction
+      original_form: "计数 K_{n,n} 的有序一因子分解。"
+      candidate_statement: |-
+        对具有同样大小二部顶点集的二部图 G，令 F(G) 为其边集的有序完美匹配分拆数，规定 F(空图)=1；若 G 非正则或两侧度数条件不容许完整分拆则 F(G)=0。对正度数正则图有精确递归 F(G)=sum_{M in PM(G)} F(G-M)，从而 L_n=F(K_{n,n})。每一步可由剩余图邻接矩阵的永久式枚举完美匹配。
+      changed_assumptions:
+        added:
+          - "把状态扩展为 K_{n,n} 的正则生成子图，并定义剩余图计数 F(G)。"
+        removed: []
+        modified: []
+      changed_goal: "通过删除首个完美匹配的状态递归或带记忆搜索计算 L_n。"
+      relation_claim: "这是从一因子分解等价模型得到的精确递归；不是只把每层永久式数值相乘，因为剩余图依赖先前选择。"
+      proof_obligations:
+        - "按有序分解的首个匹配分类，证明各分支不交且穷尽。"
+        - "说明 G-M 的正则度下降 1，并给出终止与零状态条件。"
+        - "核对任何简化为固定乘积的步骤是否错误忽略不同剩余图的非同构性。"
+      known_risks:
+        - "递归状态数可指数增长；它是精确算法结构而非高效闭式。"
+        - "直接连乘每一步可选匹配数通常不成立，因为该数依赖具体历史。"
+      confidence: 0.91
+      research_value: 0.86
+      knowledge_status: candidate
+    claims:
+      - text: "L_n 可由剩余二部图上的有序完美匹配分拆递归精确计算。"
+        confidence: 0.91
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#problem_layers.user_explicit_research_scope"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-006
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-006
+    artifact_version: 1
+    content_hash: "sha256:6ad7d1639c2bb697f7db6ff6b9273781580159ecead36c3076500fc78b623c35"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-006
+      transformation: reduction
+      original_form: "审计用户主张 L_n=n!(n-1)!R_n。"
+      candidate_statement: |-
+        每个固定标号拉丁方可唯一进行两步规范化：先唯一重标号符号，使第一行成为 1,...,n；再唯一置换第 2,...,n 行，使第一列成为 1,...,n。逆向地，每个约化拉丁方连同一个符号置换和一个固定第一行位置的其余行置换，唯一恢复一个拉丁方。因此候选关系为 L_n=n!(n-1)!R_n。
+      changed_assumptions:
+        added:
+          - "明确规范化使用符号置换与在第一步后固定首行的行置换。"
+        removed: []
+        modified:
+          - "把用户的存在性观察加强为唯一规范化与常纤维计数主张。"
+      changed_goal: "先计数约化拉丁方 R_n，再乘以常数纤维 n!(n-1)!。"
+      relation_claim: "若唯一性和逆构造成立，则这是固定标号总数与约化总数的精确关系。"
+      proof_obligations:
+        - "证明第一行确定唯一符号置换。"
+        - "证明符号规范化后第一列首项为 1，且其余行的唯一排列可规范化第一列。"
+        - "证明逆构造参数对不同且覆盖全部原拉丁方。"
+      known_risks:
+        - "若同时任意置换列并再乘因子，会重复计算；本规范化不需要额外列置换。"
+      confidence: 0.97
+      research_value: 0.95
+      knowledge_status: candidate
+    claims:
+      - text: "唯一两步规范化给出 L_n=n!(n-1)!R_n。"
+        confidence: 0.97
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#user_provided_claims_to_audit.UPC-LATIN-001"
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-002"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-007
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-007
+    artifact_version: 1
+    content_hash: "sha256:f603e8a94db29e22e22efdf13aeca2fbb60896589efe7fa4dab5398f3a640dc3"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-007
+      transformation: equivalence
+      original_form: "L_n 按固定行、列、符号标号计数，而非按同构或同位类计数。"
+      candidate_statement: |-
+        令 G=S_n(row)×S_n(column)×S_n(symbol) 作用于固定标号拉丁方集合。若 O 遍历同位类轨道，则 L_n=sum_O |G|/|Stab_G(A_O)|。因此按同位类的无权数量一般不能乘 (n!)^3 得到 L_n；只有在相关作用自由时才允许常数倍换算。若需要轨道数，应使用 Burnside 型固定点平均，而不是约化公式的常纤维因子。
+      changed_assumptions:
+        added:
+          - "明确采用独立行、列、符号置换的同位作用及稳定子。"
+        removed: []
+        modified:
+          - "把可能含混的无标号计数拆成带稳定子权重的轨道分解。"
+      changed_goal: "刻画固定标号总数与同位类计数之间的非恒定纤维关系。"
+      relation_claim: "轨道-稳定子公式给出精确加权分解；它与候选 006 的特殊唯一规范化截面不同，不能互换。"
+      proof_obligations:
+        - "证明 G 保持拉丁条件并应用轨道-稳定子定理。"
+        - "给出非平凡稳定子的明确小阶见证，排除全局自由作用。"
+        - "若实际计算轨道数，明确 Burnside 固定点条件与所用共轭类。"
+      known_risks:
+        - "同构、同位、主类等术语使用不同群作用；不先冻结群会导致错误换算。"
+      confidence: 0.94
+      research_value: 0.83
+      knowledge_status: candidate
+    claims:
+      - text: "完整行列符号群的轨道大小受稳定子影响，不能用统一 (n!)^3 因子从同位类数恢复 L_n。"
+        confidence: 0.94
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#ambiguities.A-LATIN-003"
+    visibility: mentor_only
+    status: proposed
+
+  - envelope_id: E-STRUCT-LATIN-008
+    run_id: RUN-LATIN-20260805-001
+    problem_id: P-LATIN-20260805-001
+    problem_version: 1
+    sender_role: structural_expander
+    recipient_role: research_mentor
+    stage: structural_exploration
+    artifact_type: structural_candidate
+    artifact_id: STRUCT-LATIN-008
+    artifact_version: 1
+    content_hash: "sha256:6d6dfb514d1b12bf095ff185c65f2f1cd43f7d0d24512e2f89f581911f9b8d51"
+    parent_envelope_ids: []
+    parent_artifact_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    decision_refs: []
+    payload:
+      artifact_type: structural_candidate
+      candidate_id: STRUCT-LATIN-008
+      transformation: generalize
+      original_form: "用户希望判断用低维切片拼成更高维对象的直觉。"
+      candidate_statement: |-
+        对 d>=2，定义标号 d 维置换为支撑集 S⊆[n]^d，使每条坐标轴平行线恰含一个点；它有 n^{d-1} 个点。d=2 是置换矩阵，d=3 与 n 阶拉丁方的指示数组等价。对最后坐标切片，d 维置换等价于 n 个有序的 (d-1) 维置换，其支撑两两不交并分拆整个 [n]^{d-1}。相应地，m 维拉丁超方函数 [n]^m->[n] 对应 d=m+1 的这种置换对象。
+      changed_assumptions:
+        added:
+          - "新增维数 d>=2，并明确每条坐标线恰有一个点的高维对象。"
+          - "高维切片必须两两不交并覆盖整个低维网格。"
+        removed: []
+        modified:
+          - "把未冻结的‘观察为完整平面’改成可检验的轴线唯一性或等价满投影条件。"
+      changed_goal: "推广为计数 d 维置换，并研究其由低一维置换的精确分拆递归；原 L_n 是 d=3 特例。"
+      relation_claim: "这是明确新对象后的真推广，不与原 L_n 对所有 d 等价；仅 d=3 截面恢复原拉丁方计数。"
+      proof_obligations:
+        - "证明固定最后坐标所得每片满足 (d-1) 维轴线唯一性。"
+        - "证明沿最后轴的唯一性等价于切片支撑两两不交且覆盖 [n]^{d-1}。"
+        - "明确标号计数与切片顺序的关系，并区分其他文献可能采用的 Latin hypercube 定义。"
+      known_risks:
+        - "高维拉丁方、d 维置换、正交数组等名称在不同约定下参数会平移或条件不同。"
+        - "仅要求每个切片局部合法仍不足；跨切片分拆条件不可删除。"
+      confidence: 0.91
+      research_value: 0.94
+      knowledge_status: candidate
+    claims:
+      - text: "高维轴线唯一对象可精确递归为两两不交且覆盖的低维置换切片；d=3 恢复拉丁方。"
+        confidence: 0.91
+        evidence_refs: []
+    provenance:
+      created_at: "2026-08-05T16:05:00+08:00"
+      source_refs:
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+        - "P-LATIN-20260805-001@1#ambiguities.A-LATIN-002"
+    visibility: mentor_only
+    status: proposed
+
+research_trail_entries:
+  - trail_id: TRAIL-STRUCT-LATIN-001
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:00+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: STRUCT-LATIN-001
+    prompting_question: "三维方块直觉能否被定义为与拉丁方严格等价的对象？"
+    proposal: "使用三维 0-1 指示数组，并把三类拉丁约束改写为全部坐标轴线和为 1。"
+    public_rationale:
+      summary: "题面同时给出二维网格、符号与三维投影视角；指示化能保留三种标号并形成可核对双射。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-001"
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+    material_tests:
+      - test: "分别固定 (i,j)、(i,k)、(j,k)，核对三类线和条件。"
+        outcome: supports
+        evidence_refs: []
+      - test: "检查 n^2 点和满坐标投影是否强制每个投影纤维大小为 1。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "在离散 0-1 支撑与固定点数下，满投影可升级为双射投影。"
+      - "只谈轮廓、不固定对象与点数的版本不能判为等价。"
+    disposition: advanced
+    disposition_reason: "等价标准、对象类型与证明义务均明确，并直接纠正投影视角的歧义。"
+    negative_result_value: "排除了把连续视觉轮廓直接当作拉丁条件的无约束版本。"
+    next_step:
+      proposal: "沿符号坐标切片，提取可执行的拼接充要条件。"
+      trigger_refs:
+        - STRUCT-LATIN-001
+    downstream_effects:
+      - "为 STRUCT-LATIN-002 与 STRUCT-LATIN-008 提供统一指示模型。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-002
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:01+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-001
+    candidate_ref: STRUCT-LATIN-002
+    prompting_question: "n 个二维排列切片何时能拼成拉丁方，切片重排是否产生额外自由度？"
+    proposal: "把拼接条件规范化为置换矩阵有序元组满足 sum_k P_k=J_n。"
+    public_rationale:
+      summary: "每片局部合法只控制每个符号的行列出现次数；全局还必须控制每个网格单元唯一占用。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+        - STRUCT-LATIN-001
+    material_tests:
+      - test: "令 n>1 的全部切片都取同一置换矩阵，检查局部与全局条件。"
+        outcome: refutes
+        evidence_refs: []
+      - test: "在切片两两不交时，用总支撑大小 n*n 推出覆盖全部网格。"
+        outcome: supports
+        evidence_refs: []
+      - test: "交换两个切片标签，核对其作用仅是交换对应符号。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "重复切片提供了‘任意选择 n 个排列切片’不充分的直接机制。"
+      - "两两不交与覆盖结合后给出精确充要条件。"
+    disposition: advanced
+    disposition_reason: "修正后的候选既保留用户拼接直觉，又明确删除了错误的独立切片假设。"
+    negative_result_value: "反例机制确定跨切片相容性是不可省略的条件。"
+    next_step:
+      proposal: "把互不相交的置换矩阵解释为 K_{n,n} 的一因子分解。"
+      trigger_refs:
+        - STRUCT-LATIN-002
+    downstream_effects:
+      - "明确导师不得为切片排序再额外乘一个独立 n!。"
+      - "触发 STRUCT-LATIN-003。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-003
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:02+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-002
+    candidate_ref: STRUCT-LATIN-003
+    prompting_question: "置换矩阵分拆是否具有标准图论等价模型？"
+    proposal: "把单元格视为 K_{n,n} 的边，把符号类视为有序完美匹配。"
+    public_rationale:
+      summary: "置换矩阵与完全二部图完美匹配按定义对应，逐格覆盖对应边集分解。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-001"
+        - STRUCT-LATIN-002
+    material_tests:
+      - test: "在每个行顶点和列顶点处核对每种颜色的入射边数。"
+        outcome: supports
+        evidence_refs: []
+      - test: "比较有序与无序因子分解的符号重标号纤维。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "固定符号标号精确对应有序一因子分解。"
+      - "无序版本与 L_n 非同一计数对象。"
+    disposition: advanced
+    disposition_reason: "该等价模型把切片相容性转化为标准的边分解约束，并可承接递归。"
+    negative_result_value: "术语中的‘一因子分解’若未注明有序性，会产生 n! 的计数偏差。"
+    next_step:
+      proposal: "从匹配枚举导出系数公式与剩余图递归。"
+      trigger_refs:
+        - STRUCT-LATIN-003
+    downstream_effects:
+      - "触发 STRUCT-LATIN-004 与 STRUCT-LATIN-005。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-004
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:03+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-003
+    candidate_ref: STRUCT-LATIN-004
+    prompting_question: "有序完美匹配覆盖能否写成一个精确系数公式？"
+    proposal: "提取 per(X)^n 中 product_{i,j}x_{ij} 的系数。"
+    public_rationale:
+      summary: "永久式的单项式逐一编码完美匹配，目标全变量一次项同时编码无重叠与全覆盖。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#problem_layers.user_explicit_research_scope"
+        - STRUCT-LATIN-003
+    material_tests:
+      - test: "核对每个展开选择是否保留 n 个因子位置的有序性。"
+        outcome: supports
+        evidence_refs: []
+      - test: "检查任何重叠边都会产生某变量次数大于 1，因而不能贡献目标单项式。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "系数天然保留符号标号，并排除重复占用。"
+    disposition: advanced
+    disposition_reason: "公式是有限、精确且直接可核查的代数归约。"
+    negative_result_value: "若把相同因子的乘方误作无序选择，会漏计展开系数中的顺序重数。"
+    next_step:
+      proposal: "把首个永久式单项式选择显式化为剩余图递归。"
+      trigger_refs:
+        - STRUCT-LATIN-004
+    downstream_effects:
+      - "向导师提供系数公式候选及其顺序风险。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-005
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:04+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-003
+      - TRAIL-STRUCT-LATIN-004
+    candidate_ref: STRUCT-LATIN-005
+    prompting_question: "能否把一因子分解转化为有明确终止条件的精确算法？"
+    proposal: "按首个完美匹配分类，对剩余正则二部图递归。"
+    public_rationale:
+      summary: "有序分解存在唯一首项；删除首项后结构闭合于低一度正则二部图。"
+      basis_refs:
+        - STRUCT-LATIN-003
+        - STRUCT-LATIN-004
+    material_tests:
+      - test: "检查按首匹配分类的分支是否互斥且完备。"
+        outcome: supports
+        evidence_refs: []
+      - test: "比较不同首匹配后剩余图的匹配数是否可被统一常数替代。"
+        outcome: weakens
+        evidence_refs: []
+    evidence_gained:
+      - "递归精确，但一般不能压成只依赖剩余度数的简单乘积。"
+    disposition: advanced
+    disposition_reason: "候选给出可靠算法骨架，同时公开保留计算复杂度风险。"
+    negative_result_value: "否定了无条件连乘各层永久式数目的简化。"
+    next_step:
+      proposal: null
+      trigger_refs: []
+    downstream_effects:
+      - "向导师提供可实施但可能高成本的精确递归分支。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-006
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:05+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids: []
+    candidate_ref: STRUCT-LATIN-006
+    prompting_question: "用户提出的约化关系是否有常纤维且是否重复计算列置换？"
+    proposal: "用唯一符号规范化和固定首行后的唯一其余行规范化建立常纤维。"
+    public_rationale:
+      summary: "第一行是排列，符号重标号唯一；规范化后第一列也是以 1 开头的排列，剩余行重排唯一。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#user_provided_claims_to_audit.UPC-LATIN-001"
+        - "P-LATIN-20260805-001@1#definitions.DEF-LATIN-002"
+    material_tests:
+      - test: "正向执行两步规范化并检查第一步后左上角必为 1。"
+        outcome: supports
+        evidence_refs: []
+      - test: "逆向记录任意符号置换与固定首行位置的其余行置换，检查参数唯一性。"
+        outcome: supports
+        evidence_refs: []
+      - test: "尝试加入独立列置换因子，检查是否与符号规范化产生重复。"
+        outcome: refutes
+        evidence_refs: []
+    evidence_gained:
+      - "规范化候选支持 n!(n-1)! 的常纤维。"
+      - "额外乘列置换因子会破坏唯一参数化。"
+    disposition: advanced
+    disposition_reason: "用户主张被加强为可独立验证的唯一规范化陈述。"
+    negative_result_value: "排除了把全部 S_n^3 作用大小直接作为约化纤维。"
+    next_step:
+      proposal: "区分约化截面与完整同位群轨道。"
+      trigger_refs:
+        - STRUCT-LATIN-006
+    downstream_effects:
+      - "触发 STRUCT-LATIN-007，并为主计数提供直接约化。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-007
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:06+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-006
+    candidate_ref: STRUCT-LATIN-007
+    prompting_question: "固定标号计数能否通过完整行列符号群的轨道数乘统一因子恢复？"
+    proposal: "使用轨道-稳定子加权和，并把无权轨道数另交 Burnside 处理。"
+    public_rationale:
+      summary: "完整同位群可能存在非平凡稳定子，而约化公式来自不同的唯一规范化参数化。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#ambiguities.A-LATIN-003"
+        - STRUCT-LATIN-006
+    material_tests:
+      - test: "对 n=2 的唯一拉丁方检查行交换配合符号交换是否稳定该方。"
+        outcome: supports
+        evidence_refs: []
+      - test: "应用轨道-稳定子公式检查每个轨道的贡献。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "存在非平凡稳定子的低阶机制，故完整群作用并不自由。"
+      - "L_n 是轨道大小之和，而非轨道数乘统一群大小。"
+    disposition: advanced
+    disposition_reason: "该候选防止混淆固定标号、约化与同位类三种不同计数。"
+    negative_result_value: "否定了 L_n=(n!)^3×同位类数的一般换算。"
+    next_step:
+      proposal: null
+      trigger_refs: []
+    downstream_effects:
+      - "要求任何无标号结果在使用前声明群与稳定子权重。"
+    visibility: research_state
+    status: COMPLETED
+
+  - trail_id: TRAIL-STRUCT-LATIN-008
+    run_id: RUN-LATIN-20260805-001
+    timestamp: "2026-08-05T16:05:07+08:00"
+    role_id: structural_expander
+    stage: structural_exploration
+    input_refs:
+      - "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    parent_trail_ids:
+      - TRAIL-STRUCT-LATIN-001
+      - TRAIL-STRUCT-LATIN-002
+    candidate_ref: STRUCT-LATIN-008
+    prompting_question: "如何把低维切片拼接推广为量词和条件都明确的高维对象？"
+    proposal: "定义 d 维置换的轴线唯一性，并以有序、互不相交且覆盖的 (d-1) 维切片递归。"
+    public_rationale:
+      summary: "轴线唯一性在 d=2 给出置换矩阵、d=3 给出拉丁方指示数组，并且对坐标切片闭合。"
+      basis_refs:
+        - "P-LATIN-20260805-001@1#nonbinding_starting_material.INT-LATIN-002"
+        - "P-LATIN-20260805-001@1#ambiguities.A-LATIN-002"
+        - STRUCT-LATIN-001
+        - STRUCT-LATIN-002
+    material_tests:
+      - test: "固定最后坐标后，检查其余每类轴线条件是否保留。"
+        outcome: supports
+        evidence_refs: []
+      - test: "检查跨切片的最后轴条件是否等价于支撑的两两不交与全覆盖。"
+        outcome: supports
+        evidence_refs: []
+      - test: "比较 d=3 特例与原 A:[n]x[n]->[n] 的指示数组。"
+        outcome: supports
+        evidence_refs: []
+    evidence_gained:
+      - "用户的递归拼接直觉在加入跨切片分拆条件后成为精确高维结构。"
+      - "高维对象是推广而非与 L_n 对所有维数等价。"
+    disposition: advanced
+    disposition_reason: "对象、量词、切片条件、d=3 特化及命名风险均已明确。"
+    negative_result_value: "排除了仅凭切片局部合法或视觉投影满覆盖就断言高维合法的版本。"
+    next_step:
+      proposal: null
+      trigger_refs: []
+    downstream_effects:
+      - "为后续冻结独立高维子问题提供可直接采用的定义与边界。"
+    visibility: research_state
+    status: COMPLETED

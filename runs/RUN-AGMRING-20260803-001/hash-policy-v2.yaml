@@ -1,0 +1,14 @@
+artifact_id: HASH-POLICY-AGMRING-002
+artifact_type: HashPolicy
+version: 2
+run_id: RUN-AGMRING-20260803-001
+supersedes: HASH-POLICY-AGMRING-001
+algorithm: SHA-256
+binding_rule: "All admission integrity bindings use SHA-256 of the exact bytes of the named immutable payload file."
+serialization_rule: "No parsing, key sorting, Unicode normalization, newline normalization, field exclusion, or reserialization is performed."
+self_reference_rule: "A hashed payload file contains no field claiming its own byte hash; the hash is stored only in the external AdmissionBundle ArtifactRef."
+problem_identity_rule: "P-AGMRING-001@1 is the frozen semantic identity. Its integrity binding for admission is the exact-byte hash of problem-spec.yaml; the legacy semantic content_hash remains historical metadata and is not used as a reproducibility claim."
+files:
+  problem-spec.yaml: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+  final-proof-B.md: "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+status: active

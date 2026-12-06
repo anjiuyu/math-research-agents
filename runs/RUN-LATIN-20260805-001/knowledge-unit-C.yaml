@@ -1,0 +1,8 @@
+knowledge_unit_id: KU-LATIN-C-BOUNDS-ASYMPTOTIC
+status: CONFIRMED
+admission_decision_ref: AD-LATIN-C-002
+statement: "The classical permanent bounds imply log L_n=n^2 log n-2n^2+o(n^2), equivalently L_n=(n/e^2+o(n))^(n^2) on the logarithmic-main-order scale."
+proof_ref: FPA-LATIN-C-001
+verification_ref: VR-LATIN-C-001
+scope: bounds_and_logarithmic_asymptotic
+main_problem_status: OPEN

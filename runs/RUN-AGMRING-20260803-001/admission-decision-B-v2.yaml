@@ -1,0 +1,10 @@
+id: AD-AGMRING-B-002
+version: 2
+bundle_id: AB-AGMRING-B-002
+decision: QUARANTINE
+destination: RESEARCH_DATABASE
+content_hash: "sha256:135bd9c8a8c32db0410533c6a12397a2807657aa5e5af490be911a1422647b17"
+findings:
+  - {id: R1, severity: BLOCKING, category: BINDING, finding: "The persisted abbreviated VR did not reproduce the verifier's full-report canonical digest."}
+  - {id: R2, severity: BLOCKING, category: REPRODUCIBILITY, finding: "The legacy semantic ProblemSpec hash rule was not executable."}
+status: terminal_superseded_by_revised_bundle

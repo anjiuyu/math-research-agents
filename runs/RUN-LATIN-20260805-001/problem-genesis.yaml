@@ -1,0 +1,48 @@
+schema_version: "1.0"
+genesis_id: PG-LATIN-20260805-001
+artifact_type: ProblemGenesis
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+status: FROZEN_FOR_FORMALIZATION
+entries:
+  - revision_id: PGR-LATIN-20260805-001
+    timestamp: null
+    actor_type: user
+    action: original_statement
+    content_ref: "runs/RUN-LATIN-20260805-001/problem-original.md#sha256:d8c443027aed313c09cf75b266880d01e2eaa76e5a4ad7debffed5335d88fdd1"
+    parent_revision_ids: []
+    provenance_class: USER_ORIGIN
+    content_summary:
+      primary_request: "研究任意给定正整数阶 n 的 n 阶拉丁方总数；不要求必须得到最终闭式答案，可以进行探索。"
+      user_provided_starting_material:
+        - "二维排列与观察方向的直觉。"
+        - "用二维切片拼接三维对象、并尝试向高维推广的直觉。"
+        - "将问题改写为 n×n 网格填入 n 个符号，每行每列各符号恰出现一次。"
+        - "用户提出 L_n = n!(n-1)! R_n，其中 R_n 表示约化拉丁方数。"
+      user_acknowledgement: "用户已知拉丁方计数通常没有已知的一般闭式，但该陈述不作为已确认的文献结论。"
+      explicitly_authorized_scope:
+        - "核对和修正用户直觉，但不把直觉作为必须采用的证明路线。"
+        - "调查精确值、等价模型、系数公式、递推或算法、上下界、渐近结果及高维推广。"
+        - "一般闭式不可得时，可提交可靠的部分结果、开放边界和后续路线。"
+      explicit_evidence_constraints:
+        - "没有充分文献证据时，不得声称不存在公式或问题从未被研究。"
+    change_set:
+      added: []
+      removed: []
+      clarified: []
+      reordered: []
+    public_rationale: null
+    acceptance:
+      status: not_required
+      evidence_ref: "runs/RUN-LATIN-20260805-001/problem-original.md#sha256:d8c443027aed313c09cf75b266880d01e2eaa76e5a4ad7debffed5335d88fdd1"
+selected_revision_id: PGR-LATIN-20260805-001
+selected_content_ref: "runs/RUN-LATIN-20260805-001/problem-original.md#sha256:d8c443027aed313c09cf75b266880d01e2eaa76e5a4ad7debffed5335d88fdd1"
+selection_basis: "唯一可用的形成期工件是用户原始研究请求；其中的研究授权边界属于同一用户输入。"
+unresolved_provenance_gaps:
+  - gap_id: PGAP-LATIN-001
+    description: "形成期历史以汇总后的用户原始研究工件开始；更早逐轮对话、各直觉的原始消息标识及时间戳不可用。"
+    impact: "不影响选择该用户版本，但不得把其中任何扩写归因于助手或多 Agent 系统。"
+producer_role: proposition-formalizer
+created_at: "2026-08-05T15:24:44+08:00"
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:20d7929609e602a1c612fe23155905b5c8b284588562cf31281463a1a5d2b02f"

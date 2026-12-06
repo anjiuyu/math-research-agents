@@ -1,0 +1,34 @@
+artifact_id: AE-AGMRING-C-001
+artifact_type: ApprovedEvidenceSet
+version: 1
+run_id: RUN-AGMRING-20260803-001
+parent_decision_ref: D-AGMRING-001
+problem_ref: P-AGMRING-001:C
+required_upstream_knowledge:
+  - KU-AGMRING-B-GLOBAL-CONVERGENCE
+approved_branches:
+  - branch_id: C-INVARIANT-BOUNDS
+    refs: [STRUCT-AGMRING-004, ATK-AGMRING-003, RET-AGMRING-002]
+    claims_for_planning:
+      - "K is defined by the confirmed common limit and satisfies K after F equals K."
+      - "The product and sum Lyapunov laws suggest G0<=K<=A0, with constant-only endpoint equality."
+      - "K should inherit positive homogeneity, coordinate order monotonicity, continuity, and strict internality."
+  - branch_id: C-CONCAVITY-REPRESENTATIONS
+    refs: [IDEA-AGMRING-RAW-003, STRUCT-AGMRING-004]
+    claims_for_planning:
+      - "Coordinatewise concavity and isotonicity of F suggest concavity of every iterate coordinate and of K."
+      - "Telescoping S and log Q suggest arithmetic-dissipation and log-geometric-dissipation series for K."
+      - "Iterated G_n and A_n give nested computable bounds converging to K."
+  - branch_id: C-PARTIAL-SYMMETRY
+    refs: [ATK-AGMRING-004, ATK-AGMRING-005]
+    claims_for_planning:
+      - "K is invariant under the half-turn R2(a,b,c,d)=(c,d,a,b)."
+      - "Full permutation symmetry is false; a one-step rotation counterexample must be proved by exact bounds."
+approved_exact_counterexample_candidate:
+  x: [1, 1, 2, 2]
+  rotated_x: [1, 2, 2, 1]
+  method: "Prove K(x)<=A(F^2x)<1.45<1.46<G(F^2 rotated_x)<=K(rotated_x) using rational fourth-root and square-root bounds."
+paused_or_open:
+  - "No finite elementary closed form, integral representation, or variational characterization has been established."
+  - "Do not infer novelty from the lack of an exact-match retrieval result."
+status: APPROVED_FOR_PLANNING

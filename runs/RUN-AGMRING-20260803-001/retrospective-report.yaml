@@ -1,0 +1,1219 @@
+schema_version: "1.0"
+report_id: RR-AGMRING-001
+artifact_type: RetrospectiveReport
+run_id: RUN-AGMRING-20260803-001
+producer_role: research_retrospector
+terminal_status: completed
+authority_scope:
+  statement: "本报告属于 ProcessState，只恢复已提交工件之间的过程因果链；不重新证明、不修订或推翻 VerificationReport、AdmissionDecision 与 KnowledgeState。"
+  evidence_label: artifact_fact
+  evidence_refs: [agents/PROTOCOL.md, agents/ARTIFACTS.md, agents/reflection/retrospective-agent.md]
+outcome_summary:
+  statement: "运行完成 A 文献状态核验，并使 B 全局收敛、C 极限均值、D 分层精确速率、E 偶数环推广四个独立知识单元分别经 PASSED 验证、ACCEPT 审稿后进入知识库；A 的新颖性仍为 NEEDS_EVIDENCE。"
+  evidence_label: artifact_fact
+  evidence_refs:
+    - LIT-AGMRING-A-001
+    - AD-AGMRING-B-003
+    - AD-AGMRING-C-001
+    - AD-AGMRING-D-001
+    - AD-AGMRING-E-001
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - KU-AGMRING-C-LIMIT-MEAN
+    - KU-AGMRING-D-EXACT-RATE
+    - KU-AGMRING-E-EVEN-CYCLES
+  terminal_artifact_count: 8
+  confirmed_knowledge_unit_count: 4
+
+proof_narrative:
+  theorem_refs:
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - KU-AGMRING-C-LIMIT-MEAN
+    - KU-AGMRING-D-EXACT-RATE
+    - KU-AGMRING-E-EVEN-CYCLES
+  tracks:
+    - track_id: A
+      title: "文献与新颖性"
+      proof_backbone:
+        - statement: "检索工件把 Pasteczka 2023 的 extended-means 图定理判为可直接适用的一般理论，并逐项匹配连续严格均值、强连通依赖图和自环非周期性。"
+          evidence_label: artifact_fact
+          evidence_refs: [RET-AGMRING-002, literature-report.md, LIT-AGMRING-A-001]
+        - statement: "本轮未定位精确坐标映射、精确欧氏速率分类或偶数环 cos(pi/N) 分类的公开精确匹配；该缺失不能升级为新颖性证明。"
+          evidence_label: artifact_fact
+          evidence_refs: [RET-AGMRING-001, RET-AGMRING-010, literature-report.md]
+      outcome:
+        statement: "文献任务的执行状态为 COMPLETED，但新颖性状态为 NEEDS_EVIDENCE；该区分只满足了 B 的顺序依赖，没有确认新颖性。"
+        evidence_label: artifact_fact
+        evidence_refs: [LIT-AGMRING-A-001, AB-AGMRING-B-003, AD-AGMRING-B-003]
+    - track_id: B
+      title: "四变量全局收敛"
+      proof_backbone:
+        - statement: "正域在初始最小值与最大值形成的紧盒内前向不变。"
+          evidence_label: artifact_fact
+          evidence_refs: [PT-AGMRING-B-002, FPA-AGMRING-B-001]
+        - statement: "总和 S 单调不增、乘积 Q 单调不减；两种一步等号集合的交集恰为正对角线。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-B-001]
+        - statement: "任意 omega 极限点同时保持 S、Q 的极限值，故只能是由 S_infinity 唯一确定的对角点；唯一聚点与紧性给出整轨道收敛，并排除非对角有限周期轨道。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-B-001, VR-AGMRING-B-003]
+        - statement: "Pasteczka 2023 一般定理作为独立交叉核验，提供唯一连续严格不变均值和紧集一致收敛，但不提供闭式或精确速率。"
+          evidence_label: artifact_fact
+          evidence_refs: [RET-AGMRING-002, FPA-AGMRING-B-001, VR-AGMRING-B-003]
+      verification_findings:
+        - statement: "v3 验证逐项通过命题匹配、紧致正不变性、S/Q 恒等式、omega 极限逻辑、周期边界、外部定理适用性与精确字节绑定。"
+          evidence_label: artifact_fact
+          evidence_refs: [VR-AGMRING-B-003]
+      admission_outcome:
+        statement: "AB-AGMRING-B-003 经九项门禁全部通过后被 ACCEPT，并存为 KU-AGMRING-B-GLOBAL-CONVERGENCE。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-B-003, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    - track_id: C
+      title: "极限均值 K"
+      proof_backbone:
+        - statement: "以 B 的共同极限定义 K，并由轨道移位得到 F-不变性；算术耗散与对数—几何耗散给出 G<=K<=A、嵌套界和常值唯一端点等号。"
+          evidence_label: artifact_fact
+          evidence_refs: [PT-AGMRING-C-002, FPA-AGMRING-C-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+        - statement: "局部紧集上的上下夹逼差单调趋零，给出一致夹逼与连续性；正齐次、三步严格影响传播和坐标保序给出严格坐标单调。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-C-001]
+        - statement: "K 对半周旋转不变；精确有理比较构造的一格旋转反例排除完全循环对称。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-C-001, VR-AGMRING-C-001]
+        - statement: "坐标映射的凹性经复合与极限传递到 K，精确中点见证表明 K 非凸；两条有限望远镜公式在取极限后给出收敛的算术与对数—几何耗散级数。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-C-001, VR-AGMRING-C-001]
+      verification_findings:
+        - statement: "验证者独立通过耗散等号、紧集一致夹逼、F^3 严格传播、旋转反例、凹性/非凸性及两条望远镜级数检查，且保留闭式、积分、变分和新颖性边界。"
+          evidence_label: artifact_fact
+          evidence_refs: [VR-AGMRING-C-001]
+      admission_outcome:
+        statement: "C 包被 ACCEPT 并存为 KU-AGMRING-C-LIMIT-MEAN；有限初等闭式、积分表示、变分刻画与新颖性不在确认范围。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-C-001, KU-AGMRING-C-LIMIT-MEAN]
+    - track_id: D
+      title: "速率反例与分层分类"
+      proof_backbone:
+        - statement: "在 (s,q,u,v) 坐标中建立精确递推及 ||Px||_2^2=4q^2+2u^2+2v^2，并证明 E={a=c,b=d} 与对角线的精确原像不变性，排除非恒定轨道有限命中对角线。"
+          evidence_label: artifact_fact
+          evidence_refs: [PT-AGMRING-D-001, FPA-AGMRING-D-001]
+        - statement: "正初值分为对角线、E 去掉对角线、E 外三类；(1,4,1,4) 位于非恒定 E 类，沿经典 AGM 子系统的投影误差比趋于 0，严格反驳所有非恒定初值统一趋于 1/sqrt(2) 的猜想。"
+          evidence_label: artifact_fact
+          evidence_refs: [ATK-AGMRING-006, FPA-AGMRING-D-001]
+        - statement: "E 外轨道借助 B/C 的正对角收敛进入局部邻域；横向 z 块趋于共形矩阵 B=(1/2)[[1,1],[-1,1]]，q 模为二阶小量，遂得到欧氏投影比趋于 1/sqrt(2)。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+        - statement: "常值类为未定义 0/0；E 内非恒定类极限 0；E 外类极限 1/sqrt(2)，三类穷尽且所有非恒定分母在有限步非零。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-D-001, VR-AGMRING-D-001]
+      verification_findings:
+        - statement: "验证者通过精确坐标、原像、统一 Taylor 估计、奇异值扰动、q=o(z)、AGM 误差和边界分类检查，无残余不确定性。"
+          evidence_label: artifact_fact
+          evidence_refs: [VR-AGMRING-D-001]
+      admission_outcome:
+        statement: "D 的修正分层定理被 ACCEPT 并存为 KU-AGMRING-D-EXACT-RATE；确认范围不含文献新颖性。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-D-001, KU-AGMRING-D-EXACT-RATE]
+    - track_id: E
+      title: "偶数环推广"
+      proof_backbone:
+        - statement: "在冻结的前向交替 A/G 约定下，奇偶边分别构成完美匹配，给出 S 与 Q 的耗散恒等式；等号集合交集为对角线，从紧陷阱与 omega 极限唯一性得到每个偶数 N 的正共识和周期轨道分类。"
+          evidence_label: artifact_fact
+          evidence_refs: [PT-AGMRING-E-001, FPA-AGMRING-E-001]
+        - statement: "以共识定义 K_N，得到 G_N<=K_N<=A_N、常值唯一端点等号、嵌套界、连续/齐次/严格坐标递增、凹而非凸、偶数步旋转不变和两条耗散级数。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-E-001]
+        - statement: "对角 Jacobian 为 W_N=(I+S)/2；离散 Fourier 谱给平均零子空间范数 r_N=cos(pi/N)，非线性论证只给逐轨道最终上因子 r_N+epsilon。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-E-001, VR-AGMRING-E-001]
+        - statement: "交替二值子空间是误差比趋于 0 的 AGM 子系统，兼容偶周期坐标子空间继承较小偶数环动力学；N>4 的完整逐轨道精确比值分类保持 OPEN。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-E-001, KU-AGMRING-D-EXACT-RATE]
+        - statement: "同一前向图上的任意 A/G 标签可在已核验一般定理下得共识；全局反向与前向置换共轭；任意局部方向只有在依赖图强连通/遍历时才有条件化共识，不能扩张到可约图。"
+          evidence_label: artifact_fact
+          evidence_refs: [FPA-AGMRING-E-001, RET-AGMRING-002]
+      verification_findings:
+        - statement: "验证者通过十五项义务、精确字节绑定、S/Q 与 Fourier 检查、N=2/N=4 边界、子系统、标签与方向条件，并确认所有计算性检查只作旁证。"
+          evidence_label: artifact_fact
+          evidence_refs: [VR-AGMRING-E-001]
+      admission_outcome:
+        statement: "E 包被 ACCEPT 并存为 KU-AGMRING-E-EVEN-CYCLES；N>4 精确逐轨道分类、K_N 闭式及新颖性明确排除在确认范围外。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-E-001, KU-AGMRING-E-EVEN-CYCLES]
+  critical_dependencies:
+    - statement: "C 以已确认 B 收敛单元定义并研究 K。"
+      evidence_label: artifact_fact
+      evidence_refs: [EV-AGM-0023, EV-AGM-0024, PT-AGMRING-C-002]
+    - statement: "D 以已确认 B 的全局收敛和 C 的正不变极限均值，把全局轨道接入局部横向分析。"
+      evidence_label: artifact_fact
+      evidence_refs: [EV-AGM-0029, EV-AGM-0030, PT-AGMRING-D-001]
+    - statement: "E 复用 B/C/D 的已确认结论处理 N=4 一致性和较小偶环子空间，但其任意偶数 N 的共识主干由独立 S/Q 论证完成。"
+      evidence_label: retrospective_inference
+      evidence_refs: [EV-AGM-0037, EV-AGM-0038, PT-AGMRING-E-001, FPA-AGMRING-E-001]
+
+timeline:
+  - timeline_id: TL-001
+    event_refs: [EV-AGM-0001, EV-AGM-0002, EV-AGM-0003]
+    stage: intake_and_formalization
+    roles: [research_mentor, problem_formalizer]
+    input_refs: [USER-AGMRING-001]
+    output_refs: [RUN-AGMRING-20260803-001, P-AGMRING-001]
+    consequence: "首次 formalizer 运行中断后，以新上下文和更小输出契约重试，冻结 ProblemSpec 并打开探索门禁。"
+    evidence_label: execution_fact
+  - timeline_id: TL-002
+    event_refs: [EV-AGM-0004, EV-AGM-0005, EV-AGM-0006, EV-AGM-0007]
+    stage: isolated_parallel_exploration
+    roles: [raw_idea_generator, structural_expander, knowledge_retriever, adversarial_attacker]
+    input_refs: [P-AGMRING-001]
+    output_refs:
+      - IDEA-AGMRING-RAW-001
+      - IDEA-AGMRING-RAW-002
+      - IDEA-AGMRING-RAW-003
+      - IDEA-AGMRING-RAW-004
+      - IDEA-AGMRING-RAW-005
+      - STRUCT-AGMRING-001
+      - STRUCT-AGMRING-002
+      - STRUCT-AGMRING-003
+      - STRUCT-AGMRING-004
+      - STRUCT-AGMRING-005
+      - STRUCT-AGMRING-006
+      - STRUCT-AGMRING-007
+      - STRUCT-AGMRING-008
+      - RET-AGMRING-001
+      - RET-AGMRING-002
+      - RET-AGMRING-003
+      - RET-AGMRING-004
+      - RET-AGMRING-005
+      - RET-AGMRING-006
+      - RET-AGMRING-007
+      - RET-AGMRING-008
+      - RET-AGMRING-009
+      - RET-AGMRING-010
+      - ATK-AGMRING-BUNDLE-001
+    consequence: "四类探索仅以冻结命题为共同输入，分别产生 Lyapunov/均值候选、结构与线性化、一般理论/新颖性证据和反例/边界压力测试。"
+    evidence_label: execution_fact
+  - timeline_id: TL-003
+    event_refs: [EV-AGM-0008]
+    stage: mentor_selection
+    roles: [research_mentor]
+    input_refs: [IDEA-AGMRING-RAW-002, STRUCT-AGMRING-004, STRUCT-AGMRING-006, RET-AGMRING-002, ATK-AGMRING-BUNDLE-001]
+    output_refs: [D-AGMRING-001]
+    consequence: "导师选择 B 直接 Lyapunov、C 不变均值、D 分层速率、E 冻结自然偶环四条路线，并确定 B→C→D→E 的顺序。"
+    evidence_label: decision_rationale
+  - timeline_id: TL-004
+    event_refs: [EV-AGM-0009, EV-AGM-0010, EV-AGM-0011, EV-AGM-0012]
+    stage: B_plan_proof_verification_v1
+    roles: [proof_planner, proof_constructor, independent_verifier]
+    input_refs: [P-AGMRING-001, D-AGMRING-001, RET-AGMRING-002]
+    output_refs: [PT-AGMRING-B-002, FPA-AGMRING-B-001, VR-AGMRING-B-001]
+    consequence: "B 首次规划中断后重试，修订计划落实 S/Q 主干；证明完成并在数学检查上 PASSED。"
+    evidence_label: execution_fact
+  - timeline_id: TL-005
+    event_refs: [EV-AGM-0013, EV-AGM-0014]
+    stage: B_admission_v1
+    roles: [research_mentor, scientific_reviewer]
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001, VR-AGMRING-B-001]
+    output_refs: [AB-AGMRING-B-001, AD-AGMRING-B-001]
+    consequence: "审稿返回 REVISE：缺版本、A 执行与新颖性状态混淆、哈希依据不足且 K(x) 作用域需明确。"
+    evidence_label: decision_rationale
+  - timeline_id: TL-006
+    event_refs: [EV-AGM-0015, EV-AGM-0016, EV-AGM-0017]
+    stage: B_admission_v2
+    roles: [independent_verifier, research_mentor, scientific_reviewer]
+    input_refs: [AD-AGMRING-B-001, LIT-AGMRING-A-001, HASH-POLICY-AGMRING-001]
+    output_refs: [VR-AGMRING-B-002, AB-AGMRING-B-002, AD-AGMRING-B-002]
+    consequence: "v2 补充治理与版本字段，但保存摘要无法复算完整版且旧语义哈希规则不可执行，审稿转为 QUARANTINE。"
+    evidence_label: decision_rationale
+  - timeline_id: TL-007
+    event_refs: [EV-AGM-0018, EV-AGM-0019, EV-AGM-0020, EV-AGM-0021, EV-AGM-0022, EV-AGM-0023]
+    stage: B_exact_byte_recovery_and_storage
+    roles: [research_mentor, independent_verifier, scientific_reviewer, controlled_storage]
+    input_refs: [AD-AGMRING-B-002, HASH-POLICY-AGMRING-002, FPA-AGMRING-B-001]
+    output_refs: [HASH-POLICY-AGMRING-002, VR-AGMRING-B-003, AB-AGMRING-B-003, AD-AGMRING-B-003, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    consequence: "检查点后采用无自指精确字节策略签发 v3 验证与包；审稿 ACCEPT，storage 建立 B 知识单元。"
+    evidence_label: execution_fact
+  - timeline_id: TL-008
+    event_refs: [EV-AGM-0024, EV-AGM-0025, EV-AGM-0026, EV-AGM-0027, EV-AGM-0028, EV-AGM-0029]
+    stage: C_pipeline
+    roles: [proof_planner, proof_constructor, independent_verifier, research_mentor, scientific_reviewer, controlled_storage]
+    input_refs: [P-AGMRING-001, D-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    output_refs: [PT-AGMRING-C-002, FPA-AGMRING-C-001, VR-AGMRING-C-001, AB-AGMRING-C-001, AD-AGMRING-C-001, KU-AGMRING-C-LIMIT-MEAN]
+    consequence: "C 以 B 单元为上游，完成计划、证明、独立验证、一次审稿接受与入库。"
+    evidence_label: execution_fact
+  - timeline_id: TL-009
+    event_refs: [EV-AGM-0030, EV-AGM-0031, EV-AGM-0032, EV-AGM-0033]
+    stage: D_plan_contract_and_proof
+    roles: [proof_planner, proof_constructor, research_mentor]
+    input_refs: [P-AGMRING-001, D-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    output_refs: [PT-AGMRING-D-001, PT-AGMRING-D-001-APPROVED, FPA-AGMRING-D-001]
+    consequence: "D 数学计划已形成，但文件内缺机器可读批准块导致 proof_constructor 返回 BLOCKED_CONTRACT；导师只补审批元数据后以新上下文重启并完成证明。"
+    evidence_label: execution_fact
+  - timeline_id: TL-010
+    event_refs: [EV-AGM-0034, EV-AGM-0035, EV-AGM-0036, EV-AGM-0037]
+    stage: D_verification_review_storage
+    roles: [independent_verifier, research_mentor, scientific_reviewer, controlled_storage]
+    input_refs: [FPA-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    output_refs: [VR-AGMRING-D-001, AB-AGMRING-D-001, AD-AGMRING-D-001, KU-AGMRING-D-EXACT-RATE]
+    consequence: "D 验证 PASSED、审稿 ACCEPT，并存为分层精确速率知识单元。"
+    evidence_label: execution_fact
+  - timeline_id: TL-011
+    event_refs: [EV-AGM-0038, EV-AGM-0039]
+    stage: E_plan_and_proof
+    roles: [proof_planner, proof_constructor]
+    input_refs: [P-AGMRING-001, D-AGMRING-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE]
+    output_refs: [PT-AGMRING-E-001-APPROVED, FPA-AGMRING-E-001]
+    consequence: "E 计划预先机器批准；首个含控制字符版本未冻结，修复并扫描 control_count=0 后才以 afc7e86f... 冻结并交给验证。"
+    evidence_label: execution_fact
+  - timeline_id: TL-012
+    event_refs: [EV-AGM-0040, EV-AGM-0041, EV-AGM-0042, EV-AGM-0043]
+    stage: E_verification_review_storage
+    roles: [independent_verifier, research_orchestrator, scientific_reviewer, controlled_storage]
+    input_refs: [FPA-AGMRING-E-001]
+    output_refs: [VR-AGMRING-E-001, AB-AGMRING-E-001, AD-AGMRING-E-001, KU-AGMRING-E-EVEN-CYCLES]
+    consequence: "E 修复后证明按精确字节验证 PASSED，原子包经审稿 ACCEPT，并建立偶数环知识单元。"
+    evidence_label: execution_fact
+  - timeline_id: TL-013
+    event_refs: [EV-AGM-0044]
+    stage: retrospective
+    roles: [research_retrospector]
+    input_refs: [RUN-AGMRING-20260803-001, P-AGMRING-001, D-AGMRING-001, AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+    output_refs: [RR-AGMRING-001]
+    consequence: "四个终态审稿和知识单元形成后启动唯一终态复盘；本报告不改变任何数学或入库状态。"
+    evidence_label: execution_fact
+
+agent_contributions:
+  - role_id: problem_formalizer
+    assignment: "把用户问题冻结为不改变定义域、映射、量词和 A–E 依赖的 ProblemSpec。"
+    input_refs: [USER-AGMRING-001]
+    output_refs: [P-AGMRING-001]
+    key_contributions:
+      - statement: "冻结正域、四变量映射、五项任务、D 的 0/0/有限命中边界和 E 的非阻塞方向歧义。"
+        evidence_label: artifact_fact
+        evidence_refs: [P-AGMRING-001]
+      - statement: "首次运行未形成结构化工件后按调度策略在新上下文重试。"
+        evidence_label: execution_fact
+        evidence_refs: [EV-AGM-0002, EV-AGM-0003, ISS-AGM-0001]
+    downstream_consumers: [raw_idea_generator, structural_expander, knowledge_retriever, adversarial_attacker]
+    downstream_effects:
+      - statement: "统一冻结输入使四类探索能在隔离上下文中独立工作。"
+        evidence_label: execution_fact
+        evidence_refs: [EDGE-AGM-0001, EDGE-AGM-0002, EDGE-AGM-0003, EDGE-AGM-0004]
+  - role_id: raw_idea_generator
+    assignment: "仅从 ProblemSpec 产生未经确认的原始路线。"
+    input_refs: [P-AGMRING-001]
+    output_refs: [IDEA-AGMRING-RAW-001, IDEA-AGMRING-RAW-002, IDEA-AGMRING-RAW-003, IDEA-AGMRING-RAW-004, IDEA-AGMRING-RAW-005]
+    key_contributions:
+      - statement: "提出 S/Q Lyapunov 夹逼、K 的耗散表示、一般横向倍率 1/sqrt(2) 与偶环 cos(pi/N) 候选。"
+        evidence_label: artifact_fact
+        evidence_refs: [exploration-summary.yaml]
+    downstream_consumers: [research_mentor]
+    downstream_effects:
+      - statement: "IDEA-RAW-002/003/004/005 分别支撑 B、C、D、E 的候选主干，但须经攻击与导师筛选。"
+        evidence_label: decision_rationale
+        evidence_refs: [D-AGMRING-001]
+  - role_id: structural_expander
+    assignment: "仅从冻结定义分析结构、对称性、线性化和环推广。"
+    input_refs: [P-AGMRING-001]
+    output_refs: [STRUCT-AGMRING-001, STRUCT-AGMRING-002, STRUCT-AGMRING-003, STRUCT-AGMRING-004, STRUCT-AGMRING-005, STRUCT-AGMRING-006, STRUCT-AGMRING-007, STRUCT-AGMRING-008]
+    key_contributions:
+      - statement: "把 C 分成均值性质与对称性，把 D 指向对角 Jacobian/速率分层，把 E 参数化为必须先冻结方向的偶数环。"
+        evidence_label: artifact_fact
+        evidence_refs: [exploration-summary.yaml]
+    downstream_consumers: [research_mentor]
+    downstream_effects:
+      - statement: "STRUCT-004、006、008 分别成为 C 的义务分解、D 的复谱主平面和 E 的方向门禁。"
+        evidence_label: decision_rationale
+        evidence_refs: [D-AGMRING-001]
+  - role_id: knowledge_retriever
+    assignment: "检索一般理论、精确匹配和速率邻近结果，不把未检索到升级为新颖性。"
+    input_refs: [P-AGMRING-001]
+    output_refs: [RET-AGMRING-001, RET-AGMRING-002, RET-AGMRING-003, RET-AGMRING-004, RET-AGMRING-005, RET-AGMRING-006, RET-AGMRING-007, RET-AGMRING-008, RET-AGMRING-009, RET-AGMRING-010, LIT-AGMRING-A-001]
+    key_contributions:
+      - statement: "定位可直接适用的 Pasteczka 2023 extended-means 定理，并把精确映射/速率精确匹配标为未定位。"
+        evidence_label: artifact_fact
+        evidence_refs: [literature-report.md, LIT-AGMRING-A-001]
+    downstream_consumers: [research_mentor, proof_planner, scientific_reviewer]
+    downstream_effects:
+      - statement: "RET-002 为 B 的一般理论交叉核验、C/E 的连续严格均值依据；RET-001/010 限制新颖性和 D 的文献口径。"
+        evidence_label: decision_rationale
+        evidence_refs: [D-AGMRING-001, AD-AGMRING-B-003, AD-AGMRING-E-001]
+  - role_id: adversarial_attacker
+    assignment: "在隔离上下文中攻击全称速率、对称性、有限命中和偶环方向边界。"
+    input_refs: [P-AGMRING-001]
+    output_refs: [ATK-AGMRING-BUNDLE-001, ATK-AGMRING-001, ATK-AGMRING-002, ATK-AGMRING-003, ATK-AGMRING-004, ATK-AGMRING-005, ATK-AGMRING-006, ATK-AGMRING-007, ATK-AGMRING-008, ATK-AGMRING-009]
+    key_contributions:
+      - statement: "验证 B 的收敛/周期边界与 C 的均值界，反驳 C 的一格循环对称和 D 的普遍 1/sqrt(2) 猜想，并迫使 E 先冻结方向。"
+        evidence_label: artifact_fact
+        evidence_refs: [exploration-summary.yaml]
+    downstream_consumers: [research_mentor]
+    downstream_effects:
+      - statement: "攻击结果把 D 从单一速率改造成异常 AGM 流形与一般类的分层定理，并使 C/E 避免过强对称与方向断言。"
+        evidence_label: decision_rationale
+        evidence_refs: [D-AGMRING-001]
+  - role_id: research_mentor
+    assignment: "综合已提交探索证据，选择分支、确定依赖顺序、处理审批与审稿返工。"
+    input_refs: [P-AGMRING-001, exploration-summary.yaml, LIT-AGMRING-A-001]
+    output_refs: [D-AGMRING-001, PT-AGMRING-D-001-APPROVED, HASH-POLICY-AGMRING-002, AB-AGMRING-B-001, AB-AGMRING-B-002, AB-AGMRING-B-003, AB-AGMRING-C-001, AB-AGMRING-D-001]
+    key_contributions:
+      - statement: "选择 B/C/D/E 四条分支并明确暂停/拒绝路线与 B→C→D→E 依赖。"
+        evidence_label: decision_rationale
+        evidence_refs: [D-AGMRING-001]
+      - statement: "对 B 的两轮审稿返工组织验证/包重签，并在 D 阻塞后补齐机器可读批准而不改数学义务。"
+        evidence_label: execution_fact
+        evidence_refs: [EV-AGM-0014, EV-AGM-0015, EV-AGM-0016, EV-AGM-0017, EV-AGM-0018, EV-AGM-0019, EV-AGM-0020, EV-AGM-0021, EV-AGM-0022, EV-AGM-0031, EV-AGM-0032]
+    downstream_consumers: [proof_planner, proof_constructor, scientific_reviewer]
+    downstream_effects:
+      - statement: "导师选择将相互冲突的探索候选转化为有边界的证明义务与可审计入库包。"
+        evidence_label: retrospective_inference
+        evidence_refs: [D-AGMRING-001, PT-AGMRING-B-002, PT-AGMRING-C-002, PT-AGMRING-D-001, PT-AGMRING-E-001]
+  - role_id: proof_planner
+    assignment: "把导师选定路线分解为 B/C/D/E 的显式证明义务、依赖与开放边界。"
+    input_refs: [P-AGMRING-001, D-AGMRING-001, approved_evidence, confirmed_upstream_knowledge]
+    output_refs: [PT-AGMRING-B-002, PT-AGMRING-C-002, PT-AGMRING-D-001, PT-AGMRING-E-001]
+    key_contributions:
+      - statement: "B 计划锁定 S/Q 等号—omega 极限主干；C 细分 15 项均值性质；D 细分 13 项三类速率义务；E 细分 15 项偶环、Fourier 与条件扩展义务。"
+        evidence_label: artifact_fact
+        evidence_refs: [PT-AGMRING-B-002, PT-AGMRING-C-002, PT-AGMRING-D-001, PT-AGMRING-E-001]
+      - statement: "B 首次规划调度中断后以更小输入重试；D 计划后来补齐机器审批；E 从开始即含审批块。"
+        evidence_label: execution_fact
+        evidence_refs: [EV-AGM-0009, EV-AGM-0010, EV-AGM-0031, EV-AGM-0032, EV-AGM-0038]
+    downstream_consumers: [proof_constructor]
+    downstream_effects:
+      - statement: "证明计划把攻击发现转化为负结论、异常类和禁止加强的 OPEN 边界。"
+        evidence_label: retrospective_inference
+        evidence_refs: [D-AGMRING-001, PT-AGMRING-C-002, PT-AGMRING-D-001, PT-AGMRING-E-001]
+  - role_id: proof_constructor
+    assignment: "仅在冻结 ProblemSpec、获准 ProofPlan 与批准上游知识范围内构造四份最终证明。"
+    input_refs: [P-AGMRING-001, PT-AGMRING-B-002, PT-AGMRING-C-002, PT-AGMRING-D-001-APPROVED, PT-AGMRING-E-001-APPROVED]
+    output_refs: [FPA-AGMRING-B-001, FPA-AGMRING-C-001, FPA-AGMRING-D-001, FPA-AGMRING-E-001]
+    key_contributions:
+      - statement: "分别完成 B 的 Lyapunov 收敛、C 的 K 性质、D 的精确三分速率、E 的偶数环推广。"
+        evidence_label: artifact_fact
+        evidence_refs: [FPA-AGMRING-B-001, FPA-AGMRING-C-001, FPA-AGMRING-D-001, FPA-AGMRING-E-001]
+      - statement: "D 在机器批准缺失时停止而未越权；E 首次文件的 LaTeX 控制字符修复并重扫后才冻结。"
+        evidence_label: execution_fact
+        evidence_refs: [ISS-AGM-0004, ISS-AGM-0005]
+    downstream_consumers: [independent_verifier]
+    downstream_effects:
+      - statement: "四份冻结证明均以精确字节哈希交给独立验证。"
+        evidence_label: artifact_fact
+        evidence_refs: [VR-AGMRING-B-003, VR-AGMRING-C-001, VR-AGMRING-D-001, VR-AGMRING-E-001]
+  - role_id: independent_verifier
+    assignment: "在新鲜隔离上下文中只绑定冻结 ProblemSpec、最终证明及获准的最小来源/上游知识，怀疑式逐项检查。"
+    input_refs: [P-AGMRING-001, FPA-AGMRING-B-001, FPA-AGMRING-C-001, FPA-AGMRING-D-001, FPA-AGMRING-E-001]
+    output_refs: [VR-AGMRING-B-001, VR-AGMRING-B-002, VR-AGMRING-B-003, VR-AGMRING-C-001, VR-AGMRING-D-001, VR-AGMRING-E-001]
+    key_contributions:
+      - statement: "四个终态验证均为 PASSED、隔离声明为真、issues 与 residual_uncertainties 为空。"
+        evidence_label: artifact_fact
+        evidence_refs: [VR-AGMRING-B-003, VR-AGMRING-C-001, VR-AGMRING-D-001, VR-AGMRING-E-001]
+      - statement: "B 的数学验证从 v1 起通过，但 v1/v2 的包装/哈希可复算性不足，最终用 v3 精确字节 payload 闭合。"
+        evidence_label: artifact_fact
+        evidence_refs: [VR-AGMRING-B-001, VR-AGMRING-B-002, VR-AGMRING-B-003, AD-AGMRING-B-001, AD-AGMRING-B-002]
+    downstream_consumers: [scientific_reviewer]
+    downstream_effects:
+      - statement: "验证报告给审稿者提供命题、证明哈希、隔离声明、检查结论与来源核验的可复算绑定。"
+        evidence_label: artifact_fact
+        evidence_refs: [AB-AGMRING-B-003, AB-AGMRING-C-001, AB-AGMRING-D-001, AB-AGMRING-E-001]
+  - role_id: scientific_reviewer
+    assignment: "逐一审查四个原子 AdmissionBundle 的绑定、科学性、来源、范围、库一致性和治理。"
+    input_refs: [AB-AGMRING-B-001, AB-AGMRING-B-002, AB-AGMRING-B-003, AB-AGMRING-C-001, AB-AGMRING-D-001, AB-AGMRING-E-001]
+    output_refs: [AD-AGMRING-B-001, AD-AGMRING-B-002, AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+    key_contributions:
+      - statement: "B v1 REVISE、v2 QUARANTINE、v3 ACCEPT；C/D/E 首个终态包均 ACCEPT。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-B-001, AD-AGMRING-B-002, AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+      - statement: "所有接受决定明确排除新颖性；C/E 排除 K/K_N 闭式，E 还排除 N>4 完整精确逐轨道速率。"
+        evidence_label: decision_rationale
+        evidence_refs: [AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+    downstream_consumers: [controlled_storage, research_retrospector]
+    downstream_effects:
+      - statement: "只有 ACCEPT 决策触发对应知识单元存储，四个终态决定共同触发本复盘。"
+        evidence_label: execution_fact
+        evidence_refs: [EV-AGM-0022, EV-AGM-0023, EV-AGM-0028, EV-AGM-0029, EV-AGM-0036, EV-AGM-0037, EV-AGM-0042, EV-AGM-0043, EV-AGM-0044]
+  - role_id: controlled_storage
+    assignment: "仅在 ACCEPT 后建立只读确认知识记录。"
+    input_refs: [AD-AGMRING-B-003, AD-AGMRING-C-001, AD-AGMRING-D-001, AD-AGMRING-E-001]
+    output_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE, KU-AGMRING-E-EVEN-CYCLES]
+    key_contributions:
+      - statement: "保存四个各自独立、状态 CONFIRMED 且反向绑定审稿/问题/证明/验证哈希的知识单元。"
+        evidence_label: artifact_fact
+        evidence_refs: [KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE, KU-AGMRING-E-EVEN-CYCLES]
+    downstream_consumers: [proof_planner, proof_constructor, scientific_reviewer, research_retrospector]
+    downstream_effects:
+      - statement: "B、C、D 的确认记录依次成为后续 C、D、E 的可用上游知识，而非读取上游角色私有过程。"
+        evidence_label: execution_fact
+        evidence_refs: [EV-AGM-0024, EV-AGM-0030, EV-AGM-0038]
+  - role_id: research_orchestrator
+    assignment: "为 E 组装绑定冻结问题、证明和验证的原子审稿包。"
+    input_refs: [P-AGMRING-001, FPA-AGMRING-E-001, VR-AGMRING-E-001]
+    output_refs: [AB-AGMRING-E-001]
+    key_contributions:
+      - statement: "E 包保持一个知识单元、一份证明和一份验证报告，并沿用 HashPolicy v2。"
+        evidence_label: artifact_fact
+        evidence_refs: [EV-AGM-0041, AB-AGMRING-E-001]
+    downstream_consumers: [scientific_reviewer]
+    downstream_effects:
+      - statement: "原子绑定使 E 审稿可在不读取未提交草稿的条件下完成九项门禁。"
+        evidence_label: retrospective_inference
+        evidence_refs: [AB-AGMRING-E-001, AD-AGMRING-E-001]
+  - role_id: research_retrospector
+    assignment: "在四个终态决定后，依据公开账本与已提交工件恢复证明和协作主干。"
+    input_refs: [manifest.yaml, P-AGMRING-001, D-AGMRING-001, final_artifacts, verification_reports, admission_decisions, knowledge_units]
+    output_refs: [RR-AGMRING-001]
+    key_contributions:
+      - statement: "覆盖全部 44 个事件、23 条显式交接边、1 个队列事件和 8 个终态工件，并区分事实、决策理由、执行事实、复盘推断与未解决项。"
+        evidence_label: execution_fact
+        evidence_refs: [manifest.yaml, RR-AGMRING-001]
+      - statement: "未读取任何 PrivateAgentMemory、chain-of-thought、未提交草稿或消息历史，且未改变验证、审稿或存储状态。"
+        evidence_label: execution_fact
+        evidence_refs: [research_retrospector_input_policy]
+    downstream_consumers: [ProcessState, user]
+    downstream_effects:
+      - statement: "将成功、失败返工、契约阻塞、编码修复与开放范围同时保留为可审计过程记录。"
+        evidence_label: retrospective_inference
+        evidence_refs: [issue_log, unresolved_items]
+
+handoff_graph:
+  - edge_ref: EDGE-AGM-0001
+    from_role: problem_formalizer
+    to_role: raw_idea_generator
+    artifact_ref: P-AGMRING-001
+    logical_relation: decomposes
+    effect: "冻结命题限定正域、映射与任务范围，使原始灵感只在同一公共问题状态上生成候选。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0003, EV-AGM-0004]
+  - edge_ref: EDGE-AGM-0002
+    from_role: problem_formalizer
+    to_role: structural_expander
+    artifact_ref: P-AGMRING-001
+    logical_relation: decomposes
+    effect: "冻结定义驱动结构、对称、线性化和偶环索引分析。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0003, EV-AGM-0005]
+  - edge_ref: EDGE-AGM-0003
+    from_role: problem_formalizer
+    to_role: knowledge_retriever
+    artifact_ref: P-AGMRING-001
+    logical_relation: supports
+    effect: "精确映射与五项任务形成检索目标，使一般理论证据与精确匹配缺失被分层记录。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0003, EV-AGM-0006]
+  - edge_ref: EDGE-AGM-0004
+    from_role: problem_formalizer
+    to_role: adversarial_attacker
+    artifact_ref: P-AGMRING-001
+    logical_relation: attacks
+    effect: "冻结量词与边界允许攻击者检验全称速率、对称性、有限命中和方向歧义而不读取支持性探索。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0003, EV-AGM-0007]
+  - edge_ref: EDGE-AGM-0005
+    from_role: raw_idea_generator
+    to_role: research_mentor
+    artifact_ref: IDEA-AGMRING-RAW-002
+    logical_relation: supports
+    effect: "S 单调下降与 Q 单调上升的 Lyapunov 夹逼成为 B 的直接证明主干。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001]
+  - edge_ref: DERIVED-AGM-RAW-CDE
+    from_role: raw_idea_generator
+    to_role: research_mentor
+    artifact_ref: [IDEA-AGMRING-RAW-003, IDEA-AGMRING-RAW-004, IDEA-AGMRING-RAW-005]
+    logical_relation: supports
+    effect: "三项候选分别提供 K 的耗散表示、D 的局部倍率候选和 E 的 cos(pi/N) 线性化候选；其结论强度随后受攻击结果约束。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001]
+  - edge_ref: DERIVED-AGM-STRUCT-C
+    from_role: structural_expander
+    to_role: research_mentor
+    artifact_ref: STRUCT-AGMRING-004
+    logical_relation: decomposes
+    effect: "把 C 拆成不变性、界、严格性、连续性、单调性、凹性、对称与耗散表示。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-C-002]
+  - edge_ref: EDGE-AGM-0006
+    from_role: structural_expander
+    to_role: research_mentor
+    artifact_ref: STRUCT-AGMRING-006
+    logical_relation: supports
+    effect: "复特征值主平面及模 1/sqrt(2) 形成 D 一般初值局部分析入口。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001]
+  - edge_ref: DERIVED-AGM-STRUCT-E
+    from_role: structural_expander
+    to_role: research_mentor
+    artifact_ref: STRUCT-AGMRING-008
+    logical_relation: refines
+    effect: "要求 E 在证明前冻结前向邻接与模 N 约定，避免把未指定方向当成唯一映射。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-E-001]
+  - edge_ref: EDGE-AGM-0007
+    from_role: knowledge_retriever
+    to_role: research_mentor
+    artifact_ref: RET-AGMRING-002
+    logical_relation: supports
+    effect: "一般 extended-means 定理为 B 提供交叉核验，并为 C/E 的连续严格不变均值性质提供已核查来源。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001]
+  - edge_ref: DERIVED-AGM-RET-BOUNDARY
+    from_role: knowledge_retriever
+    to_role: research_mentor
+    artifact_ref: [RET-AGMRING-001, RET-AGMRING-010]
+    logical_relation: refines
+    effect: "精确映射与速率未定位仅限制语言为 NEEDS_EVIDENCE，不得进入已确认新颖性主张。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, LIT-AGMRING-A-001]
+  - edge_ref: DERIVED-AGM-ATK-C
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-AGMRING-005
+    logical_relation: attacks
+    effect: "一格循环置换不保持 K 的反例使 C 的完全循环对称分支被拒绝，并转为精确负结论。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-C-002]
+  - edge_ref: EDGE-AGM-0008
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-AGMRING-006
+    logical_relation: attacks
+    effect: "a=c,b=d 的非恒定 AGM 流形反驳统一 1/sqrt(2)，迫使 D 改为三类分层。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-D-001]
+  - edge_ref: DERIVED-AGM-ATK-D-PHASE
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-AGMRING-007
+    logical_relation: refines
+    effect: "复谱和误差量差异要求 D 针对指定 P-欧氏范数证明比值，而非用其他范围量替代。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-D-001]
+  - edge_ref: DERIVED-AGM-ATK-E
+    from_role: adversarial_attacker
+    to_role: research_mentor
+    artifact_ref: ATK-AGMRING-009
+    logical_relation: refines
+    effect: "cos(pi/N) 候选只在冻结自然方向下进入计划，其他方向改为图条件化结论。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, PT-AGMRING-E-001]
+  - edge_ref: EDGE-AGM-0009
+    from_role: research_mentor
+    to_role: proof_planner
+    artifact_ref: D-AGMRING-001
+    logical_relation: selects
+    effect: "先规划 B 的直接全局收敛与一般定理核验，待其入库后再开放 C/D/E。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, EV-AGM-0010]
+  - edge_ref: EDGE-AGM-0010
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-B-002
+    logical_relation: decomposes
+    effect: "把 B 转成正不变、S/Q 等号、omega 极限、周期和来源核验义务。"
+    evidence_label: artifact_fact
+    evidence_refs: [PT-AGMRING-B-002, FPA-AGMRING-B-001]
+  - edge_ref: EDGE-AGM-0011
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-AGMRING-B-001
+    logical_relation: proves
+    effect: "冻结 B 证明成为独立检查的唯一数学成品。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0011, EV-AGM-0012]
+  - edge_ref: EDGE-AGM-0012
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-B-001
+    logical_relation: verifies
+    effect: "v1 数学验证通过但包装缺陷在审稿门禁被暴露，触发 REVISE。"
+    evidence_label: decision_rationale
+    evidence_refs: [VR-AGMRING-B-001, AD-AGMRING-B-001]
+  - edge_ref: EDGE-AGM-0013
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-B-003
+    logical_relation: verifies
+    effect: "v3 以 HashPolicy v2 对问题、证明和验证 payload 精确字节绑定，消除前两轮可复算缺陷并获 ACCEPT。"
+    evidence_label: decision_rationale
+    evidence_refs: [VR-AGMRING-B-003, AB-AGMRING-B-003, AD-AGMRING-B-003]
+  - edge_ref: DERIVED-AGM-B-STORE
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-AGMRING-B-003
+    logical_relation: reviews
+    effect: "ACCEPT 决策授权创建 B 确认知识单元；早期 REVISE/QUARANTINE 未进入知识库。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0022, EV-AGM-0023]
+  - edge_ref: EDGE-AGM-0014
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-C-002
+    logical_relation: decomposes
+    effect: "把 B 已确认共同极限转化为 K 的 15 项性质与明确开放边界。"
+    evidence_label: artifact_fact
+    evidence_refs: [PT-AGMRING-C-002, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+  - edge_ref: EDGE-AGM-0015
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-AGMRING-C-001
+    logical_relation: proves
+    effect: "冻结 C 证明把 B 收敛单元具体化为 K 的结构、反例和级数结论。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0025, EV-AGM-0026]
+  - edge_ref: EDGE-AGM-0016
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-C-001
+    logical_relation: verifies
+    effect: "C 的 PASSED 验证、精确哈希和开放范围共同支撑一次 ACCEPT。"
+    evidence_label: decision_rationale
+    evidence_refs: [VR-AGMRING-C-001, AD-AGMRING-C-001]
+  - edge_ref: DERIVED-AGM-C-STORE
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-AGMRING-C-001
+    logical_relation: reviews
+    effect: "ACCEPT 后建立 C 单元，随后被 D 作为已确认正不变极限均值消费。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0028, EV-AGM-0029, EV-AGM-0030]
+  - edge_ref: EDGE-AGM-0017
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-D-001
+    logical_relation: decomposes
+    effect: "B/C 上游知识与攻击反例被分解成 D 的三分法、原像、局部线性化和误差比较义务；机器审批补齐后才允许证明。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0030, EV-AGM-0031, EV-AGM-0032]
+  - edge_ref: EDGE-AGM-0018
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-AGMRING-D-001
+    logical_relation: proves
+    effect: "冻结 D 证明把普遍猜想改写为可验证的三类精确结论。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0033, EV-AGM-0034]
+  - edge_ref: EDGE-AGM-0019
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-D-001
+    logical_relation: verifies
+    effect: "D 验证确认精确坐标、原像、局部估计和边界，支撑审稿接受修正后的分层定理。"
+    evidence_label: decision_rationale
+    evidence_refs: [VR-AGMRING-D-001, AD-AGMRING-D-001]
+  - edge_ref: DERIVED-AGM-D-STORE
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-AGMRING-D-001
+    logical_relation: reviews
+    effect: "ACCEPT 后建立 D 单元，为 E 的 N=4 子空间一致性提供确认上游。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0036, EV-AGM-0037, EV-AGM-0038]
+  - edge_ref: EDGE-AGM-0020
+    from_role: proof_planner
+    to_role: proof_constructor
+    artifact_ref: PT-AGMRING-E-001-APPROVED
+    logical_relation: decomposes
+    effect: "在 B/C/D 已确认基础上锁定 15 项偶环义务，并禁止把最终上因子加强为 N>4 全轨道精确比值。"
+    evidence_label: artifact_fact
+    evidence_refs: [PT-AGMRING-E-001]
+  - edge_ref: EDGE-AGM-0021
+    from_role: proof_constructor
+    to_role: independent_verifier
+    artifact_ref: FPA-AGMRING-E-001
+    logical_relation: proves
+    effect: "仅修复并冻结 control_count=0 的 E 证明后，精确字节版本才进入独立验证。"
+    evidence_label: execution_fact
+    evidence_refs: [ISS-AGM-0005, EV-AGM-0039, EV-AGM-0040]
+  - edge_ref: EDGE-AGM-0022
+    from_role: independent_verifier
+    to_role: scientific_reviewer
+    artifact_ref: AB-AGMRING-E-001
+    logical_relation: verifies
+    effect: "十五项 PASSED 检查及范围审计支持 E 原子包 ACCEPT。"
+    evidence_label: decision_rationale
+    evidence_refs: [VR-AGMRING-E-001, AD-AGMRING-E-001]
+  - edge_ref: DERIVED-AGM-E-STORE
+    from_role: scientific_reviewer
+    to_role: controlled_storage
+    artifact_ref: AD-AGMRING-E-001
+    logical_relation: reviews
+    effect: "ACCEPT 授权建立 E 知识单元，同时保留 N>4 速率、K_N 闭式和新颖性开放边界。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0042, EV-AGM-0043]
+  - edge_ref: EDGE-AGM-0023
+    from_role: scientific_reviewer
+    to_role: research_retrospector
+    artifact_ref: AD-AGMRING-E-001
+    logical_relation: reviews
+    effect: "E 终态决定连同 B/C/D 终态与四个 KU 触发本轮唯一终态复盘。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0042, EV-AGM-0043, EV-AGM-0044]
+
+decision_log:
+  - decision_ref: LIT-AGMRING-A-001
+    decision: "execution COMPLETED; novelty NEEDS_EVIDENCE"
+    rationale: "一般理论适用性已找到并核验，但未发现精确匹配不能证明新颖性。"
+    downstream_impact: "允许 B 按依赖顺序开始，同时禁止 B–E 或知识库声称新颖性。"
+    evidence_label: artifact_fact
+    evidence_refs: [literature-report.md, LIT-AGMRING-A-001]
+  - decision_ref: D-AGMRING-001
+    decision: "选择 B 直接 Lyapunov、C 不变均值、D 分层速率、E 冻结前向偶环。"
+    rationale: "S/Q 候选有直接等号结构；extended-means 定理可交叉核验；攻击反例排除全循环对称和普遍速率；E 必须先定方向。"
+    downstream_impact: "形成 B→C→D→E 的规划与知识依赖链。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001]
+  - decision_ref: AD-AGMRING-B-001
+    decision: REVISE
+    rationale: "验证报告缺版本、A 的执行/新颖性未区分、哈希依据不足且 K(x) 作用域不充分。"
+    downstream_impact: "要求 v2 验证与包补充治理、版本、文件哈希和范围。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-B-001]
+  - decision_ref: AD-AGMRING-B-002
+    decision: QUARANTINE
+    rationale: "持久化摘要版不能复算验证者完整版摘要，旧语义 ProblemSpec 哈希规则不可执行。"
+    downstream_impact: "暂停 B 入库，建立 HashPolicy v2 并要求无自指精确字节 v3。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-B-002, HASH-POLICY-AGMRING-002]
+  - decision_ref: AD-AGMRING-B-003
+    decision: ACCEPT
+    rationale: "九项门禁通过；问题、证明、验证 payload 精确字节绑定一致，验证 PASSED 且新颖性未被宣称。"
+    downstream_impact: "创建 B 知识单元并开放 C。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-B-003, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+  - decision_ref: AD-AGMRING-C-001
+    decision: ACCEPT
+    rationale: "K 的原子性质包在数学、绑定、隔离、来源、范围与库一致性九项门禁均通过。"
+    downstream_impact: "创建 C 知识单元并向 D 提供正不变极限均值。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-C-001, KU-AGMRING-C-LIMIT-MEAN]
+  - decision_ref: PT-AGMRING-D-001-APPROVED
+    decision: "补齐机器可读 approval，不改变十三项数学义务。"
+    rationale: "账本批准与文件内部 proposed/ready_for_approval 状态冲突，proof_constructor 正确停止。"
+    downstream_impact: "新鲜 proof_constructor 上下文解除 BLOCKED_CONTRACT。"
+    evidence_label: execution_fact
+    evidence_refs: [ISS-AGM-0004, EV-AGM-0031, EV-AGM-0032]
+  - decision_ref: AD-AGMRING-D-001
+    decision: ACCEPT
+    rationale: "三分速率定理在精确代数、全局到局部连接、边界与精确字节门禁上通过。"
+    downstream_impact: "创建 D 知识单元并供 E 的 N=4/较小环一致性使用。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-D-001, KU-AGMRING-D-EXACT-RATE]
+  - decision_ref: AD-AGMRING-E-001
+    decision: ACCEPT
+    rationale: "偶数环主定理、条件扩展、精确绑定和开放边界通过九项门禁。"
+    downstream_impact: "创建 E 知识单元并触发终态复盘。"
+    evidence_label: decision_rationale
+    evidence_refs: [AD-AGMRING-E-001, KU-AGMRING-E-EVEN-CYCLES, EV-AGM-0044]
+
+issue_log:
+  - issue_id: ISS-AGM-0001
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-AGM-0002, P-AGMRING-001]
+    finding: "首次 problem_formalizer 长时间未提交结构化工件并被中断。"
+    impact: "形式化门禁短暂未打开，所有探索必须等待。"
+    resolution: "以全新上下文和更小输出契约重启，不复用未完成上下文。"
+    closure: "EV-AGM-0003 产生冻结 P-AGMRING-001。"
+    status: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-AGM-0002
+    category: scheduling
+    detected_by: research_mentor
+    affected_refs: [EV-AGM-0009, PT-AGMRING-B-002]
+    finding: "首次 B proof_planner 未在合理时间提交结构化工件；重试首版又未落实导师选定的 S/Q 主干。"
+    impact: "B 关键路径无可批准计划，proof_constructor 不能启动。"
+    resolution: "缩小输入契约重启，并修订为明确含 S/Q、omega 极限与来源核验义务的 PT-AGMRING-B-002。"
+    closure: "EV-AGM-0010 标记修订并批准，随后 B 证明完成。"
+    status: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-RETRO-B-V1
+    category: admission_packaging
+    detected_by: scientific_reviewer
+    affected_refs: [VR-AGMRING-B-001, AB-AGMRING-B-001, AD-AGMRING-B-001]
+    finding: "B v1 缺显式验证版本、A 执行/新颖性区分、可复现哈希依据与 K(x) 作用域表达。"
+    impact: "尽管数学验证 PASSED，入库门禁返回 REVISE，B 不能进入 KnowledgeState。"
+    resolution: "v2 增加版本、A 双状态、文件哈希、hash_basis 与显式 K(x) 量词。"
+    closure: "v1 缺陷在 v2 文档层面处理，但 v2 暴露更深的摘要可复算问题，故最终由 v3 闭合。"
+    status: resolved_by_v3
+    evidence_label: decision_rationale
+  - issue_id: ISS-AGM-0003
+    category: admission_packaging
+    detected_by: scientific_reviewer
+    affected_refs: [VR-AGMRING-B-002, AB-AGMRING-B-002, AD-AGMRING-B-002]
+    finding: "保存的验证摘要版与验证者完整版共用摘要但内容不一致，且旧语义 ProblemSpec 哈希序列化规则不唯一可执行。"
+    impact: "B v2 被 QUARANTINE，绑定不可独立复算，运行在检查点暂停。"
+    resolution: "HashPolicy v2 改为命名不可变 payload 的精确字节 SHA-256、禁止解析/重排/归一化/重序列化并消除自指；签发 VR/AB/AD v3。"
+    closure: "AD-AGMRING-B-003 重新计算全部字节哈希并 ACCEPT；B KU 绑定 v3。"
+    status: resolved
+    evidence_label: decision_rationale
+  - issue_id: ISS-AGM-0004
+    category: contract
+    detected_by: proof_constructor
+    affected_refs: [PT-AGMRING-D-001, EV-AGM-0031]
+    finding: "D 计划在账本中已批准，但文件内部仍为 proposed/ready_for_approval，缺批准者、时间和义务摘要。"
+    impact: "proof_constructor 返回 BLOCKED_CONTRACT，未越权构造证明。"
+    resolution: "只补齐十三项 approved 状态和机器可读 approval 块，不修改任何数学义务，并用全新 proof_constructor 上下文重启。"
+    closure: "EV-AGM-0033 产生 FPA-AGMRING-D-001，后续验证与审稿均通过。"
+    status: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-AGM-0005
+    category: encoding
+    detected_by: research_orchestrator
+    affected_refs: [FPA-AGMRING-E-001, EV-AGM-0039]
+    finding: "E 首次提交文件含 22 个由 LaTeX 转义引入的非预期控制字符。"
+    impact: "该版本未冻结、未交给 verifier，避免污染验证与哈希链。"
+    resolution: "proof_constructor 修复 LaTeX，重新扫描 control_count=0，并冻结新精确字节哈希 afc7e86f...。"
+    closure: "VR-AGMRING-E-001 只绑定修复后版本并 PASSED，E 最终 ACCEPT。"
+    status: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-RETRO-QUEUE-001
+    category: scheduling
+    detected_by: scheduler
+    affected_refs: [Q-AGM-0001, EV-AGM-0007]
+    finding: "adversarial_attacker 因 concurrency_limit 从 00:03 排队到 00:04。"
+    impact: "攻击阶段延迟一分钟，但没有把 QUEUED 误报为研究失败或复用其他探索上下文。"
+    resolution: "席位释放后以 fresh context 启动并于 00:07 完成。"
+    closure: "队列状态 completed，攻击结果被导师消费。"
+    status: resolved
+    evidence_label: execution_fact
+  - issue_id: ISS-RETRO-TRACE-001
+    category: process_trace
+    detected_by: research_retrospector
+    affected_refs: [EV-AGM-0028, EV-AGM-0036, AD-AGMRING-C-001, AD-AGMRING-D-001]
+    finding: "部分 payload created_at 与 manifest 事件时间不一致或显然为占位值，例如 C 决定 payload 为 00:00，而 D 决定 payload 晚于 manifest 中的审稿/存储事件。"
+    impact: "不能把 payload 内 created_at 用作精确绝对时间线；但 manifest 父子事件、输入输出和终态绑定仍足以恢复业务因果。"
+    resolution: "本报告的 timeline 以 manifest 事件顺序为主，并把 payload 时间仅视为工件元数据。"
+    closure: "因果覆盖完整但时间元数据校验尚未自动化。"
+    status: open_nonblocking
+    evidence_label: artifact_fact
+  - issue_id: ISS-RETRO-TRACE-002
+    category: process_trace
+    detected_by: research_retrospector
+    affected_refs: [EDGE-AGM-0017, PT-AGMRING-D-001]
+    finding: "manifest 的 EDGE-AGM-0017 把 D obligation_digest b00fac6d... 写在 artifact_ref 的 sha256 位置，而 proof-plan-D.yaml 的精确文件哈希为 e0f52fa3...。"
+    impact: "该单条 handoff ref 的哈希类型含混；最终证明、验证和审稿使用正确文件哈希与独立 obligation_digest，故不影响知识绑定。"
+    resolution: "本报告以 PT-AGMRING-D-001 稳定 ID 和最终包中的精确文件哈希恢复交接，并建议后续使用类型化摘要字段。"
+    closure: "本轮因果可恢复；源 manifest 不按复盘权限修改。"
+    status: open_nonblocking
+    evidence_label: artifact_fact
+  - issue_id: ISS-RETRO-REGISTRY-001
+    category: contract
+    detected_by: research_retrospector
+    affected_refs: [agents/registry.yaml, EV-AGM-0041, EV-AGM-0043]
+    finding: "manifest 使用 research_orchestrator 与 controlled_storage 角色标识，但当前 registry 未登记这两个执行角色。"
+    impact: "角色贡献可由事件与工件恢复，但自动契约校验无法仅凭 registry 解释服务角色。"
+    resolution: "本报告将两者按 manifest 中的显式执行角色记录，且不推断其私有过程。"
+    closure: "需在后续系统版本登记服务角色或明确其非 Agent 服务类型。"
+    status: open_nonblocking
+    evidence_label: artifact_fact
+
+alternative_branches:
+  - branch_id: BRANCH-B-THREE-STEP-SPREAD
+    disposition: paused
+    reason: "可行但比 S/Q Lyapunov 路线更长。"
+    research_value: "可作为不依赖乘积比值或一般定理的备用收敛证明。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, IDEA-AGMRING-RAW-001, STRUCT-AGMRING-002]
+  - branch_id: BRANCH-B-GENERAL-THEORY-ONLY
+    disposition: not_selected_as_primary
+    reason: "一般定理可直接适用，但不能给出本题专用等号结构、周期排除细节、闭式或精确速率。"
+    research_value: "保留为 B 的独立交叉核验和 C/E 的连续严格均值来源。"
+    evidence_label: retrospective_inference
+    evidence_refs: [RET-AGMRING-002, D-AGMRING-001, FPA-AGMRING-B-001]
+  - branch_id: BRANCH-C-CLOSED-FORM
+    disposition: paused
+    reason: "无检索或推导证据支持有限初等、积分或变分闭式。"
+    research_value: "K 的耗散级数提供未来寻找闭式或高精度近似的结构入口。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, FPA-AGMRING-C-001]
+  - branch_id: BRANCH-C-FULL-SYMMETRY
+    disposition: rejected
+    reason: "ATK-AGMRING-005 与最终精确反例表明一格旋转不保持 K。"
+    research_value: "保留半周对称与破缺完全循环对称的精确边界。"
+    evidence_label: decision_rationale
+    evidence_refs: [ATK-AGMRING-005, D-AGMRING-001, FPA-AGMRING-C-001]
+  - branch_id: BRANCH-D-UNIVERSAL-RATE
+    disposition: rejected
+    reason: "非恒定 E={a=c,b=d} AGM 流形的误差比趋于 0，反驳普遍 1/sqrt(2)。"
+    research_value: "失败全称猜想被转化为更强的精确三分分类。"
+    evidence_label: decision_rationale
+    evidence_refs: [ATK-AGMRING-006, D-AGMRING-001, KU-AGMRING-D-EXACT-RATE]
+  - branch_id: BRANCH-D-RANGE-RATIO
+    disposition: paused
+    reason: "用户目标是 P-欧氏范数，range 比值的数值振荡不能替代目标。"
+    research_value: "可另立问题研究非旋转不变误差量的振荡。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, ATK-AGMRING-008]
+  - branch_id: BRANCH-E-UNSPECIFIED-ORIENTATION
+    disposition: rejected
+    reason: "不冻结邻接方向时 F_N 不是唯一映射。"
+    research_value: "衍生出全局反向共轭和任意局部方向的依赖图条件化结论。"
+    evidence_label: decision_rationale
+    evidence_refs: [D-AGMRING-001, FPA-AGMRING-E-001]
+  - branch_id: BRANCH-E-UNIVERSAL-EXACT-RATE
+    disposition: not_authorized
+    reason: "Fourier 线性化只给 cos(pi/N) 横向算子范数和最终上因子；子空间降阶说明精确逐轨道比值可更小。"
+    research_value: "N>4 的首阶模态消失、非线性耦合和周期子空间分类形成明确后续问题。"
+    evidence_label: artifact_fact
+    evidence_refs: [PT-AGMRING-E-001, FPA-AGMRING-E-001, KU-AGMRING-E-EVEN-CYCLES]
+
+system_observations:
+  - observation_id: OBS-001
+    statement: "四类探索事件都只列 P-AGMRING-001 为输入，且对抗角色因席位不足进入 fresh 队列上下文；公开账本与认知隔离设计一致。"
+    significance: "没有证据表明探索角色读取了彼此产物；复盘也不读取私有 memory 来补强这一结论。"
+    evidence_label: retrospective_inference
+    evidence_refs: [EV-AGM-0004, EV-AGM-0005, EV-AGM-0006, EV-AGM-0007, Q-AGM-0001]
+  - observation_id: OBS-002
+    statement: "B 的数学证明在 v1 即获 PASSED，但入库直到 v3 才成功；主要瓶颈是版本、范围与摘要绑定治理，不是数学正确性。"
+    significance: "科学门禁有效地区分‘证明通过’和‘可审计入库’。"
+    evidence_label: retrospective_inference
+    evidence_refs: [VR-AGMRING-B-001, AD-AGMRING-B-001, AD-AGMRING-B-002, AD-AGMRING-B-003]
+  - observation_id: OBS-003
+    statement: "HashPolicy v2 的精确字节、命名 payload、无自指规则随后被 C/D/E 直接复用，三者均在首个终态包通过绑定门禁。"
+    significance: "一次包装返工产生了可跨知识单元复用的过程基础设施。"
+    evidence_label: retrospective_inference
+    evidence_refs: [HASH-POLICY-AGMRING-002, AB-AGMRING-C-001, AB-AGMRING-D-001, AB-AGMRING-E-001]
+  - observation_id: OBS-004
+    statement: "B、C、D 入库后才分别开放 C、D、E，后续角色消费确认 KU 而非上游私有过程。"
+    significance: "顺序门禁把研究分支依赖变成 KnowledgeState 依赖，降低未确认主张级联。"
+    evidence_label: execution_fact
+    evidence_refs: [EV-AGM-0023, EV-AGM-0024, EV-AGM-0029, EV-AGM-0030, EV-AGM-0037, EV-AGM-0038]
+  - observation_id: OBS-005
+    statement: "D proof_constructor 在批准元数据冲突时返回 BLOCKED_CONTRACT，E 的控制字符文件在冻结前被截断。"
+    significance: "契约门禁和编码预检均在验证前阻止了不可授权或不可稳定绑定的输入进入下游。"
+    evidence_label: retrospective_inference
+    evidence_refs: [ISS-AGM-0004, ISS-AGM-0005]
+  - observation_id: OBS-006
+    statement: "manifest 的 23 条显式 HandoffEdge 覆盖探索到审稿触发，但 reviewer→storage 和 B/C/D→下游 KU 依赖主要通过事件 input/output 恢复。"
+    significance: "因果链完整可恢复，但下一版账本应为 storage 与知识依赖补齐一等交接边。"
+    evidence_label: retrospective_inference
+    evidence_refs: [manifest.yaml, EV-AGM-0023, EV-AGM-0024, EV-AGM-0029, EV-AGM-0030, EV-AGM-0037, EV-AGM-0038, EV-AGM-0043]
+  - observation_id: OBS-007
+    statement: "审稿 payload 的 created_at 与 manifest 事件时间存在不一致，但父事件、输入输出、精确哈希和终态 KU 引用相互闭合。"
+    significance: "本轮可给 COMPLETED；绝对耗时统计不应从冲突 payload 时间推断。"
+    evidence_label: artifact_fact
+    evidence_refs: [ISS-RETRO-TRACE-001, manifest.yaml]
+
+improvement_actions:
+  - action_id: IA-001
+    addresses_issue_ids: [ISS-AGM-0003, ISS-RETRO-B-V1]
+    priority: P0
+    owner: artifact_contract_maintainer
+    action: "把 HashPolicy v2 的 exact-byte、named immutable payload、no-self-reference 设为所有 AdmissionBundle 的默认强制 schema，并在提交审稿前自动重算三类哈希。"
+    success_criterion: "任何摘要版/完整版不一致或非唯一序列化在 reviewer 启动前被拒绝。"
+    evidence_label: retrospective_inference
+    evidence_refs: [HASH-POLICY-AGMRING-002, AD-AGMRING-B-002, AD-AGMRING-B-003]
+  - action_id: IA-002
+    addresses_issue_ids: [ISS-AGM-0004]
+    priority: P0
+    owner: scheduler
+    action: "proof_constructor 启动前校验 ProofPlan 内每项 status、approved_by、approved_at、obligation_digest 与调度器批准记录一致。"
+    success_criterion: "审批不一致在排队前返回单一机器错误，不再占用 proof_constructor 上下文。"
+    evidence_label: retrospective_inference
+    evidence_refs: [EV-AGM-0031, EV-AGM-0032]
+  - action_id: IA-003
+    addresses_issue_ids: [ISS-AGM-0005]
+    priority: P0
+    owner: proof_artifact_pipeline
+    action: "冻结 Markdown/LaTeX 证明前运行 UTF-8、NUL/C0 控制字符、未转义反斜杠和可渲染性预检；失败版本不得获得 ArtifactRef。"
+    success_criterion: "所有进入 verifier 的证明 control_count=0 且预检摘要写入 manifest。"
+    evidence_label: retrospective_inference
+    evidence_refs: [ISS-AGM-0005]
+  - action_id: IA-004
+    addresses_issue_ids: [ISS-AGM-0001, ISS-AGM-0002]
+    priority: P1
+    owner: scheduler
+    action: "为 formalizer/planner 提供按角色定制的最小输出模板、软超时和一次自动 fresh-context 重试，并为每次 plan draft/revision 单独记事件。"
+    success_criterion: "中断、首版退回与最终批准均有独立 output_ref 和 parent_event_id。"
+    evidence_label: retrospective_inference
+    evidence_refs: [EV-AGM-0002, EV-AGM-0009, ISS-AGM-0001, ISS-AGM-0002]
+  - action_id: IA-005
+    addresses_issue_ids: [ISS-RETRO-TRACE-001]
+    priority: P1
+    owner: manifest_maintainer
+    action: "写入事件时校验 artifact.created_at 不得晚于消费/存储事件；区分 event_time、artifact_created_at 与 placeholder_time。"
+    success_criterion: "复盘可直接计算各阶段耗时且无倒序时间。"
+    evidence_label: retrospective_inference
+    evidence_refs: [ISS-RETRO-TRACE-001]
+  - action_id: IA-006
+    addresses_issue_ids: [ISS-RETRO-TRACE-002]
+    priority: P1
+    owner: artifact_contract_maintainer
+    action: "ArtifactRef 使用 typed digests：file_byte_sha256、semantic_hash 与 obligation_digest 分字段，禁止都写成 #sha256。"
+    success_criterion: "HandoffEdge 与最终证明引用可自动区分文件哈希和义务摘要。"
+    evidence_label: retrospective_inference
+    evidence_refs: [EDGE-AGM-0017, PT-AGMRING-D-001, FPA-AGMRING-D-001]
+  - action_id: IA-007
+    addresses_issue_ids: [ISS-RETRO-REGISTRY-001]
+    priority: P1
+    owner: registry_maintainer
+    action: "在 registry 中登记 controlled_storage 与 research_orchestrator，或将其显式标为非 Agent 服务并定义允许输入/输出与停止条件。"
+    success_criterion: "manifest 中每个 role_id 都能映射到 registry 角色或 service registry。"
+    evidence_label: retrospective_inference
+    evidence_refs: [agents/registry.yaml, EV-AGM-0041, EV-AGM-0043]
+  - action_id: IA-008
+    addresses_issue_ids: [ISS-RETRO-QUEUE-001]
+    priority: P2
+    owner: scheduler
+    action: "持续记录所有队列的 created/started/completed 时间，并按关键路径优先级预留 adversarial 与 verification 席位。"
+    success_criterion: "队列等待可审计且不会通过角色混用破坏隔离。"
+    evidence_label: retrospective_inference
+    evidence_refs: [Q-AGM-0001]
+  - action_id: IA-009
+    addresses_issue_ids: [ISS-RETRO-TRACE-002, ISS-RETRO-REGISTRY-001]
+    priority: P2
+    owner: manifest_maintainer
+    action: "为 reviewer→storage、KU→下游 planner/prover 以及 retrospector 完成事件自动生成 HandoffEdge。"
+    success_criterion: "每个跨角色输入输出关系都有显式 edge_id、purpose 与 downstream effect。"
+    evidence_label: retrospective_inference
+    evidence_refs: [OBS-006]
+  - action_id: IA-010
+    addresses_issue_ids: [ISS-RETRO-B-V1]
+    priority: P2
+    owner: scientific_reviewer
+    action: "AdmissionBundle schema 强制把 dependency execution status、novelty status、confirmed claim scope 与 open_scope 分开。"
+    success_criterion: "完成依赖永不自动升级为新颖性或超出证明范围的确认。"
+    evidence_label: retrospective_inference
+    evidence_refs: [LIT-AGMRING-A-001, AB-AGMRING-B-003, AD-AGMRING-B-003]
+
+unresolved_items:
+  - item_id: UNRESOLVED-A-NOVELTY
+    status: NEEDS_EVIDENCE
+    statement: "精确四变量映射、D 精确分层速率和 E 偶数环结论的文献新颖性未确认；本轮未检索到不等于从未被研究。"
+    impact: "四个知识单元可确认数学内容，但不得标为新定理或首次发现。"
+    next_step: "扩展替代记号、非英语、旧期刊/学位论文、引用网络与专家检索，并保持来源可核查。"
+    evidence_label: unresolved
+    evidence_refs: [LIT-AGMRING-A-001, literature-report.md, AD-AGMRING-B-003, AD-AGMRING-D-001, AD-AGMRING-E-001]
+  - item_id: UNRESOLVED-E-NGT4-RATE
+    status: OPEN
+    statement: "对每个 N>4，完整逐轨道精确欧氏横向比值分类仍 OPEN；已确认的只有 cos(pi/N)+epsilon 最终上因子、AGM 比值 0 子系统和偶周期降阶机制。"
+    impact: "不得把 Fourier 谱半径 cos(pi/N) 宣称为所有非恒定轨道的精确比值。"
+    next_step: "另立研究运行，分类首阶 Fourier 模态消失、非线性耦合与所有兼容周期子空间，并重新走证明—验证—审稿。"
+    evidence_label: unresolved
+    evidence_refs: [PT-AGMRING-E-001, FPA-AGMRING-E-001, KU-AGMRING-E-EVEN-CYCLES]
+  - item_id: UNRESOLVED-K-KN-CLOSED-FORM
+    status: OPEN
+    statement: "四变量 K 与一般偶环 K_N 的有限闭式保持 OPEN；K 的积分/变分刻画和 K_N 的积分/变分表示也未确认。"
+    impact: "当前可用表示是极限定义、嵌套均值界与耗散级数，不能改写为未证明闭式。"
+    next_step: "从不变方程、耗散级数、特殊不变子空间和数值猜想中提出独立候选，再单独形式化与验证。"
+    evidence_label: unresolved
+    evidence_refs: [PT-AGMRING-C-002, FPA-AGMRING-C-001, PT-AGMRING-E-001, FPA-AGMRING-E-001]
+  - item_id: UNRESOLVED-E-REDUCIBLE-ORIENTATION
+    status: OPEN
+    statement: "任意局部方向产生可约依赖图时，本轮没有无条件共识结论。"
+    impact: "E 的条件扩展不能覆盖可约图。"
+    next_step: "按强连通分量分析极限集或构造非共识反例，作为新的独立知识单元处理。"
+    evidence_label: unresolved
+    evidence_refs: [FPA-AGMRING-E-001, AD-AGMRING-E-001]
+  - item_id: UNRESOLVED-PROCESS-METADATA
+    status: OPEN_NONBLOCKING
+    statement: "payload 时间、类型化摘要与 service-role registry 仍有过程元数据欠账。"
+    impact: "不阻断本轮数学和因果链确认，但限制自动耗时分析与契约校验。"
+    next_step: "实施 IA-005、IA-006、IA-007、IA-009。"
+    evidence_label: unresolved
+    evidence_refs: [ISS-RETRO-TRACE-001, ISS-RETRO-TRACE-002, ISS-RETRO-REGISTRY-001]
+
+traceability:
+  manifest_ref: "RUN-AGMRING-20260803-001#sha256:f5d8ff981c20a5f3bb5f894c0c1154f069e612a3a422076472316bfda950629f"
+  manifest_hash_verified_at_start: true
+  coverage:
+    manifest_events_total: 44
+    manifest_events_covered: 44
+    manifest_event_coverage_percent: 100.0
+    manifest_handoff_edges_total: 23
+    manifest_handoff_edges_covered: 23
+    manifest_handoff_edge_coverage_percent: 100.0
+    queue_events_total: 1
+    queue_events_covered: 1
+    queue_event_coverage_percent: 100.0
+    terminal_artifacts_total: 8
+    terminal_artifacts_covered: 8
+    terminal_artifact_coverage_percent: 100.0
+  covered_event_ids:
+    - EV-AGM-0001
+    - EV-AGM-0002
+    - EV-AGM-0003
+    - EV-AGM-0004
+    - EV-AGM-0005
+    - EV-AGM-0006
+    - EV-AGM-0007
+    - EV-AGM-0008
+    - EV-AGM-0009
+    - EV-AGM-0010
+    - EV-AGM-0011
+    - EV-AGM-0012
+    - EV-AGM-0013
+    - EV-AGM-0014
+    - EV-AGM-0015
+    - EV-AGM-0016
+    - EV-AGM-0017
+    - EV-AGM-0018
+    - EV-AGM-0019
+    - EV-AGM-0020
+    - EV-AGM-0021
+    - EV-AGM-0022
+    - EV-AGM-0023
+    - EV-AGM-0024
+    - EV-AGM-0025
+    - EV-AGM-0026
+    - EV-AGM-0027
+    - EV-AGM-0028
+    - EV-AGM-0029
+    - EV-AGM-0030
+    - EV-AGM-0031
+    - EV-AGM-0032
+    - EV-AGM-0033
+    - EV-AGM-0034
+    - EV-AGM-0035
+    - EV-AGM-0036
+    - EV-AGM-0037
+    - EV-AGM-0038
+    - EV-AGM-0039
+    - EV-AGM-0040
+    - EV-AGM-0041
+    - EV-AGM-0042
+    - EV-AGM-0043
+    - EV-AGM-0044
+  covered_handoff_edge_ids:
+    - EDGE-AGM-0001
+    - EDGE-AGM-0002
+    - EDGE-AGM-0003
+    - EDGE-AGM-0004
+    - EDGE-AGM-0005
+    - EDGE-AGM-0006
+    - EDGE-AGM-0007
+    - EDGE-AGM-0008
+    - EDGE-AGM-0009
+    - EDGE-AGM-0010
+    - EDGE-AGM-0011
+    - EDGE-AGM-0012
+    - EDGE-AGM-0013
+    - EDGE-AGM-0014
+    - EDGE-AGM-0015
+    - EDGE-AGM-0016
+    - EDGE-AGM-0017
+    - EDGE-AGM-0018
+    - EDGE-AGM-0019
+    - EDGE-AGM-0020
+    - EDGE-AGM-0021
+    - EDGE-AGM-0022
+    - EDGE-AGM-0023
+  covered_queue_ids: [Q-AGM-0001]
+  covered_terminal_artifacts:
+    - AD-AGMRING-B-003
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - AD-AGMRING-C-001
+    - KU-AGMRING-C-LIMIT-MEAN
+    - AD-AGMRING-D-001
+    - KU-AGMRING-D-EXACT-RATE
+    - AD-AGMRING-E-001
+    - KU-AGMRING-E-EVEN-CYCLES
+  missing_event_ids: []
+  missing_handoff_edge_ids: []
+  missing_terminal_artifacts: []
+  unsupported_claims: []
+  inference_labels_used: true
+  incomplete_trace_blockers: []
+  completion_rationale:
+    statement: "不阻断因果恢复的时间、摘要类型和 registry 元数据问题已显式记录；所有前置事件、终态决定和知识单元均可由父子事件与精确字节引用闭合，因此不是 INCOMPLETE_TRACE。"
+    evidence_label: retrospective_inference
+    evidence_refs: [ISS-RETRO-TRACE-001, ISS-RETRO-TRACE-002, ISS-RETRO-REGISTRY-001, manifest.yaml]
+
+status: COMPLETED

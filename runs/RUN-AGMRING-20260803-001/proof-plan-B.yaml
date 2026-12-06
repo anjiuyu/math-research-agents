@@ -1,0 +1,25 @@
+lineage:
+  run_id: RUN-AGMRING-20260803-001
+  parent_decision_ref: D-AGMRING-001
+  input_artifact_refs: ["P-AGMRING-001:B", D-AGMRING-001, RET-AGMRING-002]
+  downstream_role: proof_constructor
+proof_obligations:
+  - {obligation_id: PO-AGMRING-B2-001, statement: "F preserves the positive domain, is continuous, and fixes every positive diagonal point.", dependencies: [], risk: low}
+  - {obligation_id: PO-AGMRING-B2-002, statement: "The initial min-max box is a compact positive trapping region.", dependencies: [PO-AGMRING-B2-001], risk: low}
+  - {obligation_id: PO-AGMRING-B2-003, statement: "S-S after F equals the two square-root squares divided by two, with equality iff a=d and b=c.", dependencies: [PO-AGMRING-B2-001], risk: low}
+  - {obligation_id: PO-AGMRING-B2-004, statement: "Q(Fx)/Q(x) is the product of two AM/GM ratios, with equality iff a=b and c=d.", dependencies: [PO-AGMRING-B2-001], risk: low}
+  - {obligation_id: PO-AGMRING-B2-005, statement: "S and Q converge monotonically and every omega-limit point preserves both values for one step.", dependencies: [PO-AGMRING-B2-002, PO-AGMRING-B2-003, PO-AGMRING-B2-004], risk: medium}
+  - {obligation_id: PO-AGMRING-B2-006, statement: "The simultaneous equality locus is the positive diagonal.", dependencies: [PO-AGMRING-B2-003, PO-AGMRING-B2-004], risk: low}
+  - {obligation_id: PO-AGMRING-B2-007, statement: "Every positive orbit converges to one uniquely determined positive diagonal point.", dependencies: [PO-AGMRING-B2-005, PO-AGMRING-B2-006], risk: medium}
+  - {obligation_id: PO-AGMRING-B2-008, statement: "No positive non-diagonal finite periodic orbit exists.", dependencies: [PO-AGMRING-B2-003, PO-AGMRING-B2-004, PO-AGMRING-B2-006], risk: low}
+  - {obligation_id: PO-AGMRING-B2-009, statement: "Positive/diagonal/boundary scope is audited without enlarging the proposition.", dependencies: [PO-AGMRING-B2-001, PO-AGMRING-B2-002], risk: low}
+  - {obligation_id: PO-AGMRING-B2-010, statement: "Pasteczka 2023 extended-means theorem is matched clause by clause to F.", dependencies: [PO-AGMRING-B2-001], risk: high}
+  - {obligation_id: PO-AGMRING-B2-011, statement: "All B requirements are discharged by the direct proof plus general-theory audit.", dependencies: [PO-AGMRING-B2-007, PO-AGMRING-B2-008, PO-AGMRING-B2-009, PO-AGMRING-B2-010], risk: medium}
+proof_tree:
+  tree_id: PT-AGMRING-B-002
+  proposition_id: "P-AGMRING-001:B"
+  root_obligation_id: PO-AGMRING-B2-011
+  coverage:
+    closes_original_proposition_if_discharged: true
+    uncovered_aspects: []
+  planning_status: approved

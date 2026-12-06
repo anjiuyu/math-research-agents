@@ -1,0 +1,280 @@
+lineage:
+  run_id: RUN-AGMRING-20260803-001
+  parent_decision_ref: D-AGMRING-001
+  input_artifact_refs:
+    - "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - KU-AGMRING-C-LIMIT-MEAN
+    - D-AGMRING-001:BRANCH-D-STRATIFIED-RATE
+    - AE-AGMRING-D-001
+  downstream_role: proof_constructor
+proof_obligations:
+  - obligation_id: PO-AGMRING-D-001
+    proposition_id: P-AGMRING-001:D
+    statement: "For every x^(0) in (0,infinity)^4, with x^(n+1)=F(x^(n)) and P the Euclidean orthogonal projection onto the complement of the diagonal: constant data have the undefined ratio 0/0; nonconstant data in E={a=c,b=d} have ||Px^(n+1)||_2/||Px^(n)||_2 -> 0; data outside E have this ratio -> 1/sqrt(2); these cases are exhaustive, so no nonconstant class has a nonexistent ratio limit."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: all cases
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: all iterates
+      - assumption_id: P-AGMRING-001:iteration
+        usage_scope: all iterates
+      - assumption_id: P-AGMRING-001:D:boundary_rules
+        usage_scope: constant and finite-hitting cases
+    dependencies: [PO-AGMRING-D-003, PO-AGMRING-D-004, PO-AGMRING-D-005, PO-AGMRING-D-011, PO-AGMRING-D-012, PO-AGMRING-D-013]
+    allowed_methods: [exhaustive_case_assembly]
+    source_scope: [P-AGMRING-001, D-AGMRING-001:BRANCH-D-STRATIFIED-RATE, AE-AGMRING-D-001]
+    discharge_criterion: "All three initial-data classes and the stated ratio behavior are derived without changing the frozen domain, map, iteration, norm, or boundary conventions."
+    risk: medium
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-002
+    proposition_id: P-AGMRING-001:D
+    statement: "In the approved coordinates s=(a+b+c+d)/4, q=(a-b+c-d)/4, u=(a-c)/2, v=(b-d)/2, derive exactly u'=(u+v)/2, v'=((s+q)v-(s-q)u)/H, q'=(2s-H)/4 with H=sqrt(bc)+sqrt(da)>0, write z' = M(s,q,u,v)z for z=(u,v), and verify ||Px||_2^2=4q^2+2u^2+2v^2."
+    kind: definition_unfolding
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: positivity of H and coordinate reconstruction
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: exact recurrence
+    dependencies: []
+    allowed_methods: [exact_algebra, coordinate_substitution, rationalization]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001]
+    discharge_criterion: "Every displayed recurrence and the P-norm identity follows as an exact identity on (0,infinity)^4, with M stated explicitly."
+    risk: low
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-003
+    proposition_id: P-AGMRING-001:D
+    statement: "For E={a=c,b=d}={u=v=0} and the positive diagonal Delta, establish the exact preimage identities F^{-1}(E)=E and F^{-1}(Delta)=Delta; consequently an orbit starting outside E never enters E, and a nonconstant orbit never reaches Delta in finite time."
+    kind: equivalence
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: equality implications under positive square roots
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: both preimage identities
+    dependencies: [PO-AGMRING-D-002]
+    allowed_methods: [exact_algebra, equality_case_analysis]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001]
+    discharge_criterion: "Both set equalities are proved in both directions and the two no-finite-hitting consequences are explicitly obtained."
+    risk: medium
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-004
+    proposition_id: P-AGMRING-001:D
+    statement: "Partition all x^(0) in (0,infinity)^4 into exactly three disjoint cases: x^(0) in Delta, x^(0) in E\\Delta, and x^(0) outside E, preserving the frozen constant-data and finite-hitting boundary rules."
+    kind: case_split
+    assumptions:
+      - assumption_id: P-AGMRING-001:D:boundary_rules
+        usage_scope: classification boundaries
+    dependencies: [PO-AGMRING-D-003]
+    allowed_methods: [set_partition]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001]
+    discharge_criterion: "The cases are pairwise disjoint, exhaustive, and dynamically separated as required by PO-AGMRING-D-003."
+    risk: low
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-005
+    proposition_id: P-AGMRING-001:D
+    statement: "Use the exact nonconstant initial datum x^(0)=(1,4,1,4) in E\\Delta to refute the original universal 1/sqrt(2) ratio conjecture by placing it in the nonconstant AGM-reduction class whose requested Euclidean P-norm ratio tends to 0."
+    kind: contradiction_target
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: admissibility of the datum
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: invariance and AGM reduction
+    dependencies: [PO-AGMRING-D-003, PO-AGMRING-D-012]
+    allowed_methods: [exact_counterexample, specialization]
+    source_scope: [P-AGMRING-001, D-AGMRING-001:BRANCH-D-STRATIFIED-RATE, AE-AGMRING-D-001]
+    discharge_criterion: "The datum is shown admissible and nonconstant, its ratio is defined at every finite step, and its limiting ratio is 0 rather than 1/sqrt(2)."
+    risk: low
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-006
+    proposition_id: P-AGMRING-001:D
+    statement: "Using the confirmed global convergence and invariant positive limit mean, show that every orbit converges to K(x^(0))·(1,1,1,1) with K(x^(0))>0 and therefore eventually enters any prescribed sufficiently small positive diagonal neighborhood in which the approved local coordinates and uniform Taylor bounds apply."
+    kind: lemma
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: positivity of the limiting diagonal point
+      - assumption_id: P-AGMRING-001:iteration
+        usage_scope: application to the full orbit
+    dependencies: []
+    allowed_methods: [application_of_confirmed_result, neighborhood_entry]
+    source_scope: [KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, P-AGMRING-001]
+    discharge_criterion: "All hypotheses of both confirmed knowledge units are matched to the frozen problem, K>0 is recorded, and eventual entry into one fixed local neighborhood is obtained."
+    risk: low
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-007
+    proposition_id: P-AGMRING-001:D
+    statement: "At each positive diagonal point compute the full transverse linearization: the q eigenvalue is 0 and the z=(u,v) block is B=(1/2)[[1,1],[-1,1]] with eigenvalues (1±i)/2; verify B^T B=(1/2)I, so B is rotation by -pi/4 followed by scaling by 1/sqrt(2)."
+    kind: lemma
+    assumptions:
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: Jacobian computation
+    dependencies: [PO-AGMRING-D-002]
+    allowed_methods: [differentiation, matrix_spectrum, singular_value_identity]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001]
+    discharge_criterion: "The Jacobian spectrum, the exact block B, its complex pair, and its conformal Euclidean action are all explicitly verified."
+    risk: medium
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-008
+    proposition_id: P-AGMRING-001:D
+    statement: "With rho_n=(q_n^2+u_n^2+v_n^2)^(1/2), establish on the eventual local neighborhood: for every fixed c in (1/sqrt(2),1), rho_(n+1)<=c rho_n eventually; q_(n+1)=O(rho_n^2); and for the exact z recurrence z_(n+1)=M_n z_n, ||M_n-B||=O(rho_n), with constants uniform along the orbit tail."
+    kind: bound
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: smooth Taylor neighborhood away from the boundary
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: nonlinear remainder bounds
+    dependencies: [PO-AGMRING-D-002, PO-AGMRING-D-006, PO-AGMRING-D-007]
+    allowed_methods: [multivariable_Taylor_expansion, explicit_remainder_bound, operator_norm_bound]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "A single eventual neighborhood and uniform constants yield all three stated estimates, with the nonlinear estimates distinguished from the Jacobian calculation."
+    risk: high
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-009
+    proposition_id: P-AGMRING-001:D
+    statement: "For an orbit outside E, use M_n->B and the least singular value of B to show z_n is nonzero for every n and, for every fixed d<1/sqrt(2), ||z_(n+1)||_2>=d||z_n||_2 eventually."
+    kind: bound
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: orbit and local matrix definitions
+    dependencies: [PO-AGMRING-D-003, PO-AGMRING-D-007, PO-AGMRING-D-008]
+    allowed_methods: [singular_value_perturbation, reverse_triangle_inequality]
+    source_scope: [AE-AGMRING-D-001]
+    discharge_criterion: "Nonvanishing is tied to F^{-1}(E)=E, and the eventual lower geometric estimate is proved for each d<1/sqrt(2)."
+    risk: high
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-010
+    proposition_id: P-AGMRING-001:D
+    statement: "For every orbit outside E, choose c<sqrt(1/sqrt(2)) and d<1/sqrt(2) with c^2<d, and combine the quadratic q estimate, upper rho contraction, and lower z growth bound to establish q_n=o(||z_n||_2)."
+    kind: bound
+    assumptions:
+      - assumption_id: P-AGMRING-001:iteration
+        usage_scope: comparison along the orbit tail
+    dependencies: [PO-AGMRING-D-008, PO-AGMRING-D-009]
+    allowed_methods: [geometric_series_comparison, variation_of_constants_bound, little_o_deduction]
+    source_scope: [AE-AGMRING-D-001]
+    discharge_criterion: "The constants satisfy c^2<d and the resulting estimate gives q_n/||z_n||_2 -> 0 without assuming a nonzero asymptotic phase coefficient."
+    risk: high
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-011
+    proposition_id: P-AGMRING-001:D
+    statement: "For every orbit outside E, derive ||z_(n+1)||_2/||z_n||_2 -> 1/sqrt(2) from M_n->B and B^T B=(1/2)I, then use q_n=o(||z_n||_2) and ||Px_n||_2^2=4q_n^2+2||z_n||_2^2 to obtain ||Px^(n+1)||_2/||Px^n||_2 -> 1/sqrt(2)."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: P-AGMRING-001:iteration
+        usage_scope: asymptotic ratio
+    dependencies: [PO-AGMRING-D-002, PO-AGMRING-D-007, PO-AGMRING-D-008, PO-AGMRING-D-010]
+    allowed_methods: [operator_norm_perturbation, norm_equivalence_limit, little_o_substitution]
+    source_scope: [AE-AGMRING-D-001]
+    discharge_criterion: "The z-ratio and requested P-ratio limits are both obtained, and the complex phase is shown to rotate directions only, with Euclidean norm oscillation eliminated by conformality."
+    risk: high
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-012
+    proposition_id: P-AGMRING-001:D
+    statement: "For x^(0) in E\\Delta, identify the exact two-variable AGM reduction, prove every finite denominator ||Px^n||_2 is nonzero, and use its local quadratic error law to establish ||Px^(n+1)||_2/||Px^n||_2 -> 0."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: P-AGMRING-001:domain
+        usage_scope: positive nonconstant AGM pair
+      - assumption_id: P-AGMRING-001:mapping
+        usage_scope: exact reduction
+      - assumption_id: P-AGMRING-001:D:boundary_rules
+        usage_scope: exclusion of 0/0
+    dependencies: [PO-AGMRING-D-002, PO-AGMRING-D-003, PO-AGMRING-D-006, PO-AGMRING-D-008]
+    allowed_methods: [invariant_manifold_restriction, arithmetic_geometric_mean_identity, quadratic_error_bound]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    discharge_criterion: "The reduction is exact, finite-time diagonal hitting is excluded, and the requested ratio tends to 0 for every nonconstant datum in E."
+    risk: medium
+    status: approved
+    blocker: null
+
+  - obligation_id: PO-AGMRING-D-013
+    proposition_id: P-AGMRING-001:D
+    statement: "For x^(0) in Delta, record Px^n=0 for all n and hence the requested ratio is 0/0 and undefined; together with the two nonconstant terminal cases, conclude that there is no nonconstant initial-data class for which the requested Euclidean ratio fails to converge."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: P-AGMRING-001:D:boundary_rules
+        usage_scope: interpretation of 0/0
+    dependencies: [PO-AGMRING-D-004, PO-AGMRING-D-011, PO-AGMRING-D-012]
+    allowed_methods: [fixed_point_check, exhaustive_case_assembly]
+    source_scope: [P-AGMRING-001, AE-AGMRING-D-001]
+    discharge_criterion: "The constant case is not assigned a numerical ratio, and exhaustiveness yields convergence of the ratio in every nonconstant case."
+    risk: low
+    status: approved
+    blocker: null
+
+proof_tree:
+  tree_id: PT-AGMRING-D-001
+  proposition_id: P-AGMRING-001:D
+  root_obligation_id: PO-AGMRING-D-001
+  semantics: explicit_per_node
+  nodes:
+    - obligation_id: PO-AGMRING-D-001
+      children: [PO-AGMRING-D-003, PO-AGMRING-D-004, PO-AGMRING-D-005, PO-AGMRING-D-011, PO-AGMRING-D-012, PO-AGMRING-D-013]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-003
+      children: [PO-AGMRING-D-002]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-004
+      children: [PO-AGMRING-D-003]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-005
+      children: [PO-AGMRING-D-003, PO-AGMRING-D-012]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-011
+      children: [PO-AGMRING-D-002, PO-AGMRING-D-007, PO-AGMRING-D-008, PO-AGMRING-D-010]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-012
+      children: [PO-AGMRING-D-002, PO-AGMRING-D-003, PO-AGMRING-D-006, PO-AGMRING-D-008]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-013
+      children: [PO-AGMRING-D-004, PO-AGMRING-D-011, PO-AGMRING-D-012]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-002
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-006
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-007
+      children: [PO-AGMRING-D-002]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-008
+      children: [PO-AGMRING-D-002, PO-AGMRING-D-006, PO-AGMRING-D-007]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-009
+      children: [PO-AGMRING-D-003, PO-AGMRING-D-007, PO-AGMRING-D-008]
+      child_semantics: all_required
+    - obligation_id: PO-AGMRING-D-010
+      children: [PO-AGMRING-D-008, PO-AGMRING-D-009]
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: true
+    uncovered_aspects: []
+  planning_status: approved
+approval:
+  approved_by: research_mentor
+  approved_at: "2026-08-03T14:15:00+08:00"
+  obligation_digest: "sha256:b00fac6d0b17d904d763f3c47bb1a500bfc1cc46bc1ed086f1282480c63e430f"
+  scope: "All thirteen obligations of PT-AGMRING-D-001, unchanged from the ready-for-approval plan."

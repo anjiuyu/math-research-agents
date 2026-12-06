@@ -1,0 +1,293 @@
+lineage:
+  run_id: RUN-AGMRING-20260803-001
+  parent_decision_ref: D-AGMRING-001
+  input_artifact_refs:
+    - "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+    - D-AGMRING-001
+    - AE-AGMRING-E-001
+    - KU-AGMRING-B-GLOBAL-CONVERGENCE
+    - KU-AGMRING-C-LIMIT-MEAN
+    - KU-AGMRING-D-EXACT-RATE
+    - RET-AGMRING-002
+  downstream_role: proof_constructor
+proof_obligations:
+  - obligation_id: PO-E-001
+    proposition_id: P-AGMRING-001:E
+    statement: "For N=2m under the frozen forward convention, establish the stated S- and Q-dissipation identities and show that their equality loci are respectively the even G-edge equalities and the odd A-edge equalities, whose intersection is exactly the consensus diagonal."
+    kind: lemma
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Definition of F_N, parity labels, modulo-N indexing, and the N=2 convention."
+    dependencies: []
+    allowed_methods: [finite_sum_identity, finite_product_identity, AM_GM_equality_case, cycle_connectivity]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    discharge_criterion: "Both identities are obtained for every even N, both equality loci are identified in both directions, and their intersection is proved to be the diagonal, including N=2."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-002
+    proposition_id: P-AGMRING-001:E
+    statement: "Using only the S/Q monotonicity and equality information, prove directly that every positive orbit of F_N for even N converges to a positive consensus and that every positive finite periodic orbit is diagonal."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "All iterates remain in the positive even-cycle state space."
+    dependencies: [PO-E-001]
+    allowed_methods: [compact_trapping, omega_limit_set, LaSalle_type_equality_argument, periodic_orbit_equality_argument]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-B-GLOBAL-CONVERGENCE]
+    discharge_criterion: "The argument supplies compactness away from the boundary, forces every omega-limit point into the intersection of the two equality loci, proves a unique positive consensus limit, and handles periodic orbits without invoking an unverified generalization."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-003
+    proposition_id: P-AGMRING-001:E
+    statement: "Define K_N by the consensus limit and establish F_N-invariance, G_N<=K_N<=A_N, constant-only equality at either endpoint, and the nested convergence G_N(F_N^n x) upward to K_N and A_N(F_N^n x) downward to K_N."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Definitions of F_N and the consensus limit."
+    dependencies: [PO-E-001, PO-E-002]
+    allowed_methods: [limit_definition, shift_of_orbit, monotone_bounds, equality_case_analysis]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "Every asserted inequality, equality case, invariance statement, and nested-limit statement is verified for all positive inputs and all even N."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-004
+    proposition_id: P-AGMRING-001:E
+    statement: "Verify the applicable continuous strict extended-means theorem hypotheses for the forward even-cycle system and use them to establish that K_N is continuous, positively homogeneous, and strictly increasing in each coordinate."
+    kind: lemma
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Forward dependency graph and alternating strict means."
+    dependencies: [PO-E-002, PO-E-003]
+    allowed_methods: [theorem_hypothesis_verification, scaling_conjugacy, strict_order_propagation]
+    source_scope: [RET-AGMRING-002, AE-AGMRING-E-001, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "Every hypothesis of RET-AGMRING-002 used is matched explicitly to F_N, and continuity, degree-one homogeneity, and coordinatewise strict monotonicity follow without adding assumptions."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-005
+    proposition_id: P-AGMRING-001:E
+    statement: "Establish that K_N is concave on the positive cone but is not convex."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Arithmetic and geometric coordinate means in F_N."
+    dependencies: [PO-E-003, PO-E-004]
+    allowed_methods: [monotone_composition_of_concave_maps, pointwise_limit, explicit_nonconvexity_witness]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "Concavity is established for arbitrary positive pairs and interpolation parameters, while a fully specified positive pair and interpolation parameter gives strict failure of the convexity inequality."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-006
+    proposition_id: P-AGMRING-001:E
+    statement: "Prove that K_N is invariant under rotation by any even number of sites (equivalently under the generator rotating by two sites)."
+    kind: equivalence
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Alternating parity labels and modulo-N indexing."
+    dependencies: [PO-E-002, PO-E-003]
+    allowed_methods: [permutation_conjugacy, uniqueness_of_consensus_limit]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "The two-site rotation is shown to commute with F_N and the induced equality of consensus limits is derived; no unsupported one-site symmetry is claimed."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-007
+    proposition_id: P-AGMRING-001:E
+    statement: "Derive the two convergent orbit-dissipation representations: the arithmetic representation of K_N with coefficient 1/(2N), and the logarithmic-geometric representation of log K_N with coefficient 1/N."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Parity-indexed S/Q identities."
+    dependencies: [PO-E-001, PO-E-002, PO-E-003]
+    allowed_methods: [telescoping_series, monotone_convergence, logarithm_of_product]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-C-LIMIT-MEAN]
+    discharge_criterion: "Both formulas display their summands and index sets explicitly, have the approved coefficients, and convergence and endpoint limits are justified."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-008
+    proposition_id: P-AGMRING-001:E
+    statement: "At every positive diagonal point, compute the derivative of F_N and identify it with the adjacent averaging operator W_N=(I+S)/2, noting that the derivatives of the A and G coordinates coincide there."
+    kind: lemma
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Forward adjacency and positive diagonal linearization."
+    dependencies: []
+    allowed_methods: [Frechet_differentiation, circulant_operator_identification]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-D-EXACT-RATE]
+    discharge_criterion: "The full Jacobian is identified for arbitrary even N and positive diagonal scale, with the consensus direction separated from the transverse subspace."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-009
+    proposition_id: P-AGMRING-001:E
+    statement: "Diagonalize W_N by the discrete Fourier basis, obtain lambda_k=(1+exp(2*pi*i*k/N))/2, and prove that its Euclidean operator norm on the mean-zero transverse subspace is r_N=cos(pi/N)."
+    kind: bound
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Cyclic indexing for the shift S."
+    dependencies: [PO-E-008]
+    allowed_methods: [discrete_Fourier_diagonalization, normal_operator_norm, elementary_trigonometry]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-D-EXACT-RATE]
+    discharge_criterion: "All eigenvalues are listed, the k=0 consensus mode is removed, and the maximum remaining modulus is shown to equal cos(pi/N), including N=2 and N=4."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-010
+    proposition_id: P-AGMRING-001:E
+    statement: "For every positive nonconstant orbit and every epsilon>0, establish an n_0 such that ||P_N x^(n+1)||_2 <= (r_N+epsilon)||P_N x^(n)||_2 for all n>=n_0, where P_N is orthogonal projection onto the mean-zero transverse subspace."
+    kind: bound
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Smoothness near the positive consensus diagonal."
+    dependencies: [PO-E-002, PO-E-008, PO-E-009]
+    allowed_methods: [uniform_differentiability_near_diagonal, transverse_projection, nonlinear_remainder_bound]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-D-EXACT-RATE]
+    discharge_criterion: "The quantifiers in x and epsilon are explicit, the neighborhood/remainder estimate is uniform along the orbit tail, and only the eventual upper factor r_N+epsilon—not an exact orbitwise ratio—is concluded."
+    risk: high
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-011
+    proposition_id: P-AGMRING-001:E
+    statement: "Deduce r_4=1/sqrt(2), r_N tends to 1 as N tends to infinity through even values, and 1-r_N is asymptotic to pi^2/(2N^2)."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "N is even and r_N=cos(pi/N)."
+    dependencies: [PO-E-009]
+    allowed_methods: [special_value, Taylor_asymptotics]
+    source_scope: [AE-AGMRING-E-001]
+    discharge_criterion: "The special value, limit, and stated first-order gap asymptotic are all obtained from r_N=cos(pi/N)."
+    risk: low
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-012
+    proposition_id: P-AGMRING-001:E
+    statement: "Classify the approved rate exceptions without asserting a universal exact ratio: alternating two-value data form an invariant classical AGM subsystem with asymptotic error ratio 0, compatible even-periodic coordinate subspaces inherit the corresponding smaller-ring dynamics and may have smaller rates, and the complete exact all-orbit ratio classification for N>4 remains OPEN."
+    kind: case_split
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:frozen_natural_convention
+        usage_scope: "Alternating labels and even cyclic periods."
+      - assumption_id: AE-AGMRING-E-001:open_scope[0]
+        usage_scope: "Mandatory boundary on exact orbitwise rate claims for N>4."
+    dependencies: [PO-E-008, PO-E-009, PO-E-010]
+    allowed_methods: [invariant_subspace_identification, conjugacy_to_classical_AGM, periodic_subspace_reduction, scope_audit]
+    source_scope: [AE-AGMRING-E-001, KU-AGMRING-D-EXACT-RATE]
+    discharge_criterion: "The alternating subsystem and each claimed periodic reduction are explicitly invariant and correctly identified, rate 0 is confined to the AGM subsystem, and the final statement labels the N>4 all-orbit exact-ratio problem OPEN."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-013
+    proposition_id: P-AGMRING-001:E
+    statement: "For any assignment of A/G labels on the same forward incidence graph, verify the continuous strict extended-means theorem hypotheses and conclude consensus, while recording that K and the special S/Q Lyapunov identities may change but the diagonal Jacobian W_N is unchanged."
+    kind: case_split
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:arrangement_and_orientation[0]
+        usage_scope: "Arbitrary A/G labels with unchanged forward incidence graph."
+    dependencies: [PO-E-008]
+    allowed_methods: [theorem_hypothesis_verification, dependency_graph_analysis, diagonal_derivative_comparison, scope_audit]
+    source_scope: [RET-AGMRING-002, AE-AGMRING-E-001]
+    discharge_criterion: "The theorem hypotheses are checked for every label assignment, consensus is the only general conclusion transferred, the invariant mean and Lyapunov identities are not identified with those of the alternating system, and the common diagonal Jacobian is verified."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-014
+    proposition_id: P-AGMRING-001:E
+    statement: "Handle orientation changes by proving that reversal of every edge is permutation-conjugate to the forward convention, and by formulating and verifying the sufficient continuous-strict-means plus ergodic/strongly-connected dependency-graph hypotheses for arbitrary local orientations; make no consensus assertion for reducible dependency graphs."
+    kind: case_split
+    assumptions:
+      - assumption_id: AE-AGMRING-E-001:arrangement_and_orientation[1]
+        usage_scope: "Global edge reversal."
+      - assumption_id: AE-AGMRING-E-001:arrangement_and_orientation[2]
+        usage_scope: "Arbitrary local orientations and the reducible-graph boundary."
+    dependencies: [PO-E-013]
+    allowed_methods: [permutation_conjugacy, dependency_graph_analysis, theorem_hypothesis_verification, reducibility_scope_audit]
+    source_scope: [RET-AGMRING-002, AE-AGMRING-E-001]
+    discharge_criterion: "An explicit conjugating permutation is supplied for full reversal; the exact general-theorem graph hypotheses are stated and checked when invoked; reducible cases are expressly excluded from any unconditional consensus conclusion."
+    risk: medium
+    status: approved
+    blocker: null
+  - obligation_id: PO-E-015
+    proposition_id: P-AGMRING-001:E
+    statement: "Assemble the even-cycle theorem under the frozen natural convention, its K_N properties and series, the Fourier linearization and eventual upper rate bound, and the conditionally stated arrangement/orientation extensions, preserving every declared OPEN and novelty boundary."
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: P-AGMRING-001:E
+        usage_scope: "Exact frozen task E, including its nonblocking convention ambiguity as resolved by AE-AGMRING-E-001."
+      - assumption_id: P-AGMRING-001:constraints.novelty_language
+        usage_scope: "No novelty claim may follow from absence in search."
+    dependencies: [PO-E-002, PO-E-003, PO-E-004, PO-E-005, PO-E-006, PO-E-007, PO-E-010, PO-E-011, PO-E-012, PO-E-013, PO-E-014]
+    allowed_methods: [logical_assembly, quantifier_audit, assumption_audit, open_scope_audit]
+    source_scope: [P-AGMRING-001, D-AGMRING-001, AE-AGMRING-E-001, KU-AGMRING-B-GLOBAL-CONVERGENCE, KU-AGMRING-C-LIMIT-MEAN, KU-AGMRING-D-EXACT-RATE, RET-AGMRING-002]
+    discharge_criterion: "The assembled statement follows from the listed obligations, contains no all-orbit exact-ratio assertion for N>4, identifies the two approved rate-exception mechanisms, conditions arbitrary-orientation consensus on the required graph hypotheses, and makes no novelty claim."
+    risk: medium
+    status: approved
+    blocker: null
+proof_tree:
+  tree_id: PT-AGMRING-E-001
+  proposition_id: P-AGMRING-001:E
+  root_obligation_id: PO-E-015
+  semantics: explicit_per_node
+  nodes:
+    - obligation_id: PO-E-015
+      children: [PO-E-002, PO-E-003, PO-E-004, PO-E-005, PO-E-006, PO-E-007, PO-E-010, PO-E-011, PO-E-012, PO-E-013, PO-E-014]
+      child_semantics: all_required
+    - obligation_id: PO-E-002
+      children: [PO-E-001]
+      child_semantics: all_required
+    - obligation_id: PO-E-003
+      children: [PO-E-001, PO-E-002]
+      child_semantics: all_required
+    - obligation_id: PO-E-004
+      children: [PO-E-002, PO-E-003]
+      child_semantics: all_required
+    - obligation_id: PO-E-005
+      children: [PO-E-003, PO-E-004]
+      child_semantics: all_required
+    - obligation_id: PO-E-006
+      children: [PO-E-002, PO-E-003]
+      child_semantics: all_required
+    - obligation_id: PO-E-007
+      children: [PO-E-001, PO-E-002, PO-E-003]
+      child_semantics: all_required
+    - obligation_id: PO-E-010
+      children: [PO-E-002, PO-E-008, PO-E-009]
+      child_semantics: all_required
+    - obligation_id: PO-E-011
+      children: [PO-E-009]
+      child_semantics: all_required
+    - obligation_id: PO-E-012
+      children: [PO-E-008, PO-E-009, PO-E-010]
+      child_semantics: all_required
+    - obligation_id: PO-E-013
+      children: [PO-E-008]
+      child_semantics: all_required
+    - obligation_id: PO-E-014
+      children: [PO-E-013]
+      child_semantics: all_required
+    - obligation_id: PO-E-001
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-E-008
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-E-009
+      children: [PO-E-008]
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: true
+    uncovered_aspects:
+      - "Complete exact orbitwise rate classification for all N>4 remains OPEN and is not authorized as a proof target."
+      - "Closed forms for K_N remain OPEN."
+      - "Novelty remains NEEDS_EVIDENCE; no novelty claim is authorized."
+      - "No unconditional consensus claim is made for arbitrary orientations with a reducible dependency graph."
+  planning_status: approved
+approval:
+  approved_by: research_mentor
+  approved_at: "2026-08-03T14:22:00+08:00"
+  obligation_digest: "sha256:b2da68b6e56899654262044a465ce75dc4d19a734ac320813d9522e12595cd9d"
+  scope: "All fifteen obligations of PT-AGMRING-E-001; exact all-orbit rate classification for N>4 remains explicitly OPEN."

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "AD-AGMRING-D-001",
+  "version": 1,
+  "bundle_id": "AB-AGMRING-D-001",
+  "bundle_version": 1,
+  "knowledge_unit_id": "KU-AGMRING-D-EXACT-RATE",
+  "decision": "ACCEPT",
+  "destination": "KNOWLEDGE_DATABASE",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_hash": "sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c",
+  "verification_report_hash": "sha256:7fad40afeb67eaf09c1d56bbd2247ca56b0e9f75cc22477e1bc9e6c3c8c69a4a",
+  "hash_policy_ref": "HASH-POLICY-AGMRING-002@2#sha256:b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6",
+  "gate_checks": [
+    {
+      "name": "bundle_atomicity",
+      "status": "PASS",
+      "evidence": [
+        "The bundle binds one frozen Task D proposition, one final proof, and one independent verification report.",
+        "The corrected three-class rate classification is one atomic theorem. The datum (1,4,1,4) is an exact witness inside its exceptional E\\Delta class and refutes the superseded universal-rate conjecture; it is not admitted as a separate example or counterexample unit."
+      ]
+    },
+    {
+      "name": "artifact_binding",
+      "status": "PASS",
+      "evidence": [
+        "Independent exact-byte SHA-256 recomputation gives problem-spec.yaml = 691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc.",
+        "Independent exact-byte SHA-256 recomputation gives final-proof-D.md = 96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c.",
+        "Independent exact-byte SHA-256 recomputation gives verification-D-v1-payload.json = 7fad40afeb67eaf09c1d56bbd2247ca56b0e9f75cc22477e1bc9e6c3c8c69a4a.",
+        "All recomputed digests match the bundle references and the verifier's internal bindings under HashPolicy version 2."
+      ]
+    },
+    {
+      "name": "independent_verification",
+      "status": "PASS",
+      "evidence": [
+        "VR-AGMRING-D-001 version 1 has decision PASSED, an affirmative fresh-context isolation attestation, no issues, and no residual uncertainties.",
+        "The verifier reports reading only the frozen specification, the two confirmed upstream knowledge units, and the frozen D proof."
+      ]
+    },
+    {
+      "name": "scientific_correctness",
+      "status": "PASS",
+      "evidence": [
+        "The exact coordinate recurrence and projection identity support the invariant split into Delta, E\\Delta, and the complement of E.",
+        "The preimage identities rule out finite-time zero denominators for every nonconstant trajectory.",
+        "On E\\Delta the exact AGM reduction gives ratio limit 0; outside E the conformal transverse block and controlled nonlinear remainder give ratio limit 1/sqrt(2); constant data correctly remain undefined 0/0."
+      ]
+    },
+    {
+      "name": "provenance",
+      "status": "PASS",
+      "evidence": [
+        "The only nontrivial upstream mathematical dependencies used for the global step are the confirmed units KU-AGMRING-B-GLOBAL-CONVERGENCE and KU-AGMRING-C-LIMIT-MEAN, both bound to the same frozen problem specification.",
+        "All Task D rate calculations beyond those confirmed dependencies are presented as reproducible exact algebra and local estimates in the final proof.",
+        "Literature novelty is not asserted: it remains explicitly classified as NEEDS_EVIDENCE."
+      ]
+    },
+    {
+      "name": "reproducibility",
+      "status": "PASS",
+      "evidence": [
+        "The result does not depend on numerical experiments, external computation, or a formal toolchain.",
+        "The coordinate formulas, equality cases, Taylor bounds, singular-value comparison, and AGM identity are stated sufficiently explicitly for independent checking."
+      ]
+    },
+    {
+      "name": "expression_and_scope",
+      "status": "PASS",
+      "evidence": [
+        "The positive domain, mapping, iteration, Euclidean projection norm, quantifiers, exceptional set E, and constant-data boundary case are explicit.",
+        "The proof distinguishes the local linear multiplier from the global theorem: confirmed global convergence places every trajectory tail in the local neighborhood before the transverse analysis is applied.",
+        "The complex eigenpair is used only to describe local transverse rotation and scaling; global convergence is supplied separately by the confirmed upstream theorem.",
+        "The theorem is confirmed, while its literature novelty remains NEEDS_EVIDENCE and is excluded from the confirmed scope."
+      ]
+    },
+    {
+      "name": "library_consistency",
+      "status": "PASS",
+      "evidence": [
+        "The classification extends the confirmed global-convergence and limit-mean units without contradicting their claims.",
+        "No existing confirmed entry in the supplied library view states the Task D exact stratified Euclidean rate classification."
+      ]
+    },
+    {
+      "name": "governance",
+      "status": "PASS",
+      "evidence": [
+        "The bundle records the frozen proposition, proof, verification, hash policy, upstream knowledge dependencies, scope claims, and isolation attestation.",
+        "No isolation violation, digest mismatch, unresolved verification item, source dispute, or undisclosed conflicting claim is present in the admissible review inputs."
+      ]
+    }
+  ],
+  "findings": [],
+  "admission_manifest": {
+    "entry_type": "THEOREM",
+    "canonical_title": "Exact stratified Euclidean transverse rate for the four-variable alternating arithmetic-geometric mean iteration",
+    "scope_labels": [
+      "positive-four-variable-iteration",
+      "global-asymptotic-classification",
+      "euclidean-transverse-ratio",
+      "exceptional-AGM-class",
+      "novelty-needs-evidence"
+    ],
+    "source_links": [
+      "KU-AGMRING-B-GLOBAL-CONVERGENCE",
+      "KU-AGMRING-C-LIMIT-MEAN"
+    ],
+    "supersedes": [],
+    "review_status": "CONFIRMED"
+  },
+  "rationale": "All admission gates pass. The accepted unit is the single corrected stratified rate theorem: constant data yield undefined 0/0, nonconstant data in E have ratio limit 0, and data outside E have ratio limit 1/sqrt(2). The exact datum (1,4,1,4) is a witness internal to the exceptional class and the refutation component of this same theorem, not a second admission unit. The proof correctly connects confirmed global convergence to a local conformal linearization and does not infer global behavior from linearization alone. Confirmation does not include a novelty claim, which remains NEEDS_EVIDENCE.",
+  "created_at": "2026-08-03T14:51:47+08:00",
+  "producer_role": "scientific-reviewer"
+}

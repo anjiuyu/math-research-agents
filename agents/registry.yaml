@@ -1,0 +1,108 @@
+system: MathResearchAgentSystem
+version: 0.4.0
+protocol: agents/PROTOCOL.md
+artifact_contracts: agents/ARTIFACTS.md
+roles:
+  - id: problem_formalizer
+    name: 命题形式化 Agent
+    cluster: audit
+    definition: agents/audit/proposition-formalizer.md
+    isolation_group: specification
+    consumes: [problem_history, user_problem]
+    produces: [ProblemGenesis, ProblemSpec]
+    downstream: [raw_idea_generator, structural_expander, knowledge_retriever, adversarial_attacker]
+  - id: raw_idea_generator
+    name: 原始灵感 Agent
+    cluster: exploration
+    definition: agents/exploration/raw-idea-agent.md
+    isolation_group: exploration_raw
+    consumes: [ProblemSpec, approved_basic_knowledge]
+    produces: [Idea, ResearchTrailEntry]
+    downstream: [research_mentor]
+  - id: structural_expander
+    name: 结构拓展 Agent
+    cluster: exploration
+    definition: agents/exploration/structural-expansion-agent.md
+    isolation_group: exploration_structural
+    consumes: [ProblemSpec, definitions]
+    produces: [StructuralCandidate, ResearchTrailEntry]
+    downstream: [adversarial_attacker, research_mentor]
+  - id: knowledge_retriever
+    name: 检索 Agent
+    cluster: exploration
+    definition: agents/exploration/retrieval-agent.md
+    isolation_group: exploration_retrieval
+    consumes: [ProblemSpec, retrieval_target]
+    produces: [RetrievalEvidence, RetrievalUseMatrix, ResearchTrailEntry]
+    downstream: [research_mentor, proof_planner, scientific_reviewer]
+  - id: adversarial_attacker
+    name: 攻击与反例 Agent
+    cluster: exploration
+    definition: agents/exploration/attack-counterexample-agent.md
+    isolation_group: exploration_adversarial
+    consumes: [ProblemSpec, frozen_candidate]
+    produces: [AttackFinding, ResearchTrailEntry]
+    downstream: [research_mentor]
+  - id: research_mentor
+    name: 导师 Agent
+    cluster: mentor
+    definition: agents/mentor/mentor-agent.md
+    isolation_group: orchestration
+    consumes: [Idea, StructuralCandidate, RetrievalEvidence, RetrievalUseMatrix, AttackFinding, ResearchTrailEntry, IdeaTree]
+    produces: [ResearchDecision, CandidateLedger]
+    downstream: [proof_planner, scheduler]
+  - id: proof_planner
+    name: 证明规划 Agent
+    cluster: proof
+    definition: agents/proof/proof-planner.md
+    isolation_group: proof_planning
+    consumes: [ProblemSpec, ResearchDecision, approved_evidence]
+    produces: [ProofPlan, ProofObligation]
+    downstream: [proof_constructor]
+  - id: proof_constructor
+    name: 证明 Agent
+    cluster: proof
+    definition: agents/proof/prover.md
+    isolation_group: proof_construction
+    consumes: [ProblemSpec, approved_ProofPlan]
+    produces: [FinalProofArtifact]
+    downstream: [independent_verifier]
+  - id: independent_verifier
+    name: 独立验证 Agent
+    cluster: audit
+    definition: agents/audit/independent-verifier.md
+    isolation_group: verification
+    consumes: [ProblemSpec, FinalProofArtifact]
+    produces: [VerificationReport]
+    downstream: [scientific_reviewer]
+  - id: scientific_reviewer
+    name: 科学审稿 Agent
+    cluster: audit
+    definition: agents/audit/scientific-reviewer.md
+    isolation_group: publication_gate
+    consumes: [AdmissionBundle]
+    produces: [AdmissionDecision]
+    downstream: [controlled_storage, research_retrospector]
+  - id: research_retrospector
+    name: 研究复盘 Agent
+    cluster: reflection
+    definition: agents/reflection/retrospective-agent.md
+    isolation_group: process_audit
+    consumes: [RunManifest, ProblemGenesis, ProblemSpec, ResearchEnvelope, ResearchTrailEntry, RetrievalUseMatrix, CandidateLedger, ResearchDecision, ProofPlan, FinalProofArtifact, VerificationReport, AdmissionDecision]
+    produces: [RetrospectiveReport]
+    downstream: [ProcessState, user]
+workflow:
+  - problem_formalizer
+  - parallel:
+      - raw_idea_generator
+      - structural_expander
+      - knowledge_retriever
+      - adversarial_attacker
+  - research_mentor
+  - proof_planner
+  - proof_constructor
+  - independent_verifier
+  - scientific_reviewer
+  - research_retrospector
+on_terminal:
+  - research_retrospector

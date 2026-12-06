@@ -1,0 +1,25 @@
+bundle_id: AB-AGMRING-B-003
+version: 3
+supersedes: AB-AGMRING-B-002
+knowledge_unit_id: KU-AGMRING-B-GLOBAL-CONVERGENCE
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-B-001@1#sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+verification_report_ref: "VR-AGMRING-B-003@3#sha256:4c0d8672dd563055626a16a2e420b2c79300f57b640592b513e062210ccc9552"
+verification_binding:
+  decision: PASSED
+  verified_problem_file_hash: "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+  verified_proof_file_hash: "sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+  verification_payload_file_hash: "sha256:4c0d8672dd563055626a16a2e420b2c79300f57b640592b513e062210ccc9552"
+  isolation_attestation: true
+hash_policy_ref: "HASH-POLICY-AGMRING-002@2#sha256:b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6"
+dependency_evidence:
+  ref: "LIT-AGMRING-A-001@1#sha256:66094aced1a206d92a9c8f90bbf87690eedf2fad55189cc805a643c27a34cd6c"
+  execution_status: COMPLETED
+  novelty_status: NEEDS_EVIDENCE
+provenance_refs: [D-AGMRING-001, PT-AGMRING-B-002, RET-AGMRING-002]
+library_view_version: "empty-local-kdb"
+scope_claims:
+  - "For every x in (0,infinity)^4, there exists K(x)>0 such that F^n(x) converges to K(x) times the all-ones vector."
+  - "Every positive finite periodic orbit is a positive diagonal fixed point."
+  - "Pasteczka 2023 extended-means theory applies and supplies no exact asymptotic rate."
+status: pending_review

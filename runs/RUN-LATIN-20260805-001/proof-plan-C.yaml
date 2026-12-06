@@ -1,0 +1,107 @@
+lineage:
+  run_id: RUN-LATIN-20260805-001
+  parent_decision_ref: D-LATIN-20260805-001
+  input_artifact_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001, RET-LATIN-007]
+  downstream_role: proof_constructor
+proof_obligations:
+  - obligation_id: PO-LATIN-C-001
+    proposition_id: P-LATIN-20260805-001
+    statement: "对所有 n>=1，(n!)^(2n)/n^(n^2) <= L_n <= prod_{k=1}^n (k!)^(n/k)。"
+    kind: bound
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "L_n 是固定标号拉丁方计数。"
+    dependencies: []
+    allowed_methods: [approved_result_instantiation]
+    source_scope: [RET-LATIN-007]
+    discharge_criterion: "逐字匹配 RET-LATIN-007 的对象、量词和上下界，并记录其全部适用条件。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-C-002
+    proposition_id: P-LATIN-20260805-001
+    statement: "经典下界的对数为 n^2 log n-2n^2+o(n^2)。"
+    kind: lemma
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "令 n 趋于无穷并使用自然对数。"
+    dependencies: [PO-LATIN-C-001]
+    allowed_methods: [logarithm, stirling_estimate]
+    source_scope: [RET-LATIN-007]
+    discharge_criterion: "从 2n log(n!)-n^2 log n 出发，用带显式余项的 Stirling 估计得到误差 o(n^2)。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-C-003
+    proposition_id: P-LATIN-20260805-001
+    statement: "经典上界的对数为 n^2 log n-2n^2+o(n^2)。"
+    kind: lemma
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "令 n 趋于无穷并使用自然对数。"
+    dependencies: [PO-LATIN-C-001]
+    allowed_methods: [logarithm, stirling_estimate, sum_estimate]
+    source_scope: [RET-LATIN-007]
+    discharge_criterion: "估计 n sum_{k<=n} log(k!)/k，并证明累计余项为 o(n^2)。"
+    risk: medium
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-C-004
+    proposition_id: P-LATIN-20260805-001
+    statement: "log L_n=n^2 log n-2n^2+o(n^2)。"
+    kind: bound
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "渐近变量为 n。"
+    dependencies: [PO-LATIN-C-002, PO-LATIN-C-003]
+    allowed_methods: [squeeze_theorem]
+    source_scope: [RET-LATIN-007]
+    discharge_criterion: "由上下界取对数后的匹配主项应用夹逼，并保持 o(n^2) 量级。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-C-005
+    proposition_id: P-LATIN-20260805-001
+    statement: "L_n=(n/e^2+o(n))^(n^2)，且该式只表达对数主阶而非精确公式。"
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "渐近变量为 n。"
+    dependencies: [PO-LATIN-C-004]
+    allowed_methods: [exponentiation, equivalent_asymptotic_rewriting]
+    source_scope: [RET-LATIN-007]
+    discharge_criterion: "把对数渐近等价改写为底数 (n/e^2)exp(o(1))=n/e^2+o(n)，并明确不提升结论强度。"
+    risk: medium
+    status: proposed
+    blocker: null
+proof_tree:
+  tree_id: PT-LATIN-C-002
+  revision_status: revised
+  proposition_id: P-LATIN-20260805-001
+  root_obligation_id: PO-LATIN-C-005
+  semantics: explicit_per_node
+  nodes:
+    - obligation_id: PO-LATIN-C-005
+      children: [PO-LATIN-C-004]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-C-004
+      children: [PO-LATIN-C-002, PO-LATIN-C-003]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-C-002
+      children: [PO-LATIN-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-C-003
+      children: [PO-LATIN-C-001]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-C-001
+      children: []
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: false
+    closes_knowledge_unit: C
+    main_problem_status: OPEN
+    uncovered_aspects:
+      - "不证明简单闭式不存在。"
+      - "不提供或证明 n=12 的精确值。"
+      - "不处理高维维数随 n 变化的渐近。"
+  planning_status: ready_for_approval

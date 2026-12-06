@@ -1,0 +1,18 @@
+knowledge_unit_id: KU-AGMRING-E-EVEN-CYCLES
+status: CONFIRMED
+admission_decision_ref: "AD-AGMRING-E-001@1#sha256:bf0ef338bfa747b9d6fa6e952d2f2c9d54819b9de2d94be71026c5cec97b08fe"
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-E-001@1#sha256:afc7e86f4931a982d5e4d7ae51372650a604dac5fe03be7f1e4e59186af10166"
+verification_ref: "VR-AGMRING-E-001@1#sha256:17656fb7541060fdd926f7a83bebbcc4f40b3b6ae3aeff14491364a6f24ed749"
+title: "Even-cycle alternating arithmetic-geometric mean theorem under the frozen forward convention"
+claims:
+  - "Every positive orbit converges to a positive consensus for each even N=2m, and every finite positive periodic orbit is diagonal."
+  - "The invariant mean K_N is a continuous, positively homogeneous, strictly coordinate-increasing, concave nonconvex strict mean between G_N and A_N, invariant under rotations by two sites."
+  - "The arithmetic and logarithmic-geometric dissipation-series representations are valid."
+  - "The diagonal Jacobian has transverse Euclidean norm cos(pi/N), yielding an eventual nonlinear upper factor cos(pi/N)+epsilon for every orbit."
+  - "Alternating two-value data have exact error-ratio limit 0; compatible even-periodic subspaces inherit smaller even-ring dynamics."
+  - "A/G relabelings on the fixed forward graph converge by the checked extended-means theorem; arbitrary orientations require an ergodic dependency graph."
+open_scope:
+  - "Complete exact orbitwise rate classification for N>4."
+  - "Closed forms and integral or variational representations for K_N."
+novelty_status: NEEDS_EVIDENCE

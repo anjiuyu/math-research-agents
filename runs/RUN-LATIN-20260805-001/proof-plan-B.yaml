@@ -1,0 +1,124 @@
+lineage:
+  run_id: RUN-LATIN-20260805-001
+  parent_decision_ref: D-LATIN-20260805-001
+  input_artifact_refs: [P-LATIN-20260805-001, D-LATIN-20260805-001, RET-LATIN-004]
+  downstream_role: proof_constructor
+proof_obligations:
+  - obligation_id: PO-LATIN-B-001
+    proposition_id: P-LATIN-20260805-001
+    statement: "映射 A 对应的 0-1 数组 T(i,j,k)=1 当且仅当 A(i,j)=k；A 是拉丁方当且仅当 T 的每条坐标轴线之和均为 1。"
+    kind: equivalence
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "三个坐标均取固定标号 [n]。"
+    dependencies: []
+    allowed_methods: [definition_unfolding, coordinatewise_equivalence]
+    source_scope: [P-LATIN-20260805-001]
+    discharge_criterion: "逐一核对固定 (i,j)、(i,k)、(j,k) 的三类轴线条件与函数性、行排列、列排列完全对应。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-B-002
+    proposition_id: P-LATIN-20260805-001
+    statement: "固定 k 的切片 M_k=(T(i,j,k)) 是置换矩阵，且全部切片两两不交并逐格覆盖 n×n 网格。"
+    kind: lemma
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "切片编号 k 是固定符号标号。"
+    dependencies: [PO-LATIN-B-001]
+    allowed_methods: [slice_analysis, line_sum_counting]
+    source_scope: [P-LATIN-20260805-001]
+    discharge_criterion: "由三类轴线和为 1 分别推出每片每行每列唯一以及逐格恰被一片覆盖。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-B-003
+    proposition_id: P-LATIN-20260805-001
+    statement: "任意按 k 标号的 n 个两两不交且逐格覆盖的置换矩阵可唯一拼成满足强轴线条件的三维 0-1 数组及一个拉丁方。"
+    kind: equivalence
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "切片与符号使用同一固定标号。"
+    dependencies: [PO-LATIN-B-002]
+    allowed_methods: [inverse_construction, bijection]
+    source_scope: [P-LATIN-20260805-001]
+    discharge_criterion: "给出拼接逆映射，并验证三类轴线和为 1 与唯一性。"
+    risk: medium
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-B-004
+    proposition_id: P-LATIN-20260805-001
+    statement: "per(X)^n 的展开项由按顺序标号的 n 个置换矩阵组成，其单项式记录各网格变量被这些矩阵使用的次数。"
+    kind: definition_unfolding
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "X=(x_ij) 为 n×n 的交换不定元矩阵。"
+    dependencies: []
+    allowed_methods: [algebraic_expansion, permanent_definition]
+    source_scope: [RET-LATIN-004]
+    discharge_criterion: "把展开索引明确写成 n 个有序置换，并把每个 x_ij 的指数识别为覆盖次数。"
+    risk: low
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-B-005
+    proposition_id: P-LATIN-20260805-001
+    statement: "展开项贡献单项式 prod_{i,j}x_ij 当且仅当相应 n 个置换矩阵两两不交且逐格覆盖。"
+    kind: equivalence
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "每个网格变量的目标指数均为 1。"
+    dependencies: [PO-LATIN-B-004]
+    allowed_methods: [coefficient_extraction, exponent_comparison]
+    source_scope: [RET-LATIN-004]
+    discharge_criterion: "证明所有变量指数恰为 1 与每格恰被一个切片使用等价，且无符号抵消。"
+    risk: medium
+    status: proposed
+    blocker: null
+  - obligation_id: PO-LATIN-B-006
+    proposition_id: P-LATIN-20260805-001
+    statement: "L_n 等于强轴线三维 0-1 数组数、兼容的有序置换矩阵切片族数，并满足 L_n=[prod_{i,j}x_ij]per(X)^n。"
+    kind: terminal_claim
+    assumptions:
+      - assumption_id: AS-LATIN-001
+        usage_scope: "全部模型保留行、列、符号的固定标号。"
+    dependencies: [PO-LATIN-B-001, PO-LATIN-B-003, PO-LATIN-B-005]
+    allowed_methods: [bijection, coefficient_extraction]
+    source_scope: [P-LATIN-20260805-001, RET-LATIN-004]
+    discharge_criterion: "串联双射与系数识别，证明三种计数完全相同。"
+    risk: medium
+    status: proposed
+    blocker: null
+proof_tree:
+  tree_id: PT-LATIN-B-002
+  revision_status: revised
+  proposition_id: P-LATIN-20260805-001
+  root_obligation_id: PO-LATIN-B-006
+  semantics: explicit_per_node
+  nodes:
+    - obligation_id: PO-LATIN-B-006
+      children: [PO-LATIN-B-001, PO-LATIN-B-003, PO-LATIN-B-005]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-B-001
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-B-002
+      children: [PO-LATIN-B-001]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-B-003
+      children: [PO-LATIN-B-002]
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-B-004
+      children: []
+      child_semantics: all_required
+    - obligation_id: PO-LATIN-B-005
+      children: [PO-LATIN-B-004]
+      child_semantics: all_required
+  coverage:
+    closes_original_proposition_if_discharged: false
+    closes_knowledge_unit: B
+    main_problem_status: OPEN
+    uncovered_aspects:
+      - "不证明简单闭式不存在。"
+      - "不提供或证明 n=12 的精确值。"
+      - "不处理高维维数随 n 变化的渐近。"
+  planning_status: ready_for_approval

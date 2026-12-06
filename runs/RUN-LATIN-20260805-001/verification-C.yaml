@@ -1,0 +1,144 @@
+schema_version: "1.0"
+id: VR-LATIN-C-001
+artifact_type: VerificationReport
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+knowledge_unit: C
+decision: PASSED
+problem_spec_id: P-LATIN-20260805-001
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+problem_spec_file_sha256: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+proof_id: FPA-LATIN-C-001
+proof_hash: "sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+verified_proof_version: 1
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+  business_inputs_read:
+    - runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    - runs/RUN-LATIN-20260805-001/final-proof-C.md
+  governance_inputs_read:
+    - agents/PROTOCOL.md
+    - agents/ARTIFACTS.md
+    - agents/registry.yaml
+    - agents/audit/independent-verifier.md
+  forbidden_inputs_read: []
+  attestation: >-
+    本验证上下文未读取证明计划、探索工件、导师决定、证明者 memory、草稿、
+    对话、scratchpad、chain-of-thought、检索历史、运行 manifest 或其他知识单元材料。
+checks:
+  - name: input_contract_and_freeze
+    status: PASS
+    evidence:
+      - "ProblemSpec status=FROZEN。"
+      - "FinalProofArtifact freeze_status=FROZEN_FOR_VERIFICATION，status=COMPLETED。"
+      - "证明的 run_id、proposition_id 与 ProblemSpec 一致。"
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "证明 problem_ref 绑定 P-LATIN-20260805-001@1 及规范摘要 sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2。"
+      - "独立重算 ProblemSpec 按其声明 hash_scope 删除顶层 content_hash 行后的 SHA-256，结果与声明值一致。"
+      - "冻结证明文件完整字节 SHA-256 为 sha256:319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0。"
+  - name: statement_match
+    status: PASS
+    evidence:
+      - "成品讨论的 L_n 是固定行、列和符号标号下的 n 阶拉丁方数量，与 ProblemSpec 完全相同。"
+      - "ProblemSpec 明确授权 lower_and_upper_bounds 与 asymptotic_results；成品未把部分渐近结果宣称为任意阶精确计数的闭合。"
+  - name: source_application_labeling
+    status: PASS
+    evidence:
+      - "PO-LATIN-C-001 明确标为 VERIFIED_SOURCE_APPLICATION，并明确声明本轮不重证 Egorychev–Falikman 或 Brégman 定理。"
+      - "PO-LATIN-C-002 至 C-005 明确标为 CURRENT_RUN_DERIVATION，来源结果与本轮推导没有混写。"
+  - name: classical_bounds
+    status: PASS
+    evidence:
+      - "Stones (2010) 以固定行列位置和固定符号集定义 L_n；其 §3 的逐行扩张永久式框架与 van der Waerden 永久式下界在 k=n 时给出 (n!)^(2n)/n^(n^2) <= L_n。"
+      - "同一 §3 的扩张乘积式 (4) 与 Brégman 界 per(M)<=product_i(r_i!)^(1/r_i)，对行列和均为 k 的模板逐 k=1,...,n 相乘，给出 L_n<=product_{k=1}^n(k!)^(n/k)。"
+      - "两界对每个正整数 n 适用；n=1 时两端与 L_1 都等于 1。"
+  - name: lower_bound_stirling_derivation
+    status: PASS
+    evidence:
+      - "2n log(n!)-n^2 log n 代入 log(n!)=n log n-n+O(log(n+1)) 后，主项为 n^2 log n-2n^2。"
+      - "余项 O(n log(n+1)) 除以 n^2 后趋于 0，故为 o(n^2)。"
+  - name: upper_bound_stirling_and_summation
+    status: PASS
+    evidence:
+      - "log B_n^+=n sum_{k<=n} log(k!)/k 的展开正确。"
+      - "统一余项求和至多为 O(n log^2(n+1))，且 log^2(n+1)/n -> 0，所以确为 o(n^2)。"
+      - "n sum_{k<=n}log k-n^2=n log(n!)-n^2 给出相同主项 n^2 log n-2n^2。"
+  - name: squeeze_to_log_asymptotic
+    status: PASS
+    evidence:
+      - "对数在正数上严格递增，L_n 的上下界均为共同中心项加 o(n^2)；除以 n^2 后可直接夹逼到 0。"
+  - name: exponential_rewrite
+    status: PASS
+    evidence:
+      - "从 log L_n=n^2(log n-2+epsilon_n)、epsilon_n->0 指数化，得到精确表示 L_n=(n e^-2 e^epsilon_n)^(n^2)。"
+      - "e^epsilon_n=1+o(1)，故底数可写为 n/e^2+o(n)。"
+  - name: no_ratio_asymptotic_upgrade
+    status: PASS
+    evidence:
+      - "成品明确否定 L_n/(n/e^2)^(n^2)->1 的推论。现有结论只保证该比值为 exp(o(n^2))，不保证趋于 1。"
+  - name: scope_and_assumption_discipline
+    status: PASS
+    evidence:
+      - "未增加未声明量词、未改换计数对象、未声称一般闭式不存在，也未处理未定义的高维对象。"
+      - "main_problem_status 保持 OPEN，与 ProblemSpec 的部分结果授权一致。"
+issues: []
+theorem_checks:
+  - id: TC-C-001
+    theorem_or_result: "Stones 对拉丁矩形计数对象、永久式上下界框架及拉丁方主指数极限的综述陈述"
+    source:
+      author: Douglas S. Stones
+      title: The Many Formulae for the Number of Latin Rectangles
+      publication: The Electronic Journal of Combinatorics 17(1), A1 (2010)
+      doi: "10.37236/487"
+      url: "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1a1/pdf/"
+      locations:
+        - "§1, definition of L_{k,n}, L_n and fixed row/column/symbol convention"
+        - "§3, equation (4), van der Waerden-derived lower bound, and Brégman permanent bound"
+        - "§7, equation (18)"
+    claimed_use: "支持 PO-LATIN-C-001 的经典上下界；§7 作为相容性复核。"
+    condition_match: exact
+    result: PASS
+    notes:
+      - "§3 的陈述在 k=n 时逐式化简为成品使用的上下界。"
+      - "§7 的 (1/n)L_n^(1/n^2)->exp(-2) 与 C-004/C-005 完全相容，但本验证没有用它替代成品的 Stirling 推导。"
+tool_checks:
+  - id: TOOL-C-001
+    tool: "PowerShell Get-Content / rg"
+    purpose: "完整读取必需治理文件，并只定位和读取两个获准业务输入。"
+    result: PASS
+    scope: "未读取任何禁止输入。"
+  - id: TOOL-C-002
+    tool: "PowerShell Get-FileHash (SHA-256)"
+    purpose: "绑定 ProblemSpec 与冻结证明的文件字节。"
+    result: PASS
+    outputs:
+      problem_spec_file_sha256: "5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+      proof_file_sha256: "319722046c3cbc998d1e9e5e295eeaa3c36ea01458c165aa70a5bb49310512f0"
+  - id: TOOL-C-003
+    tool: ".NET SHA-256 via PowerShell"
+    purpose: "按 ProblemSpec 声明的 hash_scope 复算规范摘要。"
+    result: PASS
+    output: "a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    compatibility_note: >-
+      首次尝试调用当前环境不支持的静态 HashData/ToHexString API 而失败；
+      随后使用 SHA256.Create().ComputeHash 与 BitConverter 完成同一只读计算。
+      该兼容性失败不影响任何数学结论或输入内容。
+  - id: TOOL-C-004
+    tool: "只读网络检索与 PDF 文本检查"
+    purpose: "仅核查成品显式列出的 Stones 原始来源。"
+    result: PASS
+    inspected_source: "DOI 10.37236/487 的期刊落地页与 46 页论文 PDF"
+    findings:
+      - "论文元数据、对象定义、§3 条件及公式、§7 方程 (18) 均与成品引用相容。"
+      - "未检索或使用任何成品未列出的数学来源。"
+residual_uncertainties: []
+created_at: "2026-08-05T16:10:01+08:00"
+producer_role: independent-verifier
+producer_role_version: "1.0.0"
+status: COMPLETED
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:65c9e9dc0c716eac3d3f16ada7964aea35dcd2fed0e3ce9aa4a1ffe2e4de6811"

@@ -1,0 +1,68 @@
+run_id: RUN-AGMRING-20260803-001
+problem_ref: "P-AGMRING-001@1#sha256:97b9340d05b129922b4529aef6b9b7130807795ebe1ad61f03a5a6cf53dad30a"
+raw_ideas:
+  - id: IDEA-AGMRING-RAW-001
+    hash: "sha256:8f3fce1b99ce9919a64fd2cb4c584713a82d3ad36097585ec7480dbb23ad1233"
+    claim: "Three-step strict log-spread contraction may prove global consensus."
+  - id: IDEA-AGMRING-RAW-002
+    hash: "sha256:8bb2deafbd4ce9926beb414e2534d8548c0778fda09c5e95d8f05b64512763e8"
+    claim: "Arithmetic mean decreases and geometric mean increases, yielding a Lyapunov sandwich."
+  - id: IDEA-AGMRING-RAW-003
+    hash: "sha256:166f1f2991771dfed06ed8f194cb729f0d69db717471b1ea6bc569573ad47589"
+    claim: "K has arithmetic-dissipation and logarithmic-geometric-dissipation orbit-sum representations."
+  - id: IDEA-AGMRING-RAW-004
+    hash: "sha256:4aeb2dfc5e31322895e999c27d4b20ae6728e1a80e3692d200bcefa431960e4c"
+    claim: "Generic transverse rate is 1/sqrt(2); the invariant AGM surface has faster convergence."
+  - id: IDEA-AGMRING-RAW-005
+    hash: "sha256:b44c52f08ea356816967000fd610cf172d9c113c6834cdfa411b2adacf682382"
+    claim: "Under a natural even-ring orientation, the generic local rate is cos(pi/N)."
+structural_candidates:
+  - {id: STRUCT-AGMRING-001, topic: order_homogeneity_strict_internality}
+  - {id: STRUCT-AGMRING-002, topic: three_step_min_max_propagation}
+  - {id: STRUCT-AGMRING-003, topic: log_coordinates_and_product_dissipation}
+  - {id: STRUCT-AGMRING-004, topic: limit_mean_properties_and_bounds}
+  - {id: STRUCT-AGMRING-005, topic: projective_normalization}
+  - {id: STRUCT-AGMRING-006, topic: diagonal_jacobian_spectrum}
+  - {id: STRUCT-AGMRING-007, topic: rate_stratification_and_AGM_surface}
+  - {id: STRUCT-AGMRING-008, topic: orientation_parameterized_even_ring}
+literature_evidence:
+  - id: RET-AGMRING-001
+    classification: not_located
+    claim: "No exact formula match located; novelty remains NEEDS_EVIDENCE."
+  - id: RET-AGMRING-002
+    classification: directly_applicable_general_theorem
+    source: "https://doi.org/10.1007/s00025-023-01922-6"
+    claim: "Extended-means graph theorem gives global consensus and a unique continuous strict invariant mean."
+  - id: RET-AGMRING-003
+    classification: directly_applicable_after_weak_contractivity
+    source: "https://doi.org/10.7153/mia-2021-24-15"
+  - id: RET-AGMRING-004
+    classification: similar_but_sparse_hypothesis_gap
+    source: "https://journals.us.edu.pl/index.php/AMSIL/article/view/14150"
+  - id: RET-AGMRING-005
+    classification: similar_but_rate_not_transferable
+    source: "https://doi.org/10.4064/cm6479-2-2016"
+  - id: RET-AGMRING-006
+    classification: similar_mixed_arithmetic_geometric_consensus
+    source: "https://doi.org/10.1080/10236190500457811"
+  - id: RET-AGMRING-007
+    classification: similar_but_one_step_properness_fails
+    source: "https://doi.org/10.4171/EM/109"
+  - id: RET-AGMRING-008
+    classification: similar_continuous_time_geometric_consensus
+    source: "https://arxiv.org/abs/1511.02604"
+  - id: RET-AGMRING-009
+    classification: similar_borchardt_AGM
+    source: "https://eudml.org/doc/85407"
+  - id: RET-AGMRING-010
+    classification: exact_rate_not_located
+attack_findings:
+  - {id: ATK-AGMRING-001, status: verified, effect: "global convergence and no non-diagonal cycle survived"}
+  - {id: ATK-AGMRING-002, status: verified, effect: "only constant data cause zero denominator; no nonconstant finite hit"}
+  - {id: ATK-AGMRING-003, status: verified, effect: "G<=K<=A with constant-only equality survived"}
+  - {id: ATK-AGMRING-004, status: verified, effect: "only half-turn symmetry is structurally justified"}
+  - {id: ATK-AGMRING-005, status: verified, effect: "one-step cyclic symmetry disproved"}
+  - {id: ATK-AGMRING-006, status: verified, effect: "universal 1/sqrt(2) rate disproved by a=c,b=d"}
+  - {id: ATK-AGMRING-007, status: verified, effect: "complex transverse spectrum and zero mode require rate stratification"}
+  - {id: ATK-AGMRING-008, status: numeric_candidate, effect: "range ratio may oscillate though Euclidean P-norm need not"}
+  - {id: ATK-AGMRING-009, status: verified_conditional_on_orientation, effect: "even-ring map must be indexed before analysis"}

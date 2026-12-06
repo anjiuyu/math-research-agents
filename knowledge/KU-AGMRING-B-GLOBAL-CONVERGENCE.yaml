@@ -1,0 +1,13 @@
+knowledge_unit_id: KU-AGMRING-B-GLOBAL-CONVERGENCE
+status: CONFIRMED
+admission_decision_ref: "AD-AGMRING-B-003@3#sha256:75975b6e8f5b4ddf53fea53185907ffb591ea5c991bec77438f16eae24071202"
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-B-001@1#sha256:f29f9384c7173a3f5328bcdd4abf66385eb463d319c8d3ae8213a4dec7a25c45"
+verification_ref: "VR-AGMRING-B-003@3#sha256:4c0d8672dd563055626a16a2e420b2c79300f57b640592b513e062210ccc9552"
+title: "Global consensus convergence of the four-variable alternating arithmetic-geometric mean iteration"
+claims:
+  - "For every x in (0,infinity)^4 there exists K(x)>0 such that F^n(x) converges to K(x) times the all-ones vector."
+  - "Every positive finite periodic orbit is a positive diagonal fixed point."
+novelty_status: NEEDS_EVIDENCE
+source_links:
+  - "https://doi.org/10.1007/s00025-023-01922-6"

@@ -1,0 +1,102 @@
+schema_version: "1.0"
+id: AD-LATIN-B-003
+artifact_type: AdmissionDecision
+artifact_version: 3
+run_id: RUN-LATIN-20260805-001
+bundle_id: AB-LATIN-B-003
+bundle_version: 3
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+decision: ACCEPT
+destination: KNOWLEDGE_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+verification_report_hash: "sha256:f3710ab62020ce1eb47bf7009380c4098127255373cccd3f4a12e3e9a6d59b63"
+binding_summary:
+  problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  proof_ref: "FPA-LATIN-B-002@2#sha256:9dcc885e2d246d0fca9c56d59366209a3d43e593440453855d6c0f8fd0bc239d"
+  verification_report_ref: "VR-LATIN-B-002@1#sha256:f3710ab62020ce1eb47bf7009380c4098127255373cccd3f4a12e3e9a6d59b63"
+  problem_spec_full_file_sha256: "5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+  proof_full_file_sha256: "b0e1242179c5fb697e9bf953a3de7adbd6a6b583d8e12cac486aff8b144d1d3a"
+  verification_report_full_file_sha256: "97c8de89a2fbdc9d53fc9a6b864d0d9176faec7afdcad8ef3752453943bca61b"
+  verification_decision: PASSED
+  isolation_attestation: true
+previous_required_actions:
+  source_decision: AD-LATIN-B-001
+  status: SATISFIED
+  evidence:
+    - "新稳定证明工件 FPA-LATIN-B-002@2 声明 hash_scope 与可复算 content_hash；完整文件摘要亦已绑定。"
+    - "新独立验证 VR-LATIN-B-002@1 在 fresh context 中仅消费冻结 ProblemSpec 与 FPA-LATIN-B-002@2，结论为 PASSED，且无残余不确定性。"
+    - "AB-LATIN-B-003 是新的单一审稿包，精确引用验证报告的完整 ID、版本、自摘要及完整文件摘要；旧决定与旧包保留为不可变审计记录。"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-B-003 仅包含 KU-LATIN-B-EXACT-ENCODINGS、一个冻结 ProblemSpec、一份最终证明和一份独立验证报告。"
+      - "知识单元只覆盖同一结论链中的强轴线数组、兼容有序切片族及永久式系数表示。"
+  - name: artifact_binding
+    status: PASS
+    evidence:
+      - "包、证明和验证报告一致绑定 P-LATIN-20260805-001@1 与 FPA-LATIN-B-002@2。"
+      - "ProblemSpec、证明和验证报告按各自声明 hash_scope 复算的 SHA-256 分别为 a7e74cfa...、9dcc885e...、f3710ab6...，均与引用一致。"
+      - "证明和验证报告的完整文件 SHA-256 分别为 b0e12421... 与 97c8de89...，与 AB-LATIN-B-003 的 exact_file_bindings 一致；验证报告还绑定 ProblemSpec 完整文件摘要 5e165d62...。"
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "VR-LATIN-B-002@1 的 decision 为 PASSED、issues 与 residual_uncertainties 均为空。"
+      - "隔离声明确认 fresh_context=true、allowed_inputs_only=true、forbidden_context_observed=false。"
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "证明显式构造拉丁方与三类轴线和均为 1 的 0-1 数组之间的互逆映射。"
+      - "证明显式构造数组与带符号标号、两两不交且逐格覆盖的置换矩阵切片族之间的互逆映射。"
+      - "永久式逐项展开中变量指数等于网格使用次数，因此目标平方自由单项式的系数恰计数同一有序切片族。"
+  - name: provenance
+    status: PASS
+    evidence:
+      - "RET-LATIN-004 将 Stones, Theorem 5.1 定位到 DOI 10.37236/487，并记录适用条件与不可支持的扩张。"
+      - "最终证明从永久式定义自足推导全部关键结论，外部来源仅作一致性说明而非缺失论证的替代。"
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "全部自摘要均给出明确 UTF-8、换行规范和省略行规则，并已独立复算。"
+      - "验证报告记录 n=1,2,3,4 的独立有限穷举结果作为辅助核对，同时一般性结论不依赖该计算。"
+  - name: scope
+    status: PASS
+    evidence:
+      - "结论对所有 n>=1、固定行列符号标号的 L_n 成立，与 ProblemSpec 的量词和计数约定一致。"
+      - "包明确排除多项式时间算法、简单闭式和独立切片乘法；证明另明确不主张 n=12 数值、闭式不存在性或变维渐近。"
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "library_view_version 为 empty；本审稿输入中没有现有条目或冲突记录。"
+      - "admission_manifest 不声称替代既有已确认知识条目。"
+  - name: governance
+    status: PASS
+    evidence:
+      - "AB-LATIN-B-003 通过 supersedes 与 requirement_disposition 明确关联上一审稿周期，且 AD-LATIN-B-001 的三项 required actions 均已完成。"
+      - "新证明、新验证和新审稿包均使用新 ID/版本/摘要；未沿用旧验证静默覆盖修订后的证明。"
+findings: []
+admission_manifest:
+  entry_type: THEOREM
+  canonical_title: "拉丁方的强轴线三维表示与永久式系数公式"
+  scope_labels:
+    - "n>=1"
+    - labelled_latin_squares
+    - strong_line_3d_zero_one_arrays
+    - ordered_compatible_permutation_slices
+    - permanent_coefficient_formula
+  source_links:
+    - "RET-LATIN-004"
+    - "https://doi.org/10.37236/487"
+  supersedes: []
+  review_status: CONFIRMED
+rationale: >-
+  AB-LATIN-B-003 已完成上一决定要求的治理返工：证明获得新的稳定 ID、版本、hash_scope、
+  可复算自摘要与完整文件绑定，并由新鲜隔离上下文中的独立验证报告重新验证为 PASSED。
+  包、命题、证明与验证报告的 ID、版本、自摘要和完整文件摘要全部一致。证明对冻结计数对象给出
+  自足的双射和系数提取论证，结论范围清楚，来源可定位，无阻断项或残余不确定性，故准予进入知识库。
+created_at: "2026-08-05T16:47:37+08:00"
+producer_role: scientific-reviewer
+status: COMPLETED
+hash_scope: "SHA-256 of the UTF-8 encoding of the full YAML document after normalizing CRLF and CR line endings to LF and omitting exactly the single top-level line whose literal prefix is 'content_hash:'; all other lines are retained in order and the final LF is preserved"
+content_hash: "sha256:905609e0b3e400cad48906f82a47cfdd19f52ddba1c9386742283b65c381f165"

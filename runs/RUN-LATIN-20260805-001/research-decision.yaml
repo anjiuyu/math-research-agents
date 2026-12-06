@@ -1,0 +1,132 @@
+decision_id: D-LATIN-20260805-001
+run_id: RUN-LATIN-20260805-001
+problem_id: P-LATIN-20260805-001
+problem_version: 1
+selected_branch_ids:
+  - BRANCH-LATIN-A-NORMALIZATION
+  - BRANCH-LATIN-B-EXACT-ENCODINGS
+  - BRANCH-LATIN-C-BOUNDS-ASYMPTOTIC
+  - BRANCH-LATIN-D-HIGH-DIMENSION
+input_artifact_refs:
+  - RAW-LATIN-BUNDLE-001
+  - STRUCTSET-LATIN-20260805-001
+  - RET-LATIN-20260805-001
+  - ATK-LATIN-20260805-RETRY-001
+selection_links:
+  - artifact_ref: IDEA-LATIN-RAW-001
+    effect: "把用户的阶乘因子直觉变成常纤维规范化候选。"
+  - artifact_ref: STRUCT-LATIN-006
+    effect: "给出唯一符号规范化与固定首行的行规范化，排除额外列因子。"
+  - artifact_ref: ATK-LATIN-C1
+    effect: "规范化关系在所有 n>=1 存活，可进入证明。"
+  - artifact_ref: STRUCT-LATIN-001
+    effect: "将三维体素直觉精确化为三维 0-1 轴线唯一数组。"
+  - artifact_ref: ATK-LATIN-C2
+    effect: "确认 n^2 个离散互异体素加三个满支撑投影足以得到拉丁方，但要求冻结投影语义。"
+  - artifact_ref: ATK-LATIN-C3
+    effect: "否定任意置换切片无条件拼接，强制加入两两不交且覆盖。"
+  - artifact_ref: RET-LATIN-004
+    effect: "核验 permanent(X)^n 的目标系数公式已有来源且条件匹配。"
+  - artifact_ref: RET-LATIN-005
+    effect: "证明‘没有一般精确公式’是过强说法，但有限和不等于易计算闭式。"
+  - artifact_ref: IDEA-LATIN-RAW-004
+    effect: "提供按拉丁矩形逐行使用永久式界的直接路线。"
+  - artifact_ref: RET-LATIN-007
+    effect: "核验经典上下界及其仅为对数主阶的适用范围。"
+  - artifact_ref: STRUCT-LATIN-008
+    effect: "把高维直觉改写为强轴线条件下的 d 维 permutation。"
+  - artifact_ref: ATK-LATIN-C5
+    effect: "否定无兼容条件的高维堆叠，保留逐位置横向排列的充要条件。"
+  - artifact_ref: RET-LATIN-009
+    effect: "在固定维数条件下提供高维数量主指数渐近的文献证据。"
+paused_or_rejected:
+  - branch_id: BRANCH-LATIN-SIMPLE-CLOSED-FORM
+    status: open
+    reason: "已有一般精确公式，但本轮没有找到易计算的简单表达；未定义闭式类别，不能证明不存在。"
+  - branch_id: BRANCH-LATIN-N12-EXACT
+    status: NEEDS_EVIDENCE
+    reason: "本轮公开来源只核验到 n=11；未命中 n=12 不构成不存在性证据。"
+  - branch_id: BRANCH-LATIN-INDEPENDENT-SLICES
+    status: rejected
+    reason: "ATK-LATIN-C3 的 n=2 重复切片反例。"
+  - branch_id: BRANCH-LATIN-UNCONSTRAINED-HIGH-D-GLUING
+    status: rejected
+    reason: "ATK-LATIN-C5 的 n=2 重复拉丁切片反例。"
+  - branch_id: BRANCH-LATIN-ORBIT-COUNT-TIMES-GROUP-SIZE
+    status: rejected
+    reason: "完整行列符号作用存在稳定子；无权同位类数不能统一乘 (n!)^3。"
+decision_rationale:
+  novelty: 0.15
+  feasibility: 0.94
+  evidence_strength: 0.92
+  counterexample_risk: 0.22
+  expected_cost: 0.64
+next_action:
+  recipient_role: proof_planner
+  objective: "分别规划规范化恒等式、精确编码等价、经典界与主指数渐近、高维兼容切片四个知识单元。"
+  parent_decision_ref: D-LATIN-20260805-001
+required_inputs:
+  - P-LATIN-20260805-001
+  - RET-LATIN-001
+  - RET-LATIN-004
+  - RET-LATIN-007
+  - RET-LATIN-008
+  - RET-LATIN-009
+candidate_ledger:
+  - candidate_ref: IDEA-LATIN-RAW-001
+    first_seen_trail_ref: TRAIL-LATIN-RAW-001
+    public_rationale_refs: [TRAIL-LATIN-RAW-001, TRAIL-STRUCT-LATIN-006]
+    supporting_refs: [ATK-LATIN-C1, RET-LATIN-001]
+    attacking_refs: []
+    retrieval_use_refs: [RUM-LATIN-20260805-001]
+    disposition: selected
+    criteria_applied: [exactness, short_direct_proof, user_origin]
+    disposition_reason: "精确、低成本并直接验证用户核心观察。"
+    replacement_ref: null
+    replacement_trigger_refs: []
+  - candidate_ref: IDEA-LATIN-RAW-002
+    first_seen_trail_ref: TRAIL-LATIN-RAW-002
+    public_rationale_refs: [TRAIL-LATIN-RAW-002, TRAIL-STRUCT-LATIN-004]
+    supporting_refs: [RET-LATIN-004]
+    attacking_refs: [ATK-LATIN-C3]
+    retrieval_use_refs: [RUM-LATIN-20260805-001]
+    disposition: selected
+    criteria_applied: [exact_representation, geometric_interpretation]
+    disposition_reason: "精确表示成立，但必须携带切片兼容条件和复杂度限制。"
+    replacement_ref: null
+    replacement_trigger_refs: []
+  - candidate_ref: IDEA-LATIN-RAW-003
+    first_seen_trail_ref: TRAIL-LATIN-RAW-003
+    public_rationale_refs: [TRAIL-LATIN-RAW-003, TRAIL-STRUCT-LATIN-005]
+    supporting_refs: [RET-LATIN-006]
+    attacking_refs: []
+    retrieval_use_refs: [RUM-LATIN-20260805-001]
+    disposition: limited
+    criteria_applied: [algorithmic_exactness, state_complexity]
+    disposition_reason: "作为精确算法框架保留，不承诺只依赖 n 的简单递推。"
+    replacement_ref: null
+    replacement_trigger_refs: []
+  - candidate_ref: IDEA-LATIN-RAW-004
+    first_seen_trail_ref: TRAIL-LATIN-RAW-004
+    public_rationale_refs: [TRAIL-LATIN-RAW-004]
+    supporting_refs: [RET-LATIN-007]
+    attacking_refs: []
+    retrieval_use_refs: [RUM-LATIN-20260805-001]
+    disposition: selected
+    criteria_applied: [all_n_bound, asymptotic_information]
+    disposition_reason: "永久式不等式条件已由文献核验，可得到匹配主指数。"
+    replacement_ref: null
+    replacement_trigger_refs: []
+  - candidate_ref: IDEA-LATIN-RAW-005
+    first_seen_trail_ref: TRAIL-LATIN-RAW-005
+    public_rationale_refs: [TRAIL-LATIN-RAW-005, TRAIL-STRUCT-LATIN-008]
+    supporting_refs: [RET-LATIN-008, RET-LATIN-009]
+    attacking_refs: [ATK-LATIN-C5]
+    retrieval_use_refs: [RUM-LATIN-20260805-001]
+    disposition: limited
+    criteria_applied: [faithfulness_to_user_intuition, definition_precision, scope]
+    disposition_reason: "高维方向成立但必须加入逐位置兼容；固定维渐近来自已有理论。"
+    replacement_ref: STRUCT-LATIN-008
+    replacement_trigger_refs: [ATK-LATIN-C5]
+stop_condition: "四个独立知识单元各获得可检查计划，或明确标为未证明/仅文献证据。"
+status: COMPLETED

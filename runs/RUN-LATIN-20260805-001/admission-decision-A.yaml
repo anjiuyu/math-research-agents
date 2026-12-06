@@ -1,0 +1,92 @@
+schema_version: "1.0"
+id: AD-LATIN-A-001
+bundle_id: AB-LATIN-A-001
+knowledge_unit_id: KU-LATIN-A-NORMALIZATION
+decision: QUARANTINE
+destination: RESEARCH_DATABASE
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_hash: "sha256:e5ac608d1f6edcd2539a98c11b7d083ec6aaed64fd3e64d6ce2b90c838cb05ac"
+verification_report_hash: "sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5"
+gate_checks:
+  - name: bundle_atomicity
+    status: PASS
+    evidence:
+      - "AB-LATIN-A-001 declares exactly one knowledge unit, one proof reference, and one verification-report reference."
+      - "The sole claim is the normalization identity L_n=n!(n-1)!R_n; simple closed form, exact n=12, and full main-problem closure are explicitly excluded."
+  - name: artifact_binding
+    status: FAIL
+    evidence:
+      - "problem_spec_ref matches P-LATIN-20260805-001 version 1 and its declared content hash."
+      - "proof_ref names FPA-LATIN-A, but the bound proof declares artifact_id FPA-LATIN-A-001."
+      - "verification_report_ref names VR-LATIN-A, but the bound report declares id VR-LATIN-A-001."
+      - "verification_report_ref carries the report's complete-file hash sha256:4f0293ab44e9ffd6855e26a7c0df2c3189a68c97917f856ebcf2a585d11a4a4f, whereas the report's declared ArtifactRef content_hash is sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5."
+  - name: independent_verification
+    status: PASS
+    evidence:
+      - "VR-LATIN-A-001 decision is PASSED and residual_uncertainties is empty."
+      - "The report attests fresh_context=true, allowed_inputs_only=true, and forbidden_context_observed=false."
+      - "Its internal problem and proof hashes match the frozen ProblemSpec content hash and the proof's complete-file hash."
+  - name: scientific_correctness
+    status: PASS
+    evidence:
+      - "The proof constructs unique symbol and row normalizations, supplies an explicit inverse, and derives the stated factor by a finite bijection."
+      - "The n=1 boundary is handled and no unresolved logical, definitional, or domain issue remains in the reviewed unit."
+  - name: provenance_traceability
+    status: PASS
+    evidence:
+      - "The proof is self-contained and does not rely on RET-LATIN-001 for correctness."
+      - "RET-LATIN-001 gives a locatable paper source, Douglas S. Stones, The Many Formulae for the Number of Latin Rectangles, Eq. (1)-(2), DOI 10.37236/487, with matching labelled/reduced conventions."
+  - name: reproducibility
+    status: PASS
+    evidence:
+      - "No computation or formal tool is required for the proof."
+      - "The verifier records hash scopes, exact input hashes, and its nonessential finite n=1..4 sanity-check summary."
+  - name: expression_and_scope
+    status: PASS
+    evidence:
+      - "The quantifier n>=1, fixed row/column/symbol labels, and the reduced-square convention are explicit."
+      - "Both proof and verification state main_problem_status: OPEN and exclude a general R_n formula, nonexistence of a simple closed form, exact n=12, and higher-dimensional results."
+  - name: library_consistency
+    status: PASS
+    evidence:
+      - "The bundle declares library_view_version: empty, so no existing-entry conflict or supersession is presented in the authorized review view."
+  - name: governance
+    status: FAIL
+    evidence:
+      - "The mismatched artifact IDs and verification digest scope prevent an unambiguous stable-reference audit chain."
+      - "No manifest was read or edited; this decision is limited to the bundle and its bound artifacts as required."
+findings:
+  - id: R1
+    severity: BLOCKING
+    category: BINDING
+    location: "admission-bundle-A.yaml: proof_ref; verification_report_ref"
+    finding: "The bundle's proof and verification-report IDs do not equal the IDs declared by the bound artifacts."
+    required_action: "Issue a new AdmissionBundle version whose references use FPA-LATIN-A-001@1 and VR-LATIN-A-001@1, with a new bundle digest, then start a new scientific-review run."
+  - id: R2
+    severity: BLOCKING
+    category: BINDING
+    location: "admission-bundle-A.yaml: verification_report_ref"
+    finding: "The bundle uses the verification report's complete-file hash as its ArtifactRef content hash, while the report declares a content hash computed with the top-level content_hash line omitted."
+    required_action: "Bind the new bundle to the verification report's declared content hash sha256:2ce8af84e558e5806ffba7c7af68f670b1a13db0a2fef213368459a76c7c0fe5; retain the complete-file hash only in an explicitly named exact-file-hash field if needed."
+  - id: R3
+    severity: BLOCKING
+    category: GOVERNANCE
+    location: "AdmissionBundle stable-reference audit chain"
+    finding: "Because the current references are not stable ArtifactRefs, controlled storage cannot unambiguously identify the reviewed proof and verification report."
+    required_action: "Quarantine this bundle in Research Database, preserve all immutable originals, and rerun review only after corrected packaging; the proof and verification need not change unless their contents are edited."
+blocking_items: [R1, R2, R3]
+next_steps:
+  - "Create a new version of AdmissionBundle A with exact artifact IDs and the declared verification-report content hash."
+  - "Assign the revised bundle a new content digest and initiate a fresh scientific-review run."
+  - "Do not admit the current bundle to Knowledge Database and do not treat this quarantine as a mathematical rejection."
+rationale: >-
+  The single mathematical knowledge unit is correct, independently verified, reproducible,
+  properly scoped, and explicitly leaves the main Latin-square counting problem OPEN.
+  Admission nevertheless fails closed because the bundle does not bind the proof and
+  verification report by their exact declared IDs, and it substitutes the verification
+  report's complete-file hash for that artifact's declared content hash. These are summary
+  and audit-chain conflicts, which require QUARANTINE under the scientific-reviewer contract.
+created_at: "2026-08-05T16:14:26.0588432+08:00"
+producer_role: scientific-reviewer
+hash_scope: "SHA-256 of UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:f372cdd58f84b38614d117de60c968bd3aefe06ff397cbd3d1b96c9d5e86d884"

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "id": "AD-AGMRING-C-001",
+  "version": 1,
+  "bundle_id": "AB-AGMRING-C-001",
+  "knowledge_unit_id": "KU-AGMRING-C-LIMIT-MEAN",
+  "decision": "ACCEPT",
+  "destination": "KNOWLEDGE_DATABASE",
+  "problem_spec_hash": "sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc",
+  "proof_hash": "sha256:4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7",
+  "verification_report_hash": "sha256:53545575486f8f064c5c01f9ef8fd0a8d3ec594ee91231d378b70b22d65649de",
+  "gate_checks": [
+    {
+      "name": "bundle_atomicity",
+      "status": "PASS",
+      "evidence": [
+        "The bundle binds one frozen problem version, one final proof, and one independent verification report.",
+        "All admitted assertions characterize the same common-limit mean K on (0,infinity)^4 and share the same definition, lifecycle, proof, and verification binding.",
+        "The exact rotation and midpoint constructions are witnesses for two asserted properties of K, not separately admitted examples or counterexample knowledge units."
+      ]
+    },
+    {
+      "name": "artifact_binding",
+      "status": "PASS",
+      "evidence": [
+        "Exact-byte SHA-256 of problem-spec.yaml is 691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc.",
+        "Exact-byte SHA-256 of final-proof-C.md is 4ada7dcec6185aabfc602b76d42771d3e7143750fbccef754bc49eea50b8c8d7.",
+        "Exact-byte SHA-256 of verification-C-v1-payload.json is 53545575486f8f064c5c01f9ef8fd0a8d3ec594ee91231d378b70b22d65649de.",
+        "All three recomputed hashes match the AdmissionBundle and the verification report's internal problem/proof bindings.",
+        "The active hash policy itself recomputes to b28bd3b5c0a5078f8f1e2f4fe01f4bf05b26d0cb9396fb2681d7156dbacb69d6 and explains the legacy semantic hash retained inside historical ProblemSpec metadata."
+      ]
+    },
+    {
+      "name": "independent_verification",
+      "status": "PASS",
+      "evidence": [
+        "VR-AGMRING-C-001@1 has decision PASSED, no issues, and no residual uncertainties.",
+        "Its isolation attestation records a fresh context, allowed inputs only, and no forbidden context observed."
+      ]
+    },
+    {
+      "name": "scientific_correctness",
+      "status": "PASS",
+      "evidence": [
+        "The proof derives invariance, bounds and equality cases, homogeneity, continuity, strict coordinate monotonicity, symmetry scope, concavity, nonconvexity, and both dissipation series from the frozen map and confirmed global convergence.",
+        "The exact one-step rotation and midpoint calculations validly witness the stated negative properties without approximation-dependent inference.",
+        "No unresolved logical, definitional, hypothesis, or domain defect remains in the bound proof and verification report."
+      ]
+    },
+    {
+      "name": "provenance_traceability",
+      "status": "PASS",
+      "evidence": [
+        "The only explicit external source is DOI 10.1007/s00025-023-01922-6, identified consistently in the proof, verified report, and confirmed upstream knowledge unit.",
+        "No unverified theorem from that source is required for the admitted internal arguments.",
+        "The upstream convergence dependency is the confirmed unit KU-AGMRING-B-GLOBAL-CONVERGENCE."
+      ]
+    },
+    {
+      "name": "reproducibility",
+      "status": "PASS",
+      "evidence": [
+        "The result is an analytic proof with exact formulas and integer comparisons; no numerical or formal-tool environment is required.",
+        "Immutable payload bindings follow active HASH-POLICY-AGMRING-002@2 and were independently recomputed from exact bytes."
+      ]
+    },
+    {
+      "name": "expression_and_scope",
+      "status": "PASS",
+      "evidence": [
+        "All admitted claims are quantified on the frozen domain (0,infinity)^4 for the exact frozen mapping.",
+        "Finite elementary closed form, integral representation, variational characterization, and novelty remain explicitly open or NEEDS_EVIDENCE.",
+        "No task-D asymptotic-rate or task-E even-cycle claim is admitted."
+      ]
+    },
+    {
+      "name": "library_consistency",
+      "status": "PASS",
+      "evidence": [
+        "The supplied library view contains the confirmed upstream convergence theorem and no conflicting or duplicate C-property entry.",
+        "The C theorem depends on, and does not supersede or restate, the upstream convergence unit."
+      ]
+    },
+    {
+      "name": "governance",
+      "status": "PASS",
+      "evidence": [
+        "The bundle records its problem, proof, verification, hash-policy, upstream-knowledge, provenance, and library-view references.",
+        "No isolation breach, source dispute, undisclosed conflict, or unresolved replacement relation is present in the supplied review materials."
+      ]
+    }
+  ],
+  "findings": [],
+  "admission_manifest": {
+    "entry_type": "THEOREM",
+    "canonical_title": "Invariant common-limit mean for the four-variable alternating arithmetic-geometric iteration",
+    "scope_labels": [
+      "four-variable mean-type iteration",
+      "positive orthant",
+      "invariant limit mean",
+      "arithmetic-geometric bounds",
+      "strict coordinate monotonicity",
+      "concavity and nonconvexity",
+      "half-turn symmetry without one-step rotational symmetry",
+      "orbit-dissipation series"
+    ],
+    "source_links": [
+      "KU-AGMRING-B-GLOBAL-CONVERGENCE",
+      "https://doi.org/10.1007/s00025-023-01922-6"
+    ],
+    "supersedes": [],
+    "review_status": "CONFIRMED"
+  },
+  "rationale": "All nine admission gates pass. The package is one atomic characterization theorem for the single common-limit mean K. Its exact rotation and nonconvexity constructions serve only as witnesses for properties asserted within that theorem. Mathematical correctness, isolation, provenance, reproducibility, scope, library consistency, and governance are fully supported by the bound materials.",
+  "created_at": "2026-08-03T00:00:00+08:00",
+  "producer_role": "scientific-reviewer"
+}

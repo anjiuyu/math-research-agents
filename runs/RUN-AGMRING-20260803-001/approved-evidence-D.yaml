@@ -1,0 +1,40 @@
+artifact_id: AE-AGMRING-D-001
+artifact_type: ApprovedEvidenceSet
+version: 1
+run_id: RUN-AGMRING-20260803-001
+parent_decision_ref: D-AGMRING-001
+problem_ref: P-AGMRING-001:D
+required_upstream_knowledge:
+  - KU-AGMRING-B-GLOBAL-CONVERGENCE
+  - KU-AGMRING-C-LIMIT-MEAN
+approved_branch: D-STRATIFIED-TRANSVERSE-RATE
+source_refs: [IDEA-AGMRING-RAW-004, STRUCT-AGMRING-006, STRUCT-AGMRING-007, ATK-AGMRING-002, ATK-AGMRING-006, ATK-AGMRING-007, RET-AGMRING-010]
+coordinate_system:
+  definitions:
+    - "s=(a+b+c+d)/4"
+    - "q=(a-b+c-d)/4"
+    - "u=(a-c)/2"
+    - "v=(b-d)/2"
+  reconstruction: "(a,b,c,d)=(s+q+u,s-q+v,s+q-u,s-q-v)"
+  projection_norm: "|Px|_2^2=4q^2+2u^2+2v^2"
+exact_recurrence_targets:
+  - "u'=(u+v)/2"
+  - "v'=((s+q)v-(s-q)u)/H, where H=sqrt(bc)+sqrt(da)>0"
+  - "q'=(2s-H)/4"
+  - "The linear z=(u,v) matrix tends to B=(1/2)[[1,1],[-1,1]], which is scale 1/sqrt(2) times a rotation."
+classification_target:
+  exceptional_surface: "E={a=c,b=d}={u=v=0}"
+  constant_data: "ratio is 0/0 and undefined"
+  nonconstant_in_E: "exact two-variable AGM reduction; requested ratio tends to 0"
+  outside_E: "requested ratio tends to 1/sqrt(2)"
+required_global_to_local_bridge:
+  - "Use confirmed global convergence to enter a positive diagonal neighborhood."
+  - "Prove local transverse contraction rho_{n+1}<=c rho_n for any fixed c in (1/sqrt(2),1), eventually."
+  - "Prove q_{n+1}=O(rho_n^2) and M_n-B=O(rho_n) for the exact z recurrence."
+  - "Choose c<sqrt(1/sqrt(2)) and d<1/sqrt(2) with c^2<d; compare the quadratic q mode with the lower geometric bound for nonzero z."
+boundary_and_oscillation:
+  - "Prove F^{-1}(E)=E and F^{-1}(diagonal)=diagonal."
+  - "The complex pair rotates by pi/4 but is conformal on its real plane, so it does not destroy the Euclidean P-norm ratio."
+  - "For the requested ratio there should be no nonconstant class with nonexistent limit; do not transfer numerical range-ratio oscillation to the Euclidean claim."
+novelty_status: NEEDS_EVIDENCE
+status: APPROVED_FOR_PLANNING

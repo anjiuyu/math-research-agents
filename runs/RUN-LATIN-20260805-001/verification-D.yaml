@@ -1,0 +1,122 @@
+schema_version: "1.0"
+id: VR-LATIN-D-001
+artifact_type: VerificationReport
+artifact_version: 1
+run_id: RUN-LATIN-20260805-001
+decision: PASSED
+status: COMPLETED
+problem_spec_id: P-LATIN-20260805-001
+problem_spec_version: 1
+problem_spec_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+problem_spec_file_sha256: "sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+proof_id: FPA-LATIN-D-001
+proof_version: 1
+proof_hash: "sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"
+hash_notes:
+  problem_spec_hash_scope: "按 ProblemSpec 自述规则，对 UTF-8 文件内容移除顶层 content_hash 行后计算；复算值与声明值一致。"
+  problem_spec_file_sha256_scope: "problem-spec.yaml 完整文件字节。"
+  proof_hash_scope: "final-proof-D.md 完整文件字节；成品未自带 content_hash 字段。"
+isolation_attestation:
+  fresh_context: true
+  allowed_inputs_only: true
+  forbidden_context_observed: false
+  business_inputs_read:
+    - runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    - runs/RUN-LATIN-20260805-001/final-proof-D.md
+  external_material_policy: "只读取成品显式引用的 Keevash 原始论文以核验 Theorem 1.8；未读取证明计划、探索工件、导师决定、其他 Agent memory、草稿或运行 manifest。"
+checks:
+  - name: frozen_input_and_binding
+    status: PASS
+    evidence:
+      - "ProblemSpec status=FROZEN，id=P-LATIN-20260805-001，version=1。"
+      - "FinalProofArtifact freeze_status=FROZEN_FOR_VERIFICATION。"
+      - "成品 problem_ref 的 id、version、声明摘要均与复算后的 ProblemSpec 摘要一致。"
+  - name: statement_match
+    status: PASS
+    evidence:
+      - "ProblemSpec 明确允许 explicitly_defined_higher_dimensional_generalizations；成品 D 作为部分结果未声称关闭 L_n 的任意阶精确计数主问题。"
+      - "成品保留固定坐标标号的计数约定，没有改为按同构类计数。"
+      - "成品开放边界明确 main_problem_status=OPEN，未增强为一般闭式、不存在性或变维渐近结论。"
+  - name: dimension_convention
+    status: PASS
+    evidence:
+      - "PO-LATIN-D-001 对 d>=1 定义 T:[n]^(d+1)->{0,1}，并对 d+1 个坐标方向逐一要求每条轴线和为 1。"
+      - "该约定使 d=1 对应二维置换矩阵、d=2 对应三坐标指示数组；不存在把数组坐标数 d+1 与对象名称 d 维混用的未声明转换。"
+      - "切片固定一个坐标后定义域由 [n]^(d+1) 降为 [n]^d，恰对应 (d-1) 维 permutation。"
+  - name: d2_latin_bijection
+    status: PASS
+    evidence:
+      - "PO-LATIN-D-002 的 T(i,j,k)=1 iff A(i,j)=k 同时核对 k、j、i 三类轴线。"
+      - "逆向由 (i,j) 固定时的 k 轴线唯一选符号，另两类轴线分别给出每行、每列中各符号恰一次。"
+      - "两构造逐条目互逆，且 i、j、k 分别保留行、列、符号固定标号，因此 P_2(n)=L_n，而非仅得到未标号对象的对应。"
+  - name: slice_compatibility_necessity
+    status: PASS
+    evidence:
+      - "PO-LATIN-D-003 证明每个固定值切片的片内轴线就是原数组的一条完整非切片方向轴线。"
+      - "PO-LATIN-D-004 证明同一剩余位置跨全部切片的条目就是切片方向的一条完整轴线，故逐位置和为 1。"
+  - name: slice_compatibility_sufficiency_and_uniqueness
+    status: PASS
+    evidence:
+      - "PO-LATIN-D-005 由逐位置和为 1 核对切片方向轴线，由每个 S_t 的低一维强轴线条件核对全部片内方向。"
+      - "拼接公式 T(x_r=t,y)=S_t(y) 决定每一条目，故唯一性成立。"
+      - "PO-LATIN-D-006 将必要性与充分性组合为互逆双射；兼容条件没有被省略，因而未错误推出 P_d(n)=P_(d-1)(n)^n。"
+  - name: ordered_labelled_slices
+    status: PASS
+    evidence:
+      - "切片族由函数 t in [n] -> S_t 索引，t 是被固定坐标的值标号；它是按标号的 n 元族，而非无序多重集。"
+      - "拼接和取片保持其余坐标标号以及切片坐标值标号，故双射对应 P_d(n) 的全坐标固定标号计数。"
+  - name: theorem_use_keevash_definition
+    status: PASS
+    evidence:
+      - "Keevash 原文在 Theorem 1.8 前把 r-dimensional permutation 描述为 [n]^(r+1) 的 0-1 赋值且每条 line 唯一为 1，与 PO-LATIN-D-001 在 r=d 下完全对应。"
+      - "原文等价描述为 [n]^r 到 [n] 的赋值且每条线包含 [n] 每个元素一次，也与强轴线定义一致。"
+  - name: theorem_use_keevash_formula
+    status: PASS
+    evidence:
+      - "Keevash, The Existence of Designs II (2018), Theorem 1.8 陈述 r 维 permutations 的数量为 (n/e^r+o(n))^(n^r)。"
+      - "令 r=d 后与成品 P_d(n)=(n/e^d+o(n))^(n^d) 一致。"
+  - name: theorem_use_fixed_dimension_quantifiers
+    status: PASS
+    evidence:
+      - "来源的渐近参数为 n->infinity；维数 r 属于固定结构参数（其前置应用取 H=K_(r+1)^r，主定理常数只依赖固定 q=r+1）。"
+      - "成品仅断言对每个固定 d、n->infinity 的渐近，并明确排除 d=d(n)，没有从来源作变维外推。"
+  - name: completeness
+    status: PASS
+    evidence:
+      - "PO-LATIN-D-008 仅合取已分别闭合的二维双射、切片精确双射与固定维来源应用，且开放边界与证明范围一致。"
+issues: []
+theorem_checks:
+  - theorem: "Peter Keevash, The Existence of Designs II, Theorem 1.8"
+    source: "https://people.maths.ox.ac.uk/keevash/papers/designsII.pdf"
+    arxiv: "1802.05900"
+    status: PASS
+    checks:
+      citation_identity: PASS
+      object_definition_match: PASS
+      labelled_count_match: PASS
+      asymptotic_formula_match: PASS
+      fixed_dimension_scope_match: PASS
+      variable_dimension_extension_present: false
+    note: "本报告只核验成品的引用、对象映射与量词适用性，不重证 Keevash 定理。"
+tool_checks:
+  - tool: "SHA-256 file digest"
+    target: runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    result: "full-file sha256:5e165d6269de0206649071bdfca6d0772c56e27a352979c8779cdf6765ca7406"
+    status: PASS
+  - tool: "SHA-256 scoped digest"
+    target: runs/RUN-LATIN-20260805-001/problem-spec.yaml
+    result: "omitting top-level content_hash line gives sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+    status: PASS
+  - tool: "SHA-256 file digest"
+    target: runs/RUN-LATIN-20260805-001/final-proof-D.md
+    result: "full-file sha256:f9a172b8dfa713a15430e08f5735e192259efd4512337d6e22d990153640d937"
+    status: PASS
+  - tool: "read-only primary-source lookup"
+    target: "Keevash, The Existence of Designs II, arXiv:1802.05900, Theorem 1.8 and immediately preceding definition"
+    result: "definition, asymptotic expression, and fixed-parameter use match the proof artifact"
+    status: PASS
+residual_uncertainties: []
+created_at: "2026-08-05T16:11:29+08:00"
+producer_role: independent-verifier
+hash_scope: "SHA-256 of the UTF-8 file content with the top-level content_hash line omitted"
+content_hash: "sha256:e7b0ba8d9a656ee7f642c558a919e2d6e856541561b38c6f7535ac65b0151f74"

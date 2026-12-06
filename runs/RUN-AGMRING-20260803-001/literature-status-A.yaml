@@ -1,0 +1,13 @@
+artifact_id: LIT-AGMRING-A-001
+artifact_type: LiteratureStatus
+version: 1
+run_id: RUN-AGMRING-20260803-001
+task_id: P-AGMRING-001:A
+execution_status: COMPLETED
+novelty_status: NEEDS_EVIDENCE
+report_ref: "literature-report.md@sha256:d1008294564040a430ebadc08cb84c15aecc7cda6283ae46a1f36e3e64a0f8a6"
+claims:
+  - "A directly applicable extended-means theorem was located and its hypotheses were matched."
+  - "No exact-coordinate match was located in this search; this is not evidence of novelty."
+  - "The search dependency for starting B is satisfied, while the novelty question remains NEEDS_EVIDENCE."
+status: COMPLETED

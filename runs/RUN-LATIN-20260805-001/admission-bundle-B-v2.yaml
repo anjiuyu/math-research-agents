@@ -1,0 +1,20 @@
+bundle_id: AB-LATIN-B-002
+bundle_version: 2
+supersedes: AB-LATIN-B-001
+knowledge_unit_id: KU-LATIN-B-EXACT-ENCODINGS
+problem_spec_ref: "P-LATIN-20260805-001@1#sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+proof_ref: "FPA-LATIN-B-001@1#sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+verification_report_ref: "VR-LATIN-B-001@1#sha256:af8cc05f58daf5861d6d27f6a6e1e0355898b47c308f89dce0bd651d8690c33f"
+exact_file_bindings:
+  proof_sha256: "7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+  verification_report_sha256: "cb26d93bbc309689ba261dce2fadc5d8566c0f9c57d3f3d5b2f68d0dfa4a2cda"
+verification_binding:
+  decision: PASSED
+  verified_problem_hash: "sha256:a7e74cfa00b77e2475f029abdb50f54a7194030854506f51fb664f9091f24dc2"
+  verified_proof_hash: "sha256:7adfc3e55c4493c429aff472df5a6e8fe156a02bf4aef7b6cdb45bf002dc40fd"
+  isolation_attestation: true
+provenance_refs: [RET-LATIN-004]
+library_view_version: empty
+scope_claims: ["L_n counts strong-line 3D 0-1 arrays and ordered compatible permutation-matrix slices.", "L_n=[prod_ij x_ij]per(X)^n."]
+exclusions: [polynomial_time_algorithm, easy_closed_form, independent_slice_product]
+status: ready_for_review

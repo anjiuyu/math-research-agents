@@ -1,0 +1,13 @@
+knowledge_unit_id: KU-AGMRING-D-EXACT-RATE
+status: CONFIRMED
+admission_decision_ref: "AD-AGMRING-D-001@1#sha256:8d6cbfd191a6d4fff271c885e3fcb81b29a72d9664a8c7be5f0bef7e4eb57e9d"
+problem_spec_ref: "P-AGMRING-001@1#sha256:691745d83b928b05d463ae6ad05f2e1fc05553cc64bd508c0e3cc6a8a67573dc"
+proof_ref: "FPA-AGMRING-D-001@1#sha256:96176c9a96938f051a2ddf2d0175e8cd4ae92d58ed7bbd8bd9ca538b47ac031c"
+verification_ref: "VR-AGMRING-D-001@1#sha256:7fad40afeb67eaf09c1d56bbd2247ca56b0e9f75cc22477e1bc9e6c3c8c69a4a"
+title: "Exact Euclidean transverse-rate classification for the four-variable alternating arithmetic-geometric iteration"
+claims:
+  - "The universal nonconstant 1/sqrt(2) ratio conjecture is false."
+  - "Nonconstant data in E={a=c,b=d} have ratio limit 0."
+  - "Data outside E have ratio limit 1/sqrt(2)."
+  - "Constant data give undefined 0/0, and no nonconstant class lacks a ratio limit."
+novelty_status: NEEDS_EVIDENCE
